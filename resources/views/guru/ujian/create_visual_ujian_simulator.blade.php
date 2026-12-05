@@ -17,11 +17,11 @@
                                     {{-- <h5 class="card-title">Kode: {{ $detailVisual[0]['kode'] }}</h5> --}}
                                     <p class="card-text">Pilihan Ganda:</p>
                                     <ul class="list-group list-group-flush">
-                                        <li class="list-group-item">PG 1: <img src="{{ asset(explode(' ', $simulasiVisual[0]['pg_1'])[1]) }}" alt="Pilihan 1" style="width: 10%; height: auto;"></li>
-                                        <li class="list-group-item">PG 2: <img src="{{ asset(explode(' ', $simulasiVisual[0]['pg_2'])[1]) }}" alt="Pilihan 2" style="width: 10%; height: auto;"></li>
-                                        <li class="list-group-item">PG 3: <img src="{{ asset(explode(' ', $simulasiVisual[0]['pg_3'])[1]) }}" alt="Pilihan 3" style="width: 10%; height: auto;"></li>
-                                        <li class="list-group-item">PG 4: <img src="{{ asset(explode(' ', $simulasiVisual[0]['pg_4'])[1]) }}" alt="Pilihan 4" style="width: 10%; height: auto;"></li>
-                                        <li class="list-group-item">PG 5: <img src="{{ asset(explode(' ', $simulasiVisual[0]['pg_5'])[1]) }}" alt="Pilihan 5" style="width: 10%; height: auto;"></li>
+                                        <li class="list-group-item">PG 1: <img src="{{ asset(soal_image_path($simulasiVisual[0]['pg_1'])) }}" alt="Pilihan 1" style="width: 10%; height: auto;"></li>
+                                        <li class="list-group-item">PG 2: <img src="{{ asset(soal_image_path($simulasiVisual[0]['pg_2'])) }}" alt="Pilihan 2" style="width: 10%; height: auto;"></li>
+                                        <li class="list-group-item">PG 3: <img src="{{ asset(soal_image_path($simulasiVisual[0]['pg_3'])) }}" alt="Pilihan 3" style="width: 10%; height: auto;"></li>
+                                        <li class="list-group-item">PG 4: <img src="{{ asset(soal_image_path($simulasiVisual[0]['pg_4'])) }}" alt="Pilihan 4" style="width: 10%; height: auto;"></li>
+                                        <li class="list-group-item">PG 5: <img src="{{ asset(soal_image_path($simulasiVisual[0]['pg_5'])) }}" alt="Pilihan 5" style="width: 10%; height: auto;"></li>
                                          
                                     </ul>
                                     <p class="mt-2">Jawaban Benar: {{ $simulasiVisual[0]['jawaban_1'] }} - {{ $simulasiVisual[0]['jawaban_2'] }} </p>
@@ -83,19 +83,19 @@
                                                             <div class="modal-body">
                                                                 <div class="row"> 
                                                                     <div class="col-lg-3 col-md-4 col-sm-6">
-                                                                       A <img src="{{ asset(explode(' ', $dp['pg_1'])[1]) }}" class="card-img-top" alt="Soal Image"  style="width: 80%; height: auto;">
+                                                                       A <img src="{{ asset(soal_image_path($dp['pg_1'])) }}" class="card-img-top" alt="Soal Image"  style="width: 80%; height: auto;">
                                                                     </div>
                                                                     <div class="col-lg-3 col-md-4 col-sm-6">
-                                                                       B <img src="{{ asset(explode(' ', $dp['pg_2'])[1]) }}" class="card-img-top" alt="Soal Image"  style="width: 80%; height: auto;">
+                                                                       B <img src="{{ asset(soal_image_path($dp['pg_2'])) }}" class="card-img-top" alt="Soal Image"  style="width: 80%; height: auto;">
                                                                     </div>
                                                                     <div class="col-lg-3 col-md-4 col-sm-6">
-                                                                       C <img src="{{ asset(explode(' ', $dp['pg_3'])[1]) }}" class="card-img-top" alt="Soal Image"  style="width: 80%; height: auto;">
+                                                                       C <img src="{{ asset(soal_image_path($dp['pg_3'])) }}" class="card-img-top" alt="Soal Image"  style="width: 80%; height: auto;">
                                                                     </div>
                                                                     <div class="col-lg-3 col-md-4 col-sm-6">
-                                                                       D <img src="{{ asset(explode(' ', $dp['pg_4'])[1]) }}" class="card-img-top" alt="Soal Image"  style="width: 80%; height: auto;">
+                                                                       D <img src="{{ asset(soal_image_path($dp['pg_4'])) }}" class="card-img-top" alt="Soal Image"  style="width: 80%; height: auto;">
                                                                     </div>
                                                                     <div class="col-lg-3 col-md-4 col-sm-6">
-                                                                       E <img src="{{ asset(explode(' ', $dp['pg_5'])[1]) }}" class="card-img-top" alt="Soal Image"  style="width: 80%; height: auto;">
+                                                                       E <img src="{{ asset(soal_image_path($dp['pg_5'])) }}" class="card-img-top" alt="Soal Image"  style="width: 80%; height: auto;">
                                                                     </div>
                                                                 </div>
                                                             </div>

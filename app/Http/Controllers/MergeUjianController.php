@@ -41,6 +41,10 @@ class MergeUjianController extends Controller
 
     public function create(Request $request)
     {
+        $kelas = Kelas::whereId($request->kelas)->first();
+        if (!$kelas) {
+            return redirect('/guru/merge_ujian');
+        }
 
         return view('guru.merge-ujian.create', [
             'title' => 'Tambah Ujian Pilihan Ganda',
@@ -63,7 +67,7 @@ class MergeUjianController extends Controller
             'guru_mapel' => Gurumapel::where('guru_id', session()->get('id'))->get(),
             'bank_soal' => BanksoalModel::where('guru_id', session()->get('id'))->get(),
             'ujian' => Ujian::where('guru_id', session()->get('id'))->get(),
-            'kelas' => Kelas::whereId($request->kelas)->first()
+            'kelas' => $kelas
         ]);
     }
 
@@ -210,7 +214,7 @@ class MergeUjianController extends Controller
             'guru' => Guru::firstWhere('id', session()->get('id')),
             'guru_kelas' => Gurukelas::where('guru_id', session()->get('id'))->get(),
             'merge_ujians' => MergeUjian::join('kelas', 'kelas.id', '=', 'merge_ujian.kelas_id')->get(),
-            'merge_ujian' => MergeUjian::where('merge_ujian.kode', $code)->join('kelas', 'kelas.id', '=', 'merge_ujian.kelas_id')->first(),
+            'merge_ujian' => MergeUjian::where('merge_ujian.kode', $code)->join('kelas', 'kelas.id', '=', 'merge_ujian.kelas_id')->firstOrFail(),
             'total_merge_ujian' => MergeUjian::join('relasi_ujian_merge', 'relasi_ujian_merge.kode_merge_ujian', '=', 'merge_ujian.kode')->count(),
 
             'bank_soal' => BanksoalModel::where('guru_id', session()->get('id'))->get(),
@@ -229,7 +233,7 @@ class MergeUjianController extends Controller
     public function edit($kode)
     {
 
-        $merge = MergeUjian::where('kode', $kode)->first();
+        $merge = MergeUjian::where('kode', $kode)->firstOrFail();
         $relasi_merge_ujian = RelasiMergeUjian::where('kode_merge_ujian', $kode)->get();
         return view('guru.merge-ujian.edit', [
             'title' => 'Tambah Ujian Pilihan Ganda',

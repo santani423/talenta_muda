@@ -184,7 +184,7 @@
                         <div class="user-profile-section">
                             <div class="media mx-auto">
                                 @if (session()->get('role') === 1)
-                                    <img src="{{ asset('assets/user-profile/' . $admin->avatar) }}"
+                                    <img src="{{ avatar_url($admin->avatar) }}"
                                         class="img-fluid mr-2 bg-white" alt="avatar">
                                     <div class="media-body">
                                         <h5>{{ $admin->nama_admin }}</h5>
@@ -195,7 +195,7 @@
                                     @endphp
                                 @endif
                                 @if (session()->get('role') === 2)
-                                    <img src="{{ asset('assets/user-profile/' . $guru->avatar) }}"
+                                    <img src="{{ avatar_url($guru->avatar) }}"
                                         class="img-fluid mr-2 bg-white" alt="avatar">
                                     <div class="media-body">
                                         <h5>{{ $guru->nama_guru }}</h5>
@@ -206,7 +206,7 @@
                                     @endphp
                                 @endif
                                 @if (session()->get('role') === 3)
-                                    <img src="{{ asset('assets/user-profile/' . $siswa->avatar) }}"
+                                    <img src="{{ avatar_url($siswa->avatar) }}"
                                         class="img-fluid mr-2 bg-white" alt="avatar">
                                     <div class="media-body">
                                         <h5>{{ $siswa->nama_siswa }}</h5>

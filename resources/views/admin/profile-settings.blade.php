@@ -15,7 +15,7 @@
                                 </a>
                             </div>
                             <div class="text-center user-info">
-                                <img src="{{ asset('assets/user-profile/' . $admin->avatar) }}" class="img-user" alt="avatar"style="width: 125px; height: 125px;">
+                                <img src="{{ avatar_url($admin->avatar) }}" class="img-user" alt="avatar"style="width: 125px; height: 125px;">
                                 <p class="">{{ $admin->nama_admin }}</p>
                                 <p style="margin-top: -15px;">Admin</p>
                             </div>

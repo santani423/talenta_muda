@@ -135,7 +135,7 @@ class SiswaController extends Controller
         if ($request->file('avatar')) {
             if ($request->gambar_lama) {
                 if ($request->gambar_lama != 'default.png') {
-                    Storage::delete('assetsuser-profile/' . $request->gambar_lama);
+                    Storage::delete('assets/user-profile/' . $request->gambar_lama);
                 }
             }
             $validatedData['avatar'] = str_replace('assets/user-profile/', '', $request->file('avatar')->store('assets/user-profile'));

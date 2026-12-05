@@ -92,7 +92,7 @@
                                                                                 class="answer-text"
                                                                                 style="color: #000;">
                                                                                 <span></span>
-                                                                                <img src="{{ url(substr($soal->pg_1, 3)) }}"
+                                                                                <img src="{{ url(soal_image_path($soal->pg_1)) }}"
                                                                                     class="img-fluid"
                                                                                     width="50%">
                                                                             </label>
@@ -105,7 +105,7 @@
                                                                                 class="answer-text"
                                                                                 style="color: #000;">
                                                                                 <span></span>
-                                                                                <img src="{{ url(substr($soal->pg_2, 3)) }}"
+                                                                                <img src="{{ url(soal_image_path($soal->pg_2)) }}"
                                                                                     class="img-fluid"
                                                                                     width="50%">
                                                                             </label>
@@ -118,7 +118,7 @@
                                                                                 class="answer-text"
                                                                                 style="color: #000;">
                                                                                 <span></span>
-                                                                                <img src="{{ url(substr($soal->pg_3, 3)) }}"
+                                                                                <img src="{{ url(soal_image_path($soal->pg_3)) }}"
                                                                                     class="img-fluid"
                                                                                     width="50%">
                                                                             </label>
@@ -131,7 +131,7 @@
                                                                                 class="answer-text"
                                                                                 style="color: #000;">
                                                                                 <span></span>
-                                                                                <img src="{{ url(substr($soal->pg_4, 3)) }}"
+                                                                                <img src="{{ url(soal_image_path($soal->pg_4)) }}"
                                                                                     class="img-fluid"
                                                                                     width="50%">
                                                                             </label>
@@ -144,7 +144,7 @@
                                                                                 class="answer-text"
                                                                                 style="color: #000;">
                                                                                 <span></span>
-                                                                                <img src="{{ url(substr($soal->pg_5, 3)) }}"
+                                                                                <img src="{{ url(soal_image_path($soal->pg_5)) }}"
                                                                                     class="img-fluid"
                                                                                     width="50%">
                                                                             </label>

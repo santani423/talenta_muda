@@ -19,12 +19,6 @@ use Barryvdh\DomPDF\Facade as PDF;
 
 class PenilaianSiswaController extends Controller
 {
-    public function hasil_ujian($id, $kode)
-    {
-        $pg = PgSiswa::where('siswa_id', $id)->where('kode', $kode)->get();
-        return view('penilaian_siswa.hasil_ujian', compact('pg'));
-    }
-
     public function ujan_pg($id, $kode)
     {
         try {

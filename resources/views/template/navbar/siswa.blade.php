@@ -5,7 +5,7 @@
         <div class="profile-info">
             <figure class="user-cover-image" style="background: #fafafa"></figure>
             <div class="user-info">
-                <img src="{{ asset('assets/user-profile/' . $siswa->avatar) }}" alt="avatar" class="bg-white">
+                <img src="{{ avatar_url($siswa->avatar) }}" alt="avatar" class="bg-white">
                 <h6 class="">{{ $siswa->nama_siswa }}</h6>
                 <p class="">Peserta</p>
             </div>

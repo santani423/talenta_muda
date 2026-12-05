@@ -20,22 +20,22 @@
                                         <p class="card-text">Pilihan Ganda:</p>
                                         <ul class="list-group list-group-flush">
                                             <li class="list-group-item">PG 1: <img
-                                                    src="{{ asset(explode(' ', $simulasiPg[0]['pg_1'])[1]) }}"
+                                                    src="{{ asset(soal_image_path($simulasiPg[0]['pg_1'])) }}"
                                                     alt="Pilihan 1" style="width: 10%; height: auto;"></li>
                                             <li class="list-group-item">PG 2: <img
-                                                    src="{{ asset(explode(' ', $simulasiPg[0]['pg_2'])[1]) }}"
+                                                    src="{{ asset(soal_image_path($simulasiPg[0]['pg_2'])) }}"
                                                     alt="Pilihan 2" style="width: 10%; height: auto;"></li>
                                             <li class="list-group-item">PG 3: <img
-                                                    src="{{ asset(explode(' ', $simulasiPg[0]['pg_3'])[1]) }}"
+                                                    src="{{ asset(soal_image_path($simulasiPg[0]['pg_3'])) }}"
                                                     alt="Pilihan 3" style="width: 10%; height: auto;"></li>
                                             <li class="list-group-item">PG 4: <img
-                                                    src="{{ asset(explode(' ', $simulasiPg[0]['pg_4'])[1]) }}"
+                                                    src="{{ asset(soal_image_path($simulasiPg[0]['pg_4'])) }}"
                                                     alt="Pilihan 4" style="width: 10%; height: auto;"></li>
                                             <li class="list-group-item">PG 5: <img
-                                                    src="{{ asset(explode(' ', $simulasiPg[0]['pg_5'])[1]) }}"
+                                                    src="{{ asset(soal_image_path($simulasiPg[0]['pg_5'])) }}"
                                                     alt="Pilihan 5" style="width: 10%; height: auto;"></li>
                                             <li class="list-group-item">PG 6: <img
-                                                    src="{{ asset(explode(' ', $simulasiPg[0]['pg_6'])[1]) }}"
+                                                    src="{{ asset(soal_image_path($simulasiPg[0]['pg_6'])) }}"
                                                     alt="Pilihan 6" style="width: 10%; height: auto;"></li>
                                         </ul>
                                         <p class="mt-2">Jawaban Benar: {{ $simulasiPg[0]['jawaban'] }}</p>

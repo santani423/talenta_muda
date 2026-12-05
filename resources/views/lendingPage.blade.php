@@ -7,7 +7,7 @@
         <meta name="author" content="" />
         <title>Talenta Muda</title>
         <!-- Favicon-->
-        <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+        <link rel="icon" type="image/x-icon" href="{{ asset('lendingPage/assets/favicon.ico') }}" />
         <!-- Bootstrap Icons-->
         <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css" rel="stylesheet" />
         <!-- Google fonts-->
@@ -37,7 +37,7 @@
                     </div>
                     <div class="col-lg-8 align-self-baseline">
                         <p class="text-white-75 mb-5">Rangkaian test berikut ini untuk menunjukan dengan tepat betapa Anda penuh talenta dari Tuhan</p>
-                        <a class="btn btn-primary btn-xl" href="https://talenta-muda.id/login">Login</a>
+                        <a class="btn btn-primary btn-xl" href="{{ url('/login') }}">Login</a>
                     </div>
                 </div>
             </div>
@@ -59,7 +59,7 @@
         <!-- SimpleLightbox plugin JS-->
         <script src="https://cdnjs.cloudflare.com/ajax/libs/SimpleLightbox/2.1.0/simpleLightbox.min.js"></script>
         <!-- Core theme JS-->
-        <script src="js/scripts.js"></script>
+        <script src="{{ asset('lendingPage/js/scripts.js') }}"></script>
         <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *-->
         <!-- * *                               SB Forms JS                               * *-->
         <!-- * * Activate your form at https://startbootstrap.com/solution/contact-forms * *-->

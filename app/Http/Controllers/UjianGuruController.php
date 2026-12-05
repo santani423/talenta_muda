@@ -125,7 +125,7 @@ class UjianGuruController extends Controller
 
     public function create_visual_ujian_simulator($id)
     {
-        $ujian = Ujian::whereId($id)->first();
+        $ujian = Ujian::whereId($id)->firstOrFail();
         // dd($ujian->simulasiVisual);
         return view('guru.ujian.create_visual_ujian_simulator', [
             'title' => 'Tambah Ujian Pilihan Ganda',
@@ -1833,7 +1833,7 @@ class UjianGuruController extends Controller
 
     function create_ujian_simulator($id)
     {
-        $ujian = Ujian::whereId($id)->first();
+        $ujian = Ujian::whereId($id)->firstOrFail();
         // dd($ujian->simulasiPg);
         return view('guru.ujian.create-simulator-pg', [
             'title' => 'Tambah Tes Pilihan Ganda',
@@ -2011,7 +2011,7 @@ class UjianGuruController extends Controller
 
     function hasil_ujian_siswa($kode, $id)
     {
-        $siswa = Siswa::whereId($id)->first();
+        $siswa = Siswa::whereId($id)->firstOrFail();
         // dd($siswa);
         $merg = MergeUjian::join('relasi_ujian_merge as rum', 'rum.kode_merge_ujian', '=', 'merge_ujian.kode')
             ->join('ujian', 'ujian.kode', 'rum.kode_ujian')
@@ -2028,14 +2028,18 @@ class UjianGuruController extends Controller
                 // Panggil fungsi dan simpan hasilnya
                 $pilihanGanda = UjianServiceController::pilihan_ganda_siswa($value->kode, $siswa->id);
                 // Pastikan hasilnya adalah array, dan cek apakah indeks [0][0] ada
-                $hasilPg[] = isset($pilihanGanda[0]) ? $pilihanGanda[0] : null;
+                if (isset($pilihanGanda[0])) {
+                    $hasilPg[] = $pilihanGanda[0];
+                }
             }
             if ($value->jenis == 1) {
 
                 // Panggil fungsi dan simpan hasilnya
                 $pilihanEsay = UjianServiceController::pilihan_esay_siswa($value->kode, $siswa->id);
                 // Pastikan hasilnya adalah array, dan cek apakah indeks [0][0] ada
-                $hasilEsay[] = isset($pilihanEsay[0]) ? $pilihanEsay[0] : null;
+                if (isset($pilihanEsay[0])) {
+                    $hasilEsay[] = $pilihanEsay[0];
+                }
                 // Calculate total essay score
                 if (isset($pilihanEsay[0])) {
                     $totalEssayScore += $pilihanEsay[0]['total_nilai'];
@@ -2045,13 +2049,17 @@ class UjianGuruController extends Controller
                 // Panggil fungsi dan simpan hasilnya
                 $pilihanKuisoner = UjianServiceController::pilihan_kusoner_siswa($value->kode, $siswa->id);
                 // Pastikan hasilnya adalah array, dan cek apakah indeks [0][0] ada
-                $hasilKuisoner[] = isset($pilihanKuisoner[0]) ? $pilihanKuisoner[0] : null;
+                if (isset($pilihanKuisoner[0])) {
+                    $hasilKuisoner[] = $pilihanKuisoner[0];
+                }
             }
             if ($value->jenis == 3) {
                 // Panggil fungsi dan simpan hasilnya
                 $pilihanVisual = UjianServiceController::pilihan_visual_siswa($value->kode, $siswa->id);
                 // Pastikan hasilnya adalah array, dan cek apakah indeks [0][0] ada
-                $hasilVisual[] = isset($pilihanVisual[0]) ? $pilihanVisual[0] : null;
+                if (isset($pilihanVisual[0])) {
+                    $hasilVisual[] = $pilihanVisual[0];
+                }
             }
         }
 
@@ -2089,7 +2097,7 @@ class UjianGuruController extends Controller
 
     function create_ujian_intruksi($id)
     {
-        $ujian = Ujian::whereId($id)->first();
+        $ujian = Ujian::whereId($id)->firstOrFail();
         $intruksi = IntruksiUjian::where('kode', $ujian->kode)->get();
         // dd($intruksi->kode);
         return view('guru.ujian.create-intruksi-pg', [

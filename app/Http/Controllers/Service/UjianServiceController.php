@@ -86,6 +86,10 @@ class UjianServiceController extends Controller
             // dd($mergeUjian);
         }
 
+        if (!$mergeUjian) {
+            abort(404, 'Ujian pada merge ujian ini tidak ditemukan.');
+        }
+
         $dataEndTime = [
             'waktu_berakhir' => '00-00-00'
         ];

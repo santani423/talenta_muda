@@ -331,7 +331,7 @@ class AdminController extends Controller
     }
     public function impor_siswa()
     {
-        return response()->download('assets/file-excel/siswa.xlsx');
+        return response()->download(public_path('assets/file-excel/siswa.xlsx'));
     }
     public function impor_siswa_(Request $request)
     {
@@ -560,7 +560,7 @@ class AdminController extends Controller
     }
     public function impor_guru()
     {
-        return response()->download('assets/file-excel/guru.xlsx');
+        return response()->download(public_path('assets/file-excel/guru.xlsx'));
     }
     public function impor_guru_(Request $request)
     {

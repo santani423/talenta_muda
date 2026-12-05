@@ -192,7 +192,7 @@ Route::get('/guru/hasil_ujian_siswa/{kode}/{id}', [UjianGuruController::class, '
 
 
 // ==>Merge Ujian
-Route::resource('/guru/merge_ujian', MergeUjianController::class)->middleware('is_guru');
+Route::resource('/guru/merge_ujian', MergeUjianController::class)->except(['destroy'])->middleware('is_guru');
 // ==>Merge Ujian
 Route::get('/guru/laporan_ujian_siswa', [LaporanController::class,'laporan_ujian_siswa'])->name('guru.laporan_ujian_siswa')->middleware('is_guru');
 
@@ -253,7 +253,6 @@ Route::post('/upload-soal-visual', [UjianSiswaController::class, 'uploadSoalVisu
 
 // Penilaian
 
-Route::get('/siswa/{siswa_id}/{kode}', [PenilaianSiswaController::class, 'hasil_ujian']);
 Route::get('/siswa/pg/{siswa_id}/{kode}', [PenilaianSiswaController::class, 'ujan_pg']);
 Route::get('/siswa/visual/{siswa_id}/{kode}', [PenilaianSiswaController::class, 'ujan_visual']);
 Route::get('/siswa/essay/{siswa_id}/{kode}', [PenilaianSiswaController::class, 'ujan_essay']);

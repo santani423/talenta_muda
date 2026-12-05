@@ -203,6 +203,19 @@ git clone <repository-url> TalentaMuda
 cd TalentaMuda
 ```
 
+**1a. Siapkan folder `public/`**
+
+Folder `public/` (berisi `index.php`, `.htaccess`, dan seluruh aset tema, gambar soal, dll.) **tidak** disimpan langsung di git, melainkan di arsip `public.zip` yang disimpan dengan **Git LFS**. Tanpa folder ini `php artisan serve` gagal dengan pesan `The provided cwd ".../public" does not exist`.
+
+```bash
+brew install git-lfs        # atau lihat https://git-lfs.com
+git lfs install --local
+git lfs pull                # unduh isi asli public.zip (~80 MB)
+unzip public.zip            # menghasilkan folder public/
+```
+
+> Jika `public.zip` hanya berukuran ~130 byte, itu berarti yang terunduh baru *pointer* LFS — jalankan `git lfs pull` terlebih dahulu.
+
 **2. Install dependensi PHP**
 ```bash
 composer install
@@ -317,7 +330,7 @@ MAIL_FROM_NAME="${APP_NAME}"
 # ─────────────────────────────────────────
 # FILESYSTEM
 # ─────────────────────────────────────────
-FILESYSTEM_DISK=local          # Disk default untuk upload file
+FILESYSTEM_DISK=public         # WAJIB public: upload disimpan & disajikan dari folder public/
 ```
 
 > **Penting untuk Production:**
@@ -1366,6 +1379,12 @@ crontab -e
 ---
 
 ## 22. Troubleshooting & Solusi Umum
+
+### Error: `The provided cwd ".../public" does not exist`
+Folder `public/` belum ada. Ikuti langkah **1a** di Bagian 5 (ambil `public.zip` lewat Git LFS lalu ekstrak).
+
+### File yang diunggah (materi, tugas, avatar, gambar Summernote) tidak tampil
+Pastikan `FILESYSTEM_DISK=public` di `.env`. Dengan nilai `local`, file tersimpan di `storage/app/` yang tidak dapat diakses dari browser.
 
 ### Error: `Class "App\Http\Middleware\IsAdmin" not found`
 ```bash

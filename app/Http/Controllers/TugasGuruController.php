@@ -290,7 +290,7 @@ class TugasGuruController extends Controller
 
     public function tugas_siswa($id)
     {
-        $tugas_siswa = TugasSiswa::firstWhere('id', $id);
+        $tugas_siswa = TugasSiswa::where('id', $id)->firstOrFail();
 
         return view('guru.tugas.tugas-siswa', [
             'title' => 'Lihat Tugas',
