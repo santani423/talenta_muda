@@ -1,0 +1,33 @@
+sequenceDiagram
+    actor P as Peserta
+    participant D as SiswaController
+    participant V as Halaman soal (Blade + JavaScript)
+    participant C as UjianSiswaController
+    participant S as UjianServiceController
+    participant DB as Basis Data MySQL
+    P->>D: GET /siswa (dashboard)
+    D->>DB: buat waktu_ujian untuk tiap part paket batch peserta (bila belum ada)
+    D-->>P: daftar paket tes + tombol Kerjakan
+    P->>C: GET /siswa/instruksi/{kode_merge}
+    C->>S: setEndTimeForExam(kode_merge)
+    S->>DB: pastikan baris waktu_ujian part berikutnya ada
+    C-->>P: halaman instruksi/simulasi atau redirect ke lembar soal
+    P->>C: GET /siswa/ujian/{kode_merge}
+    C->>S: createOrRetrievePgSiswa(kode_part)
+    S->>DB: INSERT pg_siswa per soal (shuffle bila acak = 1)
+    C-->>V: lembar soal
+    V->>C: POST /siswa/ujian/simulasi-finish {kode_ujian, time}
+    C->>S: startUjian(kode_ujian, time)
+    S->>DB: UPDATE waktu_mulai, waktu_berakhir (hanya bila kosong)
+    C-->>V: {waktu_berakhir}
+    V->>V: hitung mundur setiap 1 detik
+    loop setiap jawaban
+        P->>V: pilih opsi
+        V->>C: POST /siswa/simpan_pg {idDetail, id_pg, jawaban}
+        C->>DB: UPDATE pg_siswa SET jawaban, benar
+    end
+    alt peserta menekan Next di soal terakhir atau waktu habis
+        V->>C: POST /siswa/ujian {kode, kode_merge_ujian, pilihan-*}
+        C->>DB: UPDATE jawaban, lalu UPDATE waktu_ujian SET selesai = 1
+        C-->>P: redirect /siswa/instruksi/{kode_merge} (part berikutnya)
+    end

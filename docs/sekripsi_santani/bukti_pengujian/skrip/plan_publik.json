@@ -1,0 +1,21 @@
+{
+ "name": "publik",
+ "base": "http://127.0.0.1:8765",
+ "viewport": {
+  "width": 1366,
+  "height": 768,
+  "mobile": false,
+  "deviceScaleFactor": 1
+ },
+ "steps": [
+  {
+   "url": "/login",
+   "shot": "web_01_login.png"
+  },
+  {
+   "url": "/register",
+   "shot": "web_02_registrasi.png",
+   "full": true
+  }
+ ]
+}

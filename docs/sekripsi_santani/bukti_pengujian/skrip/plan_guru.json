@@ -1,0 +1,101 @@
+{
+ "name": "guru",
+ "base": "http://127.0.0.1:8765",
+ "viewport": {
+  "width": 1366,
+  "height": 768,
+  "mobile": false,
+  "deviceScaleFactor": 1
+ },
+ "steps": [
+  {
+   "clearCookies": true,
+   "url": "/login",
+   "wait": 800
+  },
+  {
+   "name": "login egi.suni@gmail.com",
+   "eval": "document.querySelector('input[name=email]').value='egi.suni@gmail.com';document.querySelector('input[name=password]').value='123';document.querySelector('input[name=password]').form.submit();true",
+   "waitNav": true,
+   "wait": 1500
+  },
+  {
+   "url": "/guru",
+   "shot": "web_09_user_dashboard.png"
+  },
+  {
+   "url": "/guru/ujian",
+   "shot": "web_10_user_daftar_tes.png",
+   "wait": 2500
+  },
+  {
+   "url": "/guru/ujian/part1_1",
+   "wait": 2500
+  },
+  {
+   "eval": "(()=>{const s=document.createElement('style');s.textContent='img{filter:blur(9px)!important} tbody td{filter:blur(5px)!important}';document.head.appendChild(s);return 'blur';})()",
+   "after": 500
+  },
+  {
+   "shot": "web_11_user_detail_tes_pg.png"
+  },
+  {
+   "url": "/guru/merge_ujian",
+   "shot": "web_12_user_merge_tes.png",
+   "wait": 2000
+  },
+  {
+   "eval": "(()=>{const b=[...document.querySelectorAll('a,button')].find(x=>x.textContent.trim()==='Tambah'); if(!b) return 'tidak ada'; b.click(); return b.tagName+' '+(b.getAttribute('href')||b.getAttribute('data-target')||'');})()",
+   "after": 2500
+  },
+  {
+   "shot": "web_13_user_buat_merge_tes.png"
+  },
+  {
+   "url": "/guru/laporan_ujian_siswa",
+   "wait": 14000
+  },
+  {
+   "shot": "web_14_user_laporan.png"
+  },
+  {
+   "eval": "(()=>{const t=document.querySelector('.table-responsive')||document.querySelector('table').parentElement; t.scrollLeft=1400; return t.scrollWidth;})()",
+   "after": 1000
+  },
+  {
+   "shot": "web_14b_user_laporan_kolom_kepribadian.png"
+  },
+  {
+   "eval": "(()=>{const t=document.querySelector('.table-responsive')||document.querySelector('table').parentElement; t.scrollLeft=0; const b=document.querySelector('[data-target=\"#modalHasilTes\"]'); b.click(); return 'klik';})()",
+   "after": 8000
+  },
+  {
+   "eval": "(()=>{const s=document.createElement('style');s.textContent='#modalHasilTes table{filter:blur(5px)!important}';document.head.appendChild(s);return 'blur';})()",
+   "after": 500
+  },
+  {
+   "shot": "web_15_user_laporan_hasil_tes.png"
+  },
+  {
+   "eval": "(()=>{const m=document.querySelector('#modalHasilTes .modal-body'); m.scrollTop=m.scrollHeight*0.35; return m.scrollHeight;})()",
+   "after": 1500
+  },
+  {
+   "shot": "web_16_user_laporan_grafik_1.png"
+  },
+  {
+   "eval": "(()=>{const m=document.querySelector('#modalHasilTes .modal-body'); m.scrollTop=m.scrollHeight*0.65; return m.scrollTop;})()",
+   "after": 1500
+  },
+  {
+   "shot": "web_16b_user_laporan_grafik_2.png"
+  },
+  {
+   "eval": "(()=>{const m=document.querySelector('#modalHasilTes .modal-body'); m.scrollTop=m.scrollHeight; return m.scrollTop;})()",
+   "after": 1500
+  },
+  {
+   "shot": "web_16c_user_laporan_grafik_3.png"
+  }
+ ]
+}

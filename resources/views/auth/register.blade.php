@@ -477,7 +477,7 @@
 
     <!-- END GLOBAL MANDATORY SCRIPTS -->
     <script src="{{ url("/assets/cbt-malela") }}/assets/js/authentication/form-1.js"></script>
-    {!! session('pesan'); !!}
+    {!! session('pesan') !!}
 
     <script>
         $(document).ready(function(){$("#myform");const i=$("#saya_siswa"),e=$(".siswa-field");e.hide(),i.on("click",function(){$(this).is(":checked")?(e.show(),e.find("input").attr("required",!0),e.find("select").attr("required",!0)):(e.hide(),e.find("input").attr("required",!1),e.find("select").attr("required",!1))})});

@@ -1,0 +1,10 @@
+[
+ {
+  "step": "login sampel.aditya.pratama@example.com",
+  "eval": true
+ },
+ {
+  "shot": "web_27_peserta_selesai.png",
+  "page": "Talenta Muda | Ujian Essay | /siswa/slide/merge_ujian_1"
+ }
+]

@@ -1,0 +1,28 @@
+{
+ "name": "peserta_selesai",
+ "base": "http://127.0.0.1:8765",
+ "viewport": {
+  "width": 1366,
+  "height": 768,
+  "mobile": false,
+  "deviceScaleFactor": 1
+ },
+ "steps": [
+  {
+   "clearCookies": true,
+   "url": "/login",
+   "wait": 800
+  },
+  {
+   "name": "login sampel.aditya.pratama@example.com",
+   "eval": "document.querySelector('input[name=email]').value='sampel.aditya.pratama@example.com';document.querySelector('input[name=password]').value='SAMPEL-001';document.querySelector('input[name=password]').form.submit();true",
+   "waitNav": true,
+   "wait": 1500
+  },
+  {
+   "url": "/siswa/slide/merge_ujian_1",
+   "shot": "web_27_peserta_selesai.png",
+   "wait": 2500
+  }
+ ]
+}

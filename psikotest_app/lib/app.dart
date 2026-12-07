@@ -7,13 +7,15 @@ import 'core/theme/app_theme.dart';
 import 'data/repositories/auth_repository.dart';
 import 'data/repositories/exam_repository.dart';
 import 'data/repositories/notification_repository.dart';
+import 'data/repositories/registration_repository.dart';
 import 'navigation/app_router.dart';
 import 'navigation/app_routes.dart';
 
 class PsikoTestApp extends StatefulWidget {
   const PsikoTestApp({super.key, this.state});
 
-  /// Dapat diisi saat pengujian; default memakai repository dummy.
+  /// Dapat diisi saat pengujian. Default: registrasi lewat API Laravel,
+  /// selebihnya repository dummy.
   final AppState? state;
 
   @override
@@ -27,6 +29,7 @@ class _PsikoTestAppState extends State<PsikoTestApp> {
         authRepository: const DummyAuthRepository(),
         examRepository: DummyExamRepository(),
         notificationRepository: const DummyNotificationRepository(),
+        registrationRepository: ApiRegistrationRepository(),
       );
 
   @override

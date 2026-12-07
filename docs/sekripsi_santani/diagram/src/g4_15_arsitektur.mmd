@@ -1,0 +1,24 @@
+flowchart LR
+    subgraph KLIEN["Sisi Klien"]
+        B1["Peramban web<br/>(Admin, User, Peserta)<br/>Blade + jQuery + Chart.js + html2pdf.js"]
+        B2["Aplikasi Android PsikoTest<br/>(Flutter, Material 3, paket http)"]
+    end
+    subgraph SERVER["Server Aplikasi (Laravel 10, PHP 8.1+)"]
+        R1["routes/web.php<br/>middleware is_admin / is_guru / is_siswa"]
+        R2["routes/api.php<br/>/api/kelas, /api/register,<br/>/api/laporan/*, /api/siswa/ujian/IQCFIT"]
+        C1["Controller<br/>AuthController, AdminController,<br/>UjianGuruController, MergeUjianController,<br/>UjianSiswaController, LaporanApiController,<br/>RegistrasiApiController"]
+        SV["Service<br/>RegistrasiSiswaService,<br/>UjianServiceController"]
+        M1["Model Eloquent (51 model)"]
+        ST["Penyimpanan berkas<br/>public/ujian_seeder, storage/app/public"]
+    end
+    DB[("MySQL<br/>55 tabel, relasi logis via kolom id/kode")]
+    B1 -- "HTTP: halaman, form + CSRF, AJAX" --> R1
+    B1 -- "fetch JSON (laporan)" --> R2
+    B2 -- "HTTP JSON (registrasi)" --> R2
+    DM["Data dummy di perangkat<br/>(login, bank soal, ujian, riwayat)<br/>– dalam pengembangan"]
+    B2 -.-> DM
+    R1 --> C1
+    R2 --> C1
+    C1 --> SV --> M1
+    C1 --> M1 --> DB
+    C1 --> ST

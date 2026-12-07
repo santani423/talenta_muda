@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/models/exam_result.dart';
 import '../features/auth/login_screen.dart';
+import '../features/auth/register_screen.dart';
 import '../features/exam/exam_screen.dart';
 import '../features/exam/instructions_screen.dart';
 import '../features/profile/settings_screen.dart';
@@ -16,6 +17,8 @@ abstract final class AppRouter {
     return switch (settings.name) {
       AppRoutes.splash => _fade(settings, const SplashScreen()),
       AppRoutes.login => _fade(settings, const LoginScreen()),
+      // Mengembalikan email peserta (String) setelah registrasi berhasil.
+      AppRoutes.register => _slide<String>(settings, const RegisterScreen()),
       AppRoutes.home => _fade(settings, const MainShell()),
       AppRoutes.examInstructions => _slide(
         settings,

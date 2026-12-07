@@ -34,9 +34,16 @@ Akun demo juga bisa diisi otomatis dari halaman login:
 
 ```
 Splash → Login → Beranda → Petunjuk Ujian → Ujian → Konfirmasi → Hasil → Detail Hasil
+         Login → Daftar Akun → (verifikasi email) → Login
                  Beranda → Riwayat → Detail
                  Beranda → Profil → Pengaturan / Bantuan / Tentang / Keluar
 ```
+
+- Form Daftar Akun memakai field yang sama dengan halaman daftar di web: nama,
+  email, tempat & tanggal lahir, jenis kelamin, kelas, dan password. Ini
+  satu-satunya fitur yang sudah tersambung ke Laravel (lihat di bawah): data
+  masuk ke tabel `siswa`, dan pesan sukses mengikuti
+  `REGISTRATION_EMAIL_VERIFICATION` di `.env` Laravel. Login masih dummy.
 
 - Ujian berisi 120 soal dummy (logika, numerik, verbal, dan figural/visual)
   dengan durasi 90 menit. 16 soal ditulis manual, sisanya dibangkitkan secara
@@ -75,11 +82,12 @@ ragu-ragu) ada di `features/exam/exam_controller.dart`, terpisah dari UI.
 ## Integrasi API (Laravel) nanti
 
 Halaman tidak mengakses data dummy secara langsung. Semua data diambil
-melalui tiga interface di `lib/data/repositories/`:
+melalui interface di `lib/data/repositories/`:
 
 | Interface                | Metode                                                                              |
 | ------------------------ | ----------------------------------------------------------------------------------- |
 | `AuthRepository`         | `login`, `logout`                                                                   |
+| `RegistrationRepository` | `getClasses`, `register` (**sudah memakai API**: `ApiRegistrationRepository`)       |
 | `ExamRepository`         | `getActiveExam`, `getQuestions`, `getResultForExam`, `submitExam`, `getHistory`     |
 | `NotificationRepository` | `getNotifications`                                                                  |
 
@@ -94,30 +102,20 @@ Untuk menyambungkan ke backend:
    versi API, kunci jawaban sebaiknya hanya ada di server, dan `submitExam`
    cukup mengirim jawaban lalu menerima `ExamResult`. Model `Question`
    sengaja tidak menyimpan kunci jawaban.
-4. Kesalahan login dilempar sebagai `AuthException` dan pesannya sudah
-   ditampilkan di halaman login.
+4. Kesalahan login dan registrasi dilempar sebagai `AuthException` dan
+   pesannya sudah ditampilkan di halaman masing-masing.
+5. Registrasi sudah tersambung: `ApiRegistrationRepository` memanggil
+   `GET /api/kelas` dan `POST /api/register` (`RegistrasiApiController`,
+   memakai `RegistrasiSiswaService` yang sama dengan form web). Respons 201
+   berisi `verification_required`; error validasi 422 berisi `errors`.
 
-## Pengujian
+### Menjalankan dengan server Laravel lokal
 
-```bash
-flutter analyze
-flutter test
-```
-
-Test yang tersedia:
-
-- `exam_controller_test.dart`: logika ujian (jawaban, ragu-ragu, navigasi,
-  timer).
-- `dummy_data_test.dart`: validitas bank soal, penilaian, dan login dummy.
-- `app_flow_test.dart`: alur lengkap dari splash sampai logout pada beberapa
-  ukuran layar (320×568, 411×731, 360×640 dengan teks 1.3×, tablet 800×1280).
-  Error layout seperti overflow otomatis menggagalkan test.
-- `exam_time_up_test.dart`: jawaban tersimpan otomatis saat waktu habis.
-- `login_keyboard_test.dart`: halaman login tetap bisa digulir saat keyboard
-  terbuka di layar kecil.
-
-## Lisensi aset
-
-- Font Poppins: SIL Open Font License (`assets/fonts/OFL.txt`).
-- Ikon: [Lucide](https://lucide.dev) (ISC) melalui `lucide_icons_flutter`.
-  Ikon launcher Android memakai path ikon Lucide "brain" dan "check".
+1. Jalankan Laravel agar bisa diakses dari HP (bukan hanya `127.0.0.1`):
+   `php artisan serve --host=0.0.0.0 --port=8000`
+2. HP dan komputer harus di WiFi yang sama. Alamat server default ada di
+   `lib/core/config/api_config.dart`; ganti tanpa mengubah kode dengan
+   `flutter run --dart-define=API_BASE_URL=http://<IP-komputer>:8000`
+   (lihat IP dengan `ipconfig getifaddr en0` di Mac).
+3. Build debug mengizinkan HTTP biasa (`android/app/src/debug/AndroidManifest.xml`).
+   Untuk build release, gunakan server HTTPS.

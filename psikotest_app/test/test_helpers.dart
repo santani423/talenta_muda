@@ -7,13 +7,20 @@ import 'package:psikotest/data/dummy/dummy_data.dart';
 import 'package:psikotest/data/repositories/auth_repository.dart';
 import 'package:psikotest/data/repositories/exam_repository.dart';
 import 'package:psikotest/data/repositories/notification_repository.dart';
+import 'package:psikotest/data/repositories/registration_repository.dart';
 import 'package:psikotest/features/splash/splash_screen.dart';
 
 /// AppState dengan repository dummy tanpa jeda agar test cepat.
-AppState buildTestState({ExamRepository? examRepository}) => AppState(
+AppState buildTestState({
+  ExamRepository? examRepository,
+  RegistrationRepository? registrationRepository,
+}) => AppState(
   authRepository: const DummyAuthRepository(latency: Duration.zero),
   examRepository: examRepository ?? DummyExamRepository(latency: Duration.zero),
   notificationRepository: const DummyNotificationRepository(),
+  registrationRepository:
+      registrationRepository ??
+      DummyRegistrationRepository(latency: Duration.zero),
 );
 
 Finder buttonWithLabel(String label) => find.widgetWithText(AppButton, label);

@@ -1,0 +1,287 @@
+[
+ {
+  "tap": "contoh: nama@email.com",
+  "at": {
+   "tag": "INPUT",
+   "role": "",
+   "label": "contoh: nama@email.com",
+   "x": 210,
+   "y": 360,
+   "w": 371,
+   "h": 49
+  }
+ },
+ {
+  "tap": "Masukkan password",
+  "at": {
+   "tag": "INPUT",
+   "role": "",
+   "label": "Masukkan password",
+   "x": 210,
+   "y": 444,
+   "w": 371,
+   "h": 49
+  }
+ },
+ {
+  "tap": "Masuk",
+  "at": {
+   "tag": "FLT-SEMANTICS",
+   "role": "button",
+   "label": "Masuk",
+   "x": 206,
+   "y": 508,
+   "w": 363,
+   "h": 44
+  }
+ },
+ {
+  "shot": "android_08_beranda.png"
+ },
+ {
+  "tap": "Mulai Ujian",
+  "at": {
+   "tag": "FLT-SEMANTICS",
+   "role": "button",
+   "label": "Mulai Ujian",
+   "x": 259,
+   "y": 202,
+   "w": 237,
+   "h": 36
+  }
+ },
+ {
+  "tap": "Saya telah membaca",
+  "at": {
+   "tag": "FLT-SEMANTICS",
+   "role": "checkbox",
+   "label": "Saya telah membaca dan memahami petunjuk",
+   "x": 206,
+   "y": 636,
+   "w": 371,
+   "h": 54
+  }
+ },
+ {
+  "shot": "android_09_petunjuk.png"
+ },
+ {
+  "tap": "Mulai Ujian",
+  "at": {
+   "tag": "FLT-SEMANTICS",
+   "role": "button",
+   "label": "Mulai Ujian",
+   "x": 206,
+   "y": 693,
+   "w": 371,
+   "h": 44
+  }
+ },
+ {
+  "tap": "Pilihan B",
+  "at": {
+   "tag": "FLT-SEMANTICS",
+   "role": "radio",
+   "label": "Pilihan B B segitiga",
+   "x": 205,
+   "y": 302,
+   "w": 116,
+   "h": 116
+  }
+ },
+ {
+  "shot": "android_10_soal.png"
+ },
+ {
+  "tap": "Selanjutnya",
+  "at": {
+   "tag": "FLT-SEMANTICS",
+   "role": "button",
+   "label": "Selanjutnya",
+   "x": 318,
+   "y": 693,
+   "w": 154,
+   "h": 44
+  }
+ },
+ {
+  "tap": "Pilihan A",
+  "at": {
+   "tag": "FLT-SEMANTICS",
+   "role": "radio",
+   "label": "Pilihan A A Rani mungkin membawa kartu identitas",
+   "x": 206,
+   "y": 327,
+   "w": 371,
+   "h": 70
+  }
+ },
+ {
+  "tap": "Ragu-ragu",
+  "at": {
+   "tag": "FLT-SEMANTICS",
+   "role": "button",
+   "label": "Ragu-ragu",
+   "x": 155,
+   "y": 693,
+   "w": 154,
+   "h": 44
+  }
+ },
+ {
+  "shot": "android_11_soal_ragu.png"
+ },
+ {
+  "tap": "Selanjutnya",
+  "at": {
+   "tag": "FLT-SEMANTICS",
+   "role": "button",
+   "label": "Selanjutnya",
+   "x": 318,
+   "y": 693,
+   "w": 154,
+   "h": 44
+  }
+ },
+ {
+  "tap": "Pilihan C",
+  "at": {
+   "tag": "FLT-SEMANTICS",
+   "role": "radio",
+   "label": "Pilihan C C 64",
+   "x": 206,
+   "y": 443,
+   "w": 371,
+   "h": 60
+  }
+ },
+ {
+  "tap": "Daftar Soal",
+  "at": {
+   "tag": "FLT-SEMANTICS",
+   "role": "button",
+   "label": "Daftar Soal",
+   "x": 379,
+   "y": 32,
+   "w": 40,
+   "h": 40
+  }
+ },
+ {
+  "shot": "android_12_daftar_soal.png"
+ },
+ {
+  "tap": "Selesaikan Ujian",
+  "at": {
+   "tag": "FLT-SEMANTICS",
+   "role": "button",
+   "label": "Selesaikan Ujian",
+   "x": 206,
+   "y": 693,
+   "w": 363,
+   "h": 44
+  }
+ },
+ {
+  "shot": "android_13_konfirmasi_selesai.png"
+ },
+ {
+  "tap": "Ya, Selesaikan",
+  "at": {
+   "tag": "FLT-SEMANTICS",
+   "role": "button",
+   "label": "Ya, Selesaikan",
+   "x": 287,
+   "y": 532,
+   "w": 152,
+   "h": 40
+  }
+ },
+ {
+  "shot": "android_14_hasil.png"
+ },
+ {
+  "tap": "Lihat Detail Hasil",
+  "at": {
+   "tag": "FLT-SEMANTICS",
+   "role": "button",
+   "label": "Lihat Detail Hasil",
+   "x": 206,
+   "y": 637,
+   "w": 371,
+   "h": 44
+  }
+ },
+ {
+  "shot": "android_15_detail_hasil.png"
+ },
+ {
+  "tap": "Kembali",
+  "at": {
+   "tag": "FLT-SEMANTICS",
+   "role": "button",
+   "label": "Kembali",
+   "x": 28,
+   "y": 32,
+   "w": 40,
+   "h": 40
+  }
+ },
+ {
+  "tap": "Kembali ke Beranda",
+  "at": {
+   "tag": "FLT-SEMANTICS",
+   "role": "button",
+   "label": "Kembali ke Beranda",
+   "x": 206,
+   "y": 693,
+   "w": 371,
+   "h": 44
+  }
+ },
+ {
+  "tap": "Riwayat",
+  "at": {
+   "tag": "FLT-SEMANTICS",
+   "role": "tab",
+   "label": "Riwayat",
+   "x": 206,
+   "y": 697,
+   "w": 137,
+   "h": 68
+  }
+ },
+ {
+  "shot": "android_16_riwayat.png"
+ },
+ {
+  "tap": "Profil",
+  "at": {
+   "tag": "FLT-SEMANTICS",
+   "role": "tab",
+   "label": "Profil",
+   "x": 343,
+   "y": 697,
+   "w": 137,
+   "h": 68
+  }
+ },
+ {
+  "shot": "android_17_profil.png"
+ },
+ {
+  "tap": "Pengaturan Aplikasi",
+  "at": {
+   "tag": "FLT-SEMANTICS",
+   "role": "button",
+   "label": "Pengaturan Aplikasi Notifikasi dan preferensi ujian",
+   "x": 206,
+   "y": 699,
+   "w": 371,
+   "h": 68
+  }
+ },
+ {
+  "shot": "android_18_pengaturan.png"
+ }
+]

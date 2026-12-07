@@ -227,7 +227,7 @@
 </div>
 <!-- END MODAL -->
 
-{!! session('pesan'); !!}
+{!! session('pesan') !!}
 
 <script>
 

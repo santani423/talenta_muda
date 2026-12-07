@@ -1,0 +1,169 @@
+erDiagram
+    KELAS ||..o{ SISWA : "kelas_id"
+    KELAS ||..o{ MERGE_UJIAN : "kelas_id"
+    KELAS ||..o{ GURUKELAS : "kelas_id"
+    GURU ||..o{ GURUKELAS : "guru_id"
+    GURU ||..o{ GURUMAPEL : "guru_id"
+    MAPEL ||..o{ GURUMAPEL : "mapel_id"
+    GURU ||..o{ UJIAN : "guru_id"
+    MAPEL ||..o{ UJIAN : "mapel_id"
+    MERGE_UJIAN ||..o{ RELASI_UJIAN_MERGE : "kode_merge_ujian"
+    UJIAN ||..o{ RELASI_UJIAN_MERGE : "kode_ujian"
+    UJIAN ||..o{ INTRUKSI_UJIANS : "kode"
+    UJIAN ||..o{ DETAIL_UJIAN : "kode"
+    UJIAN ||..o{ DETAIL_VISUAL : "kode"
+    UJIAN ||..o{ DETAIL_ESSAY : "kode"
+    UJIAN ||..o{ DETAIL_KUISONER : "kode"
+    DETAIL_ESSAY ||..o{ JAWABAN_ESSAYS : "detail_essay_id"
+    JENIS_JAWABAN_KUESIONER ||..o{ DETAIL_JAWABAN_KUESIONER : "jenis_jawaban_kuesioner_id"
+    JENIS_JAWABAN_KUESIONER ||..o{ DETAIL_KUISONER : "jenis_jawaban_kuesioner_id"
+    SISWA ||..o{ WAKTU_UJIAN : "siswa_id"
+    UJIAN ||..o{ WAKTU_UJIAN : "kode"
+    SISWA ||..o{ PG_SISWA : "siswa_id"
+    DETAIL_UJIAN ||..o{ PG_SISWA : "detail_ujian_id"
+    SISWA ||..o{ VISUAL_SISWA : "siswa_id"
+    DETAIL_VISUAL ||..o{ VISUAL_SISWA : "detail_visual_id"
+    SISWA ||..o{ ESSAY_SISWA : "siswa_id"
+    DETAIL_ESSAY ||..o{ ESSAY_SISWA : "detail_ujian_id"
+    SISWA ||..o{ KUESIONER_SISWA : "siswa_id"
+    DETAIL_KUISONER ||..o{ KUESIONER_SISWA : "detail_kuisoner"
+    DETAIL_JAWABAN_KUESIONER ||..o{ KUESIONER_SISWA : "detail_jawaban_kuesioner_id"
+    DETAIL_KUISONER ||..o{ DETAIL_KUISONER_FACETS : "detail_kuisoner_id"
+    FACETS ||..o{ DETAIL_KUISONER_FACETS : "kode_facet"
+    DOMAINS ||..o{ DOMAIN_FACETS : "domain_id"
+    FACETS ||..o{ DOMAIN_FACETS : "kode_facet"
+    DETAIL_KUISONER ||..o{ DETAIL_KUISONER_SEKALAS : "detail_kuisoner_id"
+    SEKALAS ||..o{ DETAIL_KUISONER_SEKALAS : "kode_sekala"
+    SISWA {
+        bigint id PK
+        varchar nis UK
+        varchar nama_siswa
+        varchar gender
+        bigint kelas_id "relasi logis ke KELAS"
+        varchar email UK
+        varchar password "hash bcrypt"
+        int role "3"
+        tinyint is_active
+        varchar tempat_lahir
+        varchar tanggal_lahir
+    }
+    KELAS {
+        bigint id PK
+        varchar nama_kelas "Batch"
+        enum status "aktif atau nonaktif"
+    }
+    UJIAN {
+        bigint id PK
+        varchar kode "kode part"
+        varchar nama
+        int jenis "0 PG, 1 isian, 2 kuesioner, 3 visual"
+        bigint guru_id
+        bigint kelas_id
+        bigint mapel_id
+        int nilai_tambahan
+        int jam
+        int menit
+        int acak
+    }
+    MERGE_UJIAN {
+        bigint id PK
+        varchar kode
+        varchar nama
+        int kelas_id
+    }
+    RELASI_UJIAN_MERGE {
+        bigint id PK
+        varchar kode_ujian
+        varchar kode_merge_ujian
+        int urutan
+    }
+    WAKTU_UJIAN {
+        bigint id PK
+        varchar kode
+        bigint siswa_id
+        varchar waktu_mulai
+        varchar waktu_berakhir
+        tinyint selesai "NOT NULL default 0"
+    }
+    DETAIL_UJIAN {
+        bigint id PK
+        varchar kode
+        longtext soal
+        varchar pg_1_sd_pg_6
+        varchar jawaban "kunci"
+    }
+    DETAIL_VISUAL {
+        bigint id PK
+        varchar kode
+        longtext soal
+        varchar jawaban_1 "kunci 1"
+        varchar jawaban_2 "kunci 2"
+    }
+    DETAIL_ESSAY {
+        bigint id PK
+        varchar kode
+        longtext soal
+        varchar type_kunci_jawaban "text atau number"
+    }
+    JAWABAN_ESSAYS {
+        bigint id PK
+        bigint detail_essay_id
+        varchar jawaban
+        varchar nilai
+    }
+    DETAIL_KUISONER {
+        bigint id PK
+        varchar kode
+        varchar item "pos, neg, positif, negatif"
+        varchar jawaban "kunci B atau S bila ada"
+        bigint jenis_jawaban_kuesioner_id
+        longtext soal
+    }
+    PG_SISWA {
+        bigint id PK
+        bigint detail_ujian_id
+        varchar kode
+        bigint siswa_id
+        varchar jawaban
+        tinyint benar
+        tinyint ragu
+        varchar nilai
+    }
+    VISUAL_SISWA {
+        bigint id PK
+        bigint siswa_id
+        bigint detail_visual_id
+        varchar jawaban_1
+        varchar jawaban_2
+        varchar nilai
+    }
+    ESSAY_SISWA {
+        bigint id PK
+        bigint detail_ujian_id "merujuk DETAIL_ESSAY"
+        bigint siswa_id
+        longtext jawaban
+        int nilai
+    }
+    KUESIONER_SISWA {
+        bigint id PK
+        bigint siswa_id
+        varchar kode
+        varchar detail_kuisoner
+        bigint detail_jawaban_kuesioner_id
+        varchar nilai
+    }
+    SKOR_KALENDERS {
+        bigint id PK
+        varchar total_raw_score
+        varchar usia_dari_tahun
+        varchar usia_dari_bulan
+        varchar usia_sampai_tahun
+        varchar usia_sampai_bulan
+        varchar nilai "IQ"
+    }
+    KLASIFIKASI_IQS {
+        bigint id PK
+        tinyint iq_min
+        tinyint iq_max
+        varchar klasifikasi
+    }

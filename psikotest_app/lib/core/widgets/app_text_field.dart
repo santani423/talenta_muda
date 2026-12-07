@@ -21,6 +21,10 @@ class AppTextField extends StatefulWidget {
     this.focusNode,
     this.autofillHints,
     this.enabled = true,
+    this.readOnly = false,
+    this.onTap,
+    this.suffixIcon,
+    this.textCapitalization = TextCapitalization.none,
   });
 
   final TextEditingController controller;
@@ -36,6 +40,14 @@ class AppTextField extends StatefulWidget {
   final FocusNode? focusNode;
   final Iterable<String>? autofillHints;
   final bool enabled;
+
+  /// Untuk field yang diisi lewat picker (mis. tanggal) melalui [onTap].
+  final bool readOnly;
+  final VoidCallback? onTap;
+
+  /// Ikon di kanan field; diabaikan bila [isPassword] (memakai toggle).
+  final IconData? suffixIcon;
+  final TextCapitalization textCapitalization;
 
   @override
   State<AppTextField> createState() => _AppTextFieldState();
@@ -56,6 +68,9 @@ class _AppTextFieldState extends State<AppTextField> {
           controller: widget.controller,
           focusNode: widget.focusNode,
           enabled: widget.enabled,
+          readOnly: widget.readOnly,
+          onTap: widget.onTap,
+          textCapitalization: widget.textCapitalization,
           obscureText: _obscured,
           enableSuggestions: !widget.isPassword,
           autocorrect: !widget.isPassword,
@@ -83,7 +98,9 @@ class _AppTextFieldState extends State<AppTextField> {
                     ),
                     onPressed: () => setState(() => _obscured = !_obscured),
                   )
-                : null,
+                : widget.suffixIcon == null
+                ? null
+                : Icon(widget.suffixIcon, size: 20),
           ),
         ),
       ],

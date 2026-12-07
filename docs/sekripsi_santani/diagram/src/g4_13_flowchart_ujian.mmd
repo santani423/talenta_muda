@@ -1,0 +1,23 @@
+flowchart TD
+    A(["Mulai"]) --> B["Peserta membuka /siswa/instruksi/{kode_merge}"]
+    B --> C{"Ada part dengan<br/>waktu_ujian.selesai ≠ 1?"}
+    C -- Tidak --> Z1["Tampilkan halaman selesai<br/>'Selamat! Terimakasih!'"] --> Z(["Selesai"])
+    C -- Ya --> D["Ambil part dengan urutan terkecil"]
+    D --> E{"Ada instruksi atau simulasi<br/>untuk part ini?"}
+    E -- Ya --> F["Tampilkan instruksi dan contoh soal"] --> G
+    E -- Tidak --> G{"Jenis part"}
+    G -- "0 = PG" --> H0["/siswa/ujian/{kode}"]
+    G -- "1 = isian" --> H1["/siswa/ujian_essay/{kode}"]
+    G -- "2 = kuesioner" --> H2["/siswa/ujian_kuesioner/{kode}"]
+    G -- "3 = visual" --> H3["/siswa/ujian_visual/{kode}"]
+    H0 & H1 & H2 & H3 --> I{"Lembar jawaban sudah ada?"}
+    I -- Tidak --> J{"ujian.acak = 1?"}
+    J -- Ya --> J1["Buat lembar jawaban dengan urutan soal diacak"] --> K
+    J -- Tidak --> J2["Buat lembar jawaban sesuai urutan id soal"] --> K
+    I -- Ya --> K["Kirim waktu mulai dari jam perangkat peserta"]
+    K --> L{"waktu_berakhir masih kosong?"}
+    L -- Ya --> L1["waktu_mulai = waktu kiriman;<br/>waktu_berakhir = waktu_mulai + jam + menit part"] --> M
+    L -- Tidak --> M["Hitung mundur sampai waktu_berakhir"]
+    M --> N{"Peserta menekan Next di soal terakhir<br/>atau waktu habis?"}
+    N -- "Belum" --> O["Peserta menjawab / menandai ragu-ragu"] --> M
+    N -- "Ya" --> P["Simpan jawaban; waktu_ujian.selesai = 1"] --> B

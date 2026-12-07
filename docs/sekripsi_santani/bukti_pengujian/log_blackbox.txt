@@ -1,0 +1,45 @@
+BB-01 OK  Halaman login: HTTP 200; form email dan password ditemukan
+BB-02 OK  Login admin: HTTP 302 redirect ke /admin; GET /admin HTTP 200
+BB-03 OK  Login: redirect ke /login; pesan: 'Password salah'
+BB-04 OK  Login: redirect ke /login; pesan: 'Akun tidak ditemukan'
+BB-05 OK  Hak akses: /admin: HTTP 302 -> /; /guru: HTTP 302 -> /; /siswa: HTTP 302 -> /
+BB-06 OK  Login user (guru): redirect ke /guru; GET /guru HTTP 200
+BB-07 OK  Login peserta: redirect ke /siswa; GET /siswa HTTP 200
+BB-08 OK  Hak akses: /admin: HTTP 302 -> /; /guru: HTTP 302 -> /
+BB-09 OK  Logout: /logout HTTP 302 -> /login; setelah logout GET /siswa HTTP 302 -> /
+BB-10 OK  Login: redirect ke /login; pesan: 'akun tidak aktif'
+BB-11 OK  Registrasi web: HTTP 200; 6 opsi batch pada form
+BB-12 OK  Registrasi web: HTTP 302 -> /login; data tersimpan: ya (is_active=1, role=3, password ter-hash bcrypt=True)
+BB-13 OK  Registrasi web: HTTP 302 -> /register; jumlah akun dengan email itu tetap 1 (tidak terduplikasi); pesan yang tampil di bawah field: ['The email has already been taken.']
+BB-14 OK  API daftar batch: HTTP 200; 6 batch dikirim, sama dengan batch berstatus aktif di DB: True
+BB-15 OK  API registrasi: HTTP 201; respons: {"message":"Registrasi berhasil. Akun Anda sudah aktif, silakan login.","verification_required":false}
+BB-16 OK  API registrasi: HTTP 422; field yang ditolak: email, gender, kelas_id, nama, password, tanggal_lahir, tempat_lahir; contoh pesan: 'Nama wajib diisi.'
+BB-17 OK  API registrasi: HTTP 422; pesan email: 'Email sudah terdaftar. Gunakan email lain atau masuk dengan email tersebut.'
+BB-18 OK  API registrasi: HTTP 422; pesan email: 'Email tidak valid. Periksa kembali alamat email Anda.'
+BB-19 OK  Kelola peserta: HTTP 200; baris peserta sampel yang tampil: 42
+BB-20 OK  Kelola peserta: HTTP 302 -> /admin/siswa; tersimpan: ['Peserta Tambahan Admin', '2', '1']
+BB-21 OK  Ekspor peserta: HTTP 200; Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet; attachment; filename=data-siswa.xlsx
+BB-22 OK  Kelola batch: HTTP 200; halaman memuat 'Batch 1': True
+BB-23 OK  Kelola batch: HTTP 302; status batch 6: aktif -> nonaktif; /api/kelas sekarang: [1, 2, 3, 4, 5]
+BB-24 BEDA Hak akses: tanpa login: HTTP 302 -> /login; status batch 5 setelah permintaan: nonaktif
+BB-25 OK  Kelola psikotes: HTTP 200
+BB-26 OK  Kelola tes: HTTP 200; nama part yang ditemukan: 3/3
+BB-27 OK  Merge tes: HTTP 200; memuat 'Tes Kepribadian': True
+BB-28 OK  Laporan: HTTP 200; memuat tabel laporan (IQ CFIT): True
+BB-29 OK  API laporan: HTTP 200; jumlah baris peserta: 10
+BB-30 BEDA Reset tes: HTTP 500; jawaban part1_1: 13 -> 13 baris; waktu_ujian: [['2026-11-11 09:21:00', '2026-11-11 10:51:00', '1']]
+BB-31 OK  Hasil tes peserta: HTTP 200
+BB-32 OK  Dashboard peserta: HTTP 200; paket 'Tes Kepribadian' tampil: True
+BB-33 OK  Instruksi tes: HTTP 200; halaman instruksi tampil: True; baris waktu_ujian peserta: 10
+BB-34 OK  Lembar soal: HTTP 200; lembar jawaban dibuat: 13 baris (soal part1_1 = 13)
+BB-35 OK  Timer: HTTP 200; waktu_mulai=2026-12-07 01:53:06; waktu_berakhir=2026-12-07 03:23:06; selisih 90 menit (ujian.jam=1, menit=30)
+BB-36 OK  Timer: HTTP 200; waktu_berakhir sebelum=2026-12-07 03:23:06, sesudah=2026-12-07 03:23:06
+BB-37 OK  Simpan jawaban: HTTP 200; jawaban benar tersimpan ['B', '1'] ; jawaban salah tersimpan ['F', '0'] (format [jawaban, benar])
+BB-38 OK  Selesai part: HTTP 302 -> /siswa/instruksi/merge_ujian_1; waktu_ujian.selesai=1; langkah berikutnya mengarah ke Part 1.2: True
+BB-39 BEDA Keamanan: jawaban milik peserta lain sebelum='c', sesudah permintaan='x' (dipulihkan setelah uji)
+BB-40 BEDA Keamanan: tanpa login: HTTP 200; data nilai peserta dikirim: True
+BB-41 OK  Keamanan: token CSRF salah: HTTP 419
+BB-42 BEDA Validasi data: HTTP 201; akun tersimpan dengan kelas_id 999
+BB-43 BEDA Validasi data: setelah ada peserta dengan kelas_id 999: GET /admin/siswa HTTP 500; GET /admin/ekspor_siswa HTTP 500
+
+Sesuai: 37 dari 43

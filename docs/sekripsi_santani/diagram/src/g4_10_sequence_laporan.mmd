@@ -1,0 +1,21 @@
+sequenceDiagram
+    actor U as User (penguji)
+    participant V as laporan_ujian_siswa.blade.php
+    participant L as LaporanApiController
+    participant DB as Basis Data MySQL
+    U->>V: buka /guru/laporan_ujian_siswa, pilih batch
+    V->>L: GET /api/laporan/siswa?kelas_id&search&per_page
+    L->>DB: SELECT siswa (paginasi)
+    L-->>V: daftar peserta
+    loop setiap baris peserta
+        V->>L: GET /api/laporan/siswa/{id}/semua-nilai
+        L->>DB: ambil jawaban part1_1 … part5_3 dan kunci
+        L->>L: scorePg, scoreVisual, scoreEssay, scoreKuisoner
+        L->>DB: simpan nilai per butir (bila kosong atau 0)
+        L->>L: skor mentah CFIT = part1_1 + part1_2 + part1_3 + part1_4
+        L->>DB: cari skor_kalenders (skor mentah, rentang usia) dan klasifikasi_iqs
+        L-->>V: {siswa, nilai:{tscore, artd, sim, skor_iq, kualifikasi}, parts}
+    end
+    V-->>U: tabel laporan
+    U->>V: tekan "Hasil Tes"
+    V-->>U: modal dengan grafik Chart.js dan tombol Print PDF

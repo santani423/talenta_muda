@@ -3,6 +3,7 @@ import '../models/exam_info.dart';
 import '../models/exam_result.dart';
 import '../models/participant.dart';
 import '../models/question.dart';
+import '../models/registration.dart';
 import 'dummy_questions.dart';
 
 /// Seluruh data dummy aplikasi. Data peserta bersifat fiktif.
@@ -24,6 +25,13 @@ abstract final class DummyData {
     institution: 'Talenta Muda',
     birthDate: DateTime(2001, 3, 14),
   );
+
+  /// Kelas aktif yang dapat dipilih saat registrasi.
+  static const List<ClassGroup> classes = [
+    ClassGroup(id: '1', name: 'Batch 1'),
+    ClassGroup(id: '2', name: 'Batch 2'),
+    ClassGroup(id: '3', name: 'Batch 3'),
+  ];
 
   static const String adminEmail = 'admin@example.com';
   static const String adminPhone = '021-0000-0000';

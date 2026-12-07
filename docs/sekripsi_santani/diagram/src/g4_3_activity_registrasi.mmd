@@ -1,0 +1,16 @@
+flowchart TB
+    subgraph CP["Calon Peserta"]
+        A(["Mulai"]) --> B["Membuka form registrasi<br/>(halaman /register atau layar Daftar Akun di Android)"]
+        D["Mengisi nama, email, tempat dan tanggal lahir,<br/>jenis kelamin, batch, password"] --> E["Menekan tombol Daftar"]
+        H["Memperbaiki isian sesuai pesan"] --> E
+        Z1["Membaca pesan berhasil"] --> Z(["Selesai"])
+    end
+    subgraph SY["Sistem"]
+        B --> C["Mengambil daftar batch berstatus aktif<br/>(GET /api/kelas untuk Android)"] --> D
+        E --> F{"Lolos validasi?<br/>(field wajib, email:dns, email unik, tanggal valid)"}
+        F -- Tidak --> G["Menampilkan pesan validasi<br/>(web: bawah field; API: HTTP 422)"] --> H
+        F -- Ya --> I["Hash password (bcrypt), simpan ke tabel siswa"]
+        I --> J{"REGISTRATION_EMAIL_VERIFICATION aktif?"}
+        J -- Tidak --> K["is_active = 1"] --> Z1
+        J -- Ya --> L["is_active = 0, buat token aktivasi (60 menit),<br/>kirim email verifikasi"] --> Z1
+    end

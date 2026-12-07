@@ -1,0 +1,13 @@
+export DB_CONNECTION=mysql
+export DB_HOST=127.0.0.1
+export DB_PORT=3306
+export DB_DATABASE=talenta_muda_skripsi_uji
+export DB_USERNAME=root
+export DB_PASSWORD=
+export LOG_CHANNEL=stderr
+export SESSION_DRIVER=cookie
+export CACHE_DRIVER=array
+export VIEW_COMPILED_PATH=/private/tmp/claude-501/s/899184545598/scratchpad/uji/views
+export APP_URL=http://127.0.0.1:8765
+export MAIL_MAILER=array
+export REGISTRATION_EMAIL_VERIFICATION=false

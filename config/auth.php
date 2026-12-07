@@ -112,4 +112,17 @@ return [
 
     'password_timeout' => 10800,
 
+    /*
+    |--------------------------------------------------------------------------
+    | Verifikasi Email Saat Registrasi Peserta
+    |--------------------------------------------------------------------------
+    |
+    | true  : setelah daftar, akun belum aktif dan email verifikasi dikirim.
+    | false : email verifikasi tidak dikirim, akun langsung aktif dan peserta
+    |         bisa langsung login.
+    |
+    */
+
+    'registration_email_verification' => (bool) env('REGISTRATION_EMAIL_VERIFICATION', true),
+
 ];

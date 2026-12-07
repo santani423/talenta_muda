@@ -1,0 +1,47 @@
+{
+ "name": "peserta_kuesioner",
+ "base": "http://127.0.0.1:8765",
+ "viewport": {
+  "width": 1366,
+  "height": 768,
+  "mobile": false,
+  "deviceScaleFactor": 1
+ },
+ "steps": [
+  {
+   "clearCookies": true,
+   "url": "/login",
+   "wait": 800
+  },
+  {
+   "name": "login sampel.rangga.wijaya@example.com",
+   "eval": "document.querySelector('input[name=email]').value='sampel.rangga.wijaya@example.com';document.querySelector('input[name=password]').value='SAMPEL-013';document.querySelector('input[name=password]').form.submit();true",
+   "waitNav": true,
+   "wait": 1500
+  },
+  {
+   "url": "/siswa/instruksi/merge_ujian_1",
+   "wait": 2500
+  },
+  {
+   "eval": "(()=>{const s=document.createElement('style');s.textContent='.question{filter:blur(7px)!important} .widget-content img, .question img{filter:blur(9px)!important}';document.head.appendChild(s);return 'blur';})()",
+   "after": 500
+  },
+  {
+   "shot": "web_25_peserta_instruksi_kuesioner.png"
+  },
+  {
+   "url": "/siswa/ujian_kuesioner/merge_ujian_1",
+   "wait": 4000
+  },
+  {
+   "eval": "(()=>{const s=document.createElement('style');s.textContent='.question{filter:blur(7px)!important} .widget-content img, .question img{filter:blur(9px)!important}';document.head.appendChild(s);return 'blur';})();window.scrollTo(0,0)",
+   "after": 800
+  },
+  {
+   "shot": "web_26_peserta_soal_kuesioner.png",
+   "full": true,
+   "maxHeight": 1400
+  }
+ ]
+}

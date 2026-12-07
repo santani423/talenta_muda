@@ -14,6 +14,7 @@ import '../../core/widgets/illustrations.dart';
 import '../../core/widgets/responsive_center.dart';
 import '../../data/repositories/auth_repository.dart';
 import '../../navigation/app_routes.dart';
+import 'widgets/auth_error_banner.dart';
 import 'widgets/demo_account_card.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -83,6 +84,21 @@ class _LoginScreenState extends State<LoginScreen> {
         _errorMessage = null;
       });
     }
+  }
+
+  /// Setelah registrasi berhasil, halaman daftar mengembalikan email peserta
+  /// agar langsung terisi di form login.
+  Future<void> _openRegister() async {
+    FocusScope.of(context).unfocus();
+    final email = await Navigator.of(
+      context,
+    ).pushNamed<String>(AppRoutes.register);
+    if (email == null || !mounted) return;
+    setState(() {
+      _identifierController.text = email;
+      _passwordController.clear();
+      _errorMessage = null;
+    });
   }
 
   void _clearError() {
@@ -172,33 +188,27 @@ class _LoginScreenState extends State<LoginScreen> {
                                 onChanged: (_) => _clearError(),
                                 onFieldSubmitted: (_) => _submit(),
                               ),
-                              AnimatedSize(
-                                duration: const Duration(milliseconds: 220),
-                                curve: Curves.easeOut,
-                                child: _errorMessage == null
-                                    ? const SizedBox(width: double.infinity)
-                                    : Padding(
-                                        padding: const EdgeInsets.only(
-                                          top: AppSpacing.lg,
-                                        ),
-                                        child: _ErrorBanner(
-                                          message: _errorMessage!,
-                                        ),
-                                      ),
-                              ),
+                              AuthErrorBanner(message: _errorMessage),
                               const SizedBox(height: AppSpacing.xxl),
                               AppButton(
                                 label: 'Masuk',
                                 isLoading: _isSubmitting,
                                 onPressed: _submit,
                               ),
-                              const SizedBox(height: AppSpacing.xl),
+                              const SizedBox(height: AppSpacing.md),
+                              AppButton(
+                                label: 'Daftar Akun Baru',
+                                icon: LucideIcons.userPlus,
+                                variant: AppButtonVariant.outline,
+                                onPressed: _isSubmitting ? null : _openRegister,
+                              ),
+                              const SizedBox(height: AppSpacing.lg),
                               Wrap(
                                 alignment: WrapAlignment.center,
                                 crossAxisAlignment: WrapCrossAlignment.center,
                                 children: [
                                   Text(
-                                    'Belum punya akun atau lupa password?',
+                                    'Lupa password atau ada kendala?',
                                     style: textTheme.bodySmall,
                                   ),
                                   TextButton(
@@ -223,45 +233,6 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
             ],
           ),
-        ),
-      ),
-    );
-  }
-}
-
-class _ErrorBanner extends StatelessWidget {
-  const _ErrorBanner({required this.message});
-
-  final String message;
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      liveRegion: true,
-      child: Container(
-        padding: const EdgeInsets.all(AppSpacing.md),
-        decoration: BoxDecoration(
-          color: AppColors.dangerSoft,
-          borderRadius: BorderRadius.circular(AppRadius.sm),
-        ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Icon(
-              LucideIcons.circleAlert,
-              size: 18,
-              color: AppColors.danger,
-            ),
-            const SizedBox(width: AppSpacing.sm),
-            Expanded(
-              child: Text(
-                message,
-                style: Theme.of(
-                  context,
-                ).textTheme.bodySmall?.copyWith(color: AppColors.danger),
-              ),
-            ),
-          ],
         ),
       ),
     );

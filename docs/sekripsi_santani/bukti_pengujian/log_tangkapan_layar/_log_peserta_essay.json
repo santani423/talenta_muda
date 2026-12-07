@@ -1,0 +1,22 @@
+[
+ {
+  "step": "login sampel.rangga.wijaya@example.com",
+  "eval": true
+ },
+ {
+  "eval": "blur"
+ },
+ {
+  "shot": "web_23_peserta_instruksi_essay.png",
+  "page": "Talenta Muda | Intruksi Ujian | /siswa/instruksi/merge_ujian_1"
+ },
+ {
+  "eval": {
+   "interrupted": false
+  }
+ },
+ {
+  "shot": "web_24_peserta_soal_essay.png",
+  "page": "Talenta Muda | Ujian Essay | /siswa/ujian_essay/merge_ujian_1"
+ }
+]

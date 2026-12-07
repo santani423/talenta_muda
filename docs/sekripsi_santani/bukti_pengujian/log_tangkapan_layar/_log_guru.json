@@ -1,0 +1,74 @@
+[
+ {
+  "step": "login egi.suni@gmail.com",
+  "eval": true
+ },
+ {
+  "shot": "web_09_user_dashboard.png",
+  "page": "Talenta Muda | Dashboard Guru | /guru"
+ },
+ {
+  "shot": "web_10_user_daftar_tes.png",
+  "page": "Talenta Muda | Data Ujian | /guru/ujian"
+ },
+ {
+  "eval": "blur"
+ },
+ {
+  "shot": "web_11_user_detail_tes_pg.png",
+  "page": "Talenta Muda | Detail Ujian Pilihan Ganda | /guru/ujian/part1_1"
+ },
+ {
+  "shot": "web_12_user_merge_tes.png",
+  "page": "Talenta Muda | Data Tes | /guru/merge_ujian"
+ },
+ {
+  "eval": "A javascript:void(0)"
+ },
+ {
+  "shot": "web_13_user_buat_merge_tes.png",
+  "page": "Talenta Muda | Data Tes | /guru/merge_ujian"
+ },
+ {
+  "shot": "web_14_user_laporan.png",
+  "page": "Talenta Muda | Data Tes | /guru/laporan_ujian_siswa"
+ },
+ {
+  "eval": 8937
+ },
+ {
+  "shot": "web_14b_user_laporan_kolom_kepribadian.png",
+  "page": "Talenta Muda | Data Tes | /guru/laporan_ujian_siswa"
+ },
+ {
+  "eval": "klik"
+ },
+ {
+  "eval": "blur"
+ },
+ {
+  "shot": "web_15_user_laporan_hasil_tes.png",
+  "page": "Talenta Muda | Data Tes | /guru/laporan_ujian_siswa"
+ },
+ {
+  "eval": 8236
+ },
+ {
+  "shot": "web_16_user_laporan_grafik_1.png",
+  "page": "Talenta Muda | Data Tes | /guru/laporan_ujian_siswa"
+ },
+ {
+  "eval": 5353
+ },
+ {
+  "shot": "web_16b_user_laporan_grafik_2.png",
+  "page": "Talenta Muda | Data Tes | /guru/laporan_ujian_siswa"
+ },
+ {
+  "eval": 7622
+ },
+ {
+  "shot": "web_16c_user_laporan_grafik_3.png",
+  "page": "Talenta Muda | Data Tes | /guru/laporan_ujian_siswa"
+ }
+]

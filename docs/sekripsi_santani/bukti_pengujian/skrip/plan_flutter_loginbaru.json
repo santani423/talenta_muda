@@ -1,0 +1,5 @@
+{"name":"loginbaru","base":"http://127.0.0.1:8766","viewport":{"width":411,"height":731,"mobile":true,"deviceScaleFactor":2},
+ "steps":[{"goto":"/","wait":8000},{"semantics":true},
+  {"tap":"contoh: nama@email.com","role":"INPUT"},{"type":"peserta.uji.android.b.skripsi.lokal@gmail.com"},
+  {"tap":"Masukkan password","role":"INPUT"},{"type":"rahasia123"},
+  {"tap":"Masuk","role":"button","exact":true,"after":3000},{"shot":"android_07_login_akun_baru_ditolak.png"}]}

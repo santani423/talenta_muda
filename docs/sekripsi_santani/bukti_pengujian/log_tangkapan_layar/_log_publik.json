@@ -1,0 +1,10 @@
+[
+ {
+  "shot": "web_01_login.png",
+  "page": "Login Form | /login"
+ },
+ {
+  "shot": "web_02_registrasi.png",
+  "page": "Daftar Akun | /register"
+ }
+]

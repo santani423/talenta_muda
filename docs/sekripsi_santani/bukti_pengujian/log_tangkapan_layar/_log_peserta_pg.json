@@ -1,0 +1,26 @@
+[
+ {
+  "step": "login peserta.uji.registrasi.skripsi.lokal@gmail.com",
+  "eval": true
+ },
+ {
+  "shot": "web_18_peserta_dashboard.png",
+  "page": "Talenta Muda | Dashboard Siswa | /siswa"
+ },
+ {
+  "eval": "blur"
+ },
+ {
+  "shot": "web_19_peserta_instruksi_pg.png",
+  "page": "Talenta Muda | Intruksi Ujian | /siswa/instruksi/merge_ujian_1"
+ },
+ {
+  "eval": {
+   "interrupted": false
+  }
+ },
+ {
+  "shot": "web_20_peserta_soal_pg.png",
+  "page": "Talenta Muda | Ujian Pilihan Ganda | /siswa/ujian/merge_ujian_1"
+ }
+]

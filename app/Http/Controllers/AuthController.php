@@ -8,6 +8,7 @@ use App\Models\Admin;
 use App\Models\Kelas;
 use App\Models\Siswa;
 use App\Models\Token;
+use App\Services\RegistrasiSiswaService;
 use Illuminate\Support\Str;
 use App\Mail\VerifikasiAkun;
 use Illuminate\Http\Request;
@@ -187,42 +188,24 @@ class AuthController extends Controller
             "kelas" => Kelas::where('status', 'aktif')->get()
         ]);
     }
-    public function register_(Request $request)
+    public function register_(Request $request, RegistrasiSiswaService $registrasi)
     {
-        $validate = $request->validate([
-            'nama' => 'required',
-            'gender' => 'required',
-            'kelas_id' => 'required',
-            'email' => 'required|email:dns|unique:siswa',
-            'password' => 'required',
-            'tempat_lahir' => 'required',
-            'tanggal_lahir' => 'required|date',
-        ]);
+        $validate = $request->validate(RegistrasiSiswaService::RULES);
 
-        $validate['nama_siswa'] = $validate['nama'];
-        $validate['password'] = Hash::make($validate['password']);
+        // null = REGISTRATION_EMAIL_VERIFICATION=false, akun langsung aktif.
+        $token = $registrasi->daftar($validate);
+        if ($token === null) {
+            return redirect('/login')->with(
+                'pesan',
+                $this->swalSuccess('Registrasi berhasil, silakan login')
+            );
+        }
 
-        $tokens = [
-            'token' => Str::random(40),
-            'email' => $validate['email'],
-            'key' => 'aktivasi',
-            'role' => 3,
-        ];
-        $details = [
-            'nama' => $request->nama,
-            'email' => $request->email,
-            'password' => $request->password,
-            'token' => $tokens['token']
-        ];
-        Mail::to("$request->email")->send(new VerifikasiAkun($details));
-        $siswa = Siswa::create($validate);
-        Token::create($tokens);
-        $siswa->update(['is_active' => 0]);
         return redirect('/login')->with([
             'pesanRegis' => "Registrasi berhasil silahkan cek email untuk validasi",
             'nama' => $request->nama,
             'password' => $request->password,
-            'token' => $tokens['token'],
+            'token' => $token,
             'email' => $request->email
         ]);
     }

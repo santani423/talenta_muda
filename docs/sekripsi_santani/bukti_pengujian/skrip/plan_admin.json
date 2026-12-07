@@ -1,0 +1,52 @@
+{
+ "name": "admin",
+ "base": "http://127.0.0.1:8765",
+ "viewport": {
+  "width": 1366,
+  "height": 768,
+  "mobile": false,
+  "deviceScaleFactor": 1
+ },
+ "steps": [
+  {
+   "clearCookies": true,
+   "url": "/login",
+   "wait": 800
+  },
+  {
+   "name": "login admin@gmail.com",
+   "eval": "document.querySelector('input[name=email]').value='admin@gmail.com';document.querySelector('input[name=password]').value='123';document.querySelector('input[name=password]').form.submit();true",
+   "waitNav": true,
+   "wait": 1500
+  },
+  {
+   "url": "/admin",
+   "shot": "web_03_admin_dashboard.png"
+  },
+  {
+   "url": "/admin/siswa",
+   "shot": "web_04_admin_peserta.png",
+   "wait": 2500
+  },
+  {
+   "url": "/admin/guru",
+   "shot": "web_05_admin_user.png",
+   "wait": 2000
+  },
+  {
+   "url": "/admin/kelas",
+   "shot": "web_06_admin_batch.png",
+   "wait": 2000
+  },
+  {
+   "url": "/admin/mapel",
+   "shot": "web_07_admin_psikotes.png",
+   "wait": 2000
+  },
+  {
+   "url": "/admin/relasi",
+   "shot": "web_08_admin_relasi.png",
+   "wait": 2000
+  }
+ ]
+}

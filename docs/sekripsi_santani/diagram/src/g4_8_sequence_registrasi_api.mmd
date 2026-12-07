@@ -1,0 +1,30 @@
+sequenceDiagram
+    actor P as Calon Peserta
+    participant A as Aplikasi Android (RegisterScreen)
+    participant R as ApiRegistrationRepository
+    participant C as RegistrasiApiController
+    participant S as RegistrasiSiswaService
+    participant DB as Basis Data MySQL
+    P->>A: buka layar Daftar Akun
+    A->>R: getClasses()
+    R->>C: GET /api/kelas
+    C->>DB: SELECT id, nama_kelas FROM kelas WHERE status = 'aktif'
+    DB-->>C: daftar batch
+    C-->>R: 200 {data:[{id, nama_kelas}]}
+    R-->>A: daftar batch untuk dropdown
+    P->>A: isi form, tekan Daftar
+    A->>R: register(data)
+    R->>C: POST /api/register (JSON)
+    C->>C: Validator::make(RULES, MESSAGES)
+    alt validasi gagal
+        C-->>R: 422 {message, errors}
+        R-->>A: AuthException (pesan pertama)
+        A-->>P: banner pesan kesalahan
+    else validasi lolos
+        C->>S: daftar(data)
+        S->>DB: INSERT siswa (password bcrypt, is_active)
+        S-->>C: null (verifikasi email nonaktif) atau token
+        C-->>R: 201 {message, verification_required}
+        R-->>A: hasil registrasi
+        A-->>P: dialog "Registrasi Berhasil"
+    end

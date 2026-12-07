@@ -1,0 +1,21 @@
+flowchart TB
+    subgraph US["User (penguji)"]
+        A(["Mulai"]) --> B["Membuka menu Laporan"]
+        B --> C["Memilih batch, mencari nama, menekan Search"]
+        E["Melihat tabel: IQ CFIT, skor IQ, kualifikasi,<br/>domain, facet, dan skala"] --> F{"Perlu detail peserta?"}
+        F -- Ya --> G["Menekan tombol 'Hasil Tes'"]
+        I["Melihat jawaban, grafik, dan tabel skor"] --> J{"Cetak?"}
+        J -- Ya --> K["Menekan Print PDF"]
+        F -- Tidak --> L{"Unduh Excel?"}
+        L -- Ya --> M["Menekan Download Excel"]
+        J -- Tidak --> Z(["Selesai"])
+        L -- Tidak --> Z
+        K --> Z
+        M --> Z
+    end
+    subgraph SY["Sistem"]
+        C --> D["GET /api/laporan/siswa (paginasi)<br/>lalu GET /api/laporan/siswa/{id}/semua-nilai per baris"] --> E
+        G --> H["Menyusun modal Hasil Tes,<br/>grafik Chart.js (line, radar, bar)"] --> I
+        K --> K1["html2pdf.js membuat PDF di peramban"]
+        M --> M1["Membuat berkas Excel di peramban"]
+    end

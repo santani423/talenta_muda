@@ -1,0 +1,30 @@
+[
+ {
+  "step": "login admin@gmail.com",
+  "eval": true
+ },
+ {
+  "shot": "web_03_admin_dashboard.png",
+  "page": "Talenta Muda | Dashboard Admin | /admin"
+ },
+ {
+  "shot": "web_04_admin_peserta.png",
+  "page": "Talenta Muda | Data Siswa | /admin/siswa"
+ },
+ {
+  "shot": "web_05_admin_user.png",
+  "page": "Talenta Muda | Data Guru | /admin/guru"
+ },
+ {
+  "shot": "web_06_admin_batch.png",
+  "page": "Talenta Muda | Data batch | /admin/kelas"
+ },
+ {
+  "shot": "web_07_admin_psikotes.png",
+  "page": "Talenta Muda | Data Mapel | /admin/mapel"
+ },
+ {
+  "shot": "web_08_admin_relasi.png",
+  "page": "Talenta Muda | Data Relasi | /admin/relasi"
+ }
+]

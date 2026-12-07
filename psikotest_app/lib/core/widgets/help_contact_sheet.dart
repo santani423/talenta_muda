@@ -25,9 +25,8 @@ Future<T?> showHelpContactSheet<T>(BuildContext context, {Widget? extra}) {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'Akun peserta dibuat oleh administrator. Hubungi administrator '
-            'jika Anda belum memiliki akun, lupa password, atau mengalami '
-            'kendala saat ujian.',
+            'Hubungi administrator jika Anda lupa password, belum menerima '
+            'email verifikasi akun, atau mengalami kendala saat ujian.',
             style: Theme.of(
               context,
             ).textTheme.bodyMedium?.copyWith(color: AppColors.textSecondary),

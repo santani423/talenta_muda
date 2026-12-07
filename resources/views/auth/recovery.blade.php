@@ -1047,7 +1047,7 @@
 
     <!-- PAGE SCRIPT -->
     <script src="{{ url("/assets/cbt-malela") }}/assets/js/authentication/form-1.js"></script>
-    {!! session('pesan'); !!}
+    {!! session('pesan') !!}
 
 </body>
 

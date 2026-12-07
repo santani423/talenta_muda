@@ -1,4 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Akses ke server Laravel (registrasi peserta). -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="PsikoTest"
         android:name="${applicationName}"

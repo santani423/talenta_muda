@@ -5,9 +5,11 @@ import '../../data/models/app_settings.dart';
 import '../../data/models/exam_info.dart';
 import '../../data/models/exam_result.dart';
 import '../../data/models/participant.dart';
+import '../../data/models/registration.dart';
 import '../../data/repositories/auth_repository.dart';
 import '../../data/repositories/exam_repository.dart';
 import '../../data/repositories/notification_repository.dart';
+import '../../data/repositories/registration_repository.dart';
 
 /// State global aplikasi (sesi peserta, ujian aktif, riwayat, pengaturan).
 ///
@@ -17,11 +19,13 @@ class AppState extends ChangeNotifier {
     required this.authRepository,
     required this.examRepository,
     required this.notificationRepository,
+    required this.registrationRepository,
   });
 
   final AuthRepository authRepository;
   final ExamRepository examRepository;
   final NotificationRepository notificationRepository;
+  final RegistrationRepository registrationRepository;
 
   Participant? _participant;
   ExamInfo? _activeExam;
@@ -62,6 +66,12 @@ class AppState extends ChangeNotifier {
     _notifications = results[2] as List<AppNotification>;
     notifyListeners();
   }
+
+  Future<List<ClassGroup>> getClasses() => registrationRepository.getClasses();
+
+  /// Melempar [AuthException] bila registrasi ditolak (mis. email terdaftar).
+  Future<RegistrationResult> register(RegistrationRequest request) =>
+      registrationRepository.register(request);
 
   Future<ExamResult> submitExam({
     required Map<int, int> answers,

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\LaporanApiController;
 use App\Http\Controllers\MergeUjianController;
+use App\Http\Controllers\RegistrasiApiController;
 use App\Http\Controllers\UjianSiswaController;
 use Illuminate\Support\Facades\Route;
 
@@ -23,3 +24,8 @@ Route::post('/guru/merge_ujian/relasi_merge_ujian', [MergeUjianController::class
 Route::get('/laporan/siswa', [LaporanApiController::class, 'siswa']);
 Route::get('/laporan/batch', [LaporanApiController::class, 'batch']);
 Route::get('/laporan/siswa/{id}/semua-nilai', [LaporanApiController::class, 'semuaNilai']);
+
+// Registrasi peserta dari aplikasi Android (psikotest_app)
+Route::get('/kelas', [RegistrasiApiController::class, 'kelas']);
+Route::post('/register', [RegistrasiApiController::class, 'register'])
+    ->middleware('throttle:10,1');

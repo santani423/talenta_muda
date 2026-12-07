@@ -1,0 +1,183 @@
+[
+ {
+  "shot": "android_01_splash.png"
+ },
+ {
+  "shot": "android_02_login.png"
+ },
+ {
+  "tap": "Daftar Akun Baru",
+  "at": {
+   "tag": "FLT-SEMANTICS",
+   "role": "button",
+   "label": "Daftar Akun Baru",
+   "x": 206,
+   "y": 564,
+   "w": 363,
+   "h": 44
+  }
+ },
+ {
+  "shot": "android_03_registrasi.png"
+ },
+ {
+  "tap": "Masukkan nama lengkap",
+  "at": {
+   "tag": "INPUT",
+   "role": "",
+   "label": "Masukkan nama lengkap",
+   "x": 210,
+   "y": 186,
+   "w": 379,
+   "h": 49
+  }
+ },
+ {
+  "tap": "contoh: nama@email.com",
+  "at": {
+   "tag": "INPUT",
+   "role": "",
+   "label": "contoh: nama@email.com",
+   "x": 210,
+   "y": 270,
+   "w": 379,
+   "h": 49
+  }
+ },
+ {
+  "tap": "contoh: Bandung",
+  "at": {
+   "tag": "INPUT",
+   "role": "",
+   "label": "contoh: Bandung",
+   "x": 210,
+   "y": 354,
+   "w": 379,
+   "h": 49
+  }
+ },
+ {
+  "tap": "Pilih tanggal lahir",
+  "at": {
+   "tag": "INPUT",
+   "role": "",
+   "label": "Pilih tanggal lahir",
+   "x": 210,
+   "y": 438,
+   "w": 379,
+   "h": 49
+  }
+ },
+ {
+  "tap": "15, Selasa, 15 Desember 2009",
+  "at": {
+   "tag": "FLT-SEMANTICS",
+   "role": "button",
+   "label": "15, Selasa, 15 Desember 2009",
+   "x": 158,
+   "y": 422,
+   "w": 48,
+   "h": 48
+  }
+ },
+ {
+  "tap": "OKE",
+  "at": {
+   "tag": "FLT-SEMANTICS",
+   "role": "button",
+   "label": "OKE",
+   "x": 350,
+   "y": 624,
+   "w": 56,
+   "h": 32
+  }
+ },
+ {
+  "tap": "Perempuan",
+  "at": {
+   "tag": "FLT-SEMANTICS",
+   "role": "radio",
+   "label": "Perempuan",
+   "x": 301,
+   "y": 522,
+   "w": 180,
+   "h": 50
+  }
+ },
+ {
+  "tap": "Pilih kelas",
+  "at": {
+   "tag": "FLT-SEMANTICS",
+   "role": "button",
+   "label": "Pilih kelas",
+   "x": 206,
+   "y": 611,
+   "w": 371,
+   "h": 46
+  }
+ },
+ {
+  "shot": "android_04_registrasi_pilih_batch.png"
+ },
+ {
+  "tap": "Batch 1",
+  "at": {
+   "tag": "FLT-SEMANTICS",
+   "role": "menuitem",
+   "label": "Batch 1",
+   "x": 206,
+   "y": 411,
+   "w": 411,
+   "h": 48
+  }
+ },
+ {
+  "tap": "Minimal 6 karakter",
+  "at": {
+   "tag": "INPUT",
+   "role": "",
+   "label": "Minimal 6 karakter",
+   "x": 210,
+   "y": 573,
+   "w": 379,
+   "h": 49
+  }
+ },
+ {
+  "shot": "android_05_registrasi_terisi.png"
+ },
+ {
+  "tap": "Daftar",
+  "at": {
+   "tag": "FLT-SEMANTICS",
+   "role": "button",
+   "label": "Daftar",
+   "x": 206,
+   "y": 637,
+   "w": 371,
+   "h": 44
+  }
+ },
+ {
+  "shot": "android_06_registrasi_berhasil.png"
+ },
+ {
+  "tap": "Ke Halaman Masuk",
+  "at": {
+   "tag": "FLT-SEMANTICS",
+   "role": "button",
+   "label": "Ke Halaman Masuk",
+   "x": 206,
+   "y": 467,
+   "w": 315,
+   "h": 40
+  }
+ },
+ {
+  "gagal": {
+   "tap": "contoh: nama@email.com",
+   "role": "INPUT"
+  },
+  "error": "Label tidak ditemukan: contoh: nama@email.com"
+ }
+]

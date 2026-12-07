@@ -49,6 +49,8 @@ class DatabaseSeeder extends Seeder
         $this->call([
             // SiswaSeeder::class,   
             // WaktuUjianSeeder::class,   
+            // Peserta sampel + hasil ujian beragam (hanya untuk demo/pengujian):
+            // HasilUjianSampelSeeder::class,
         ]);
     }
 }

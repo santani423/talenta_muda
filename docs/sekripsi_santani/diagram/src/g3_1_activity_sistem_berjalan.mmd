@@ -1,0 +1,24 @@
+flowchart TB
+    subgraph PS["Peserta"]
+        P1(["Mulai"]) --> P2["Mendaftar akun lewat halaman /register<br/>atau menerima akun dari Admin"]
+        P2 --> P3["Login ke aplikasi web"]
+        P3 --> P4["Membuka dashboard dan memilih paket tes (merge tes)"]
+        P4 --> P5["Membaca instruksi dan contoh soal per part"]
+        P5 --> P6["Mengerjakan part di peramban<br/>(timer berjalan di sisi klien)"]
+        P6 --> P7{"Masih ada part<br/>yang belum selesai?"}
+        P7 -- Ya --> P5
+        P7 -- Tidak --> P8["Halaman 'Selamat! Terimakasih!'"]
+        P8 --> P9(["Selesai"])
+    end
+    subgraph AD["Admin"]
+        A1["Mengelola batch (aktif/nonaktif),<br/>data peserta, user, dan psikotes"]
+    end
+    subgraph US["User (penguji)"]
+        U1["Menyusun soal tiap part dan paket merge tes<br/>untuk batch tertentu"]
+        U2["Membuka laporan hasil tes per batch"]
+        U3["Menafsirkan hasil dan menyusun catatan/rekomendasi<br/>di luar sistem"]
+        U2 --> U3
+    end
+    A1 -.-> P2
+    U1 -.-> P4
+    P8 -.-> U2

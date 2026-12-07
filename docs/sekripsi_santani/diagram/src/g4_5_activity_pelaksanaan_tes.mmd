@@ -1,0 +1,24 @@
+flowchart TB
+    subgraph PS["Peserta"]
+        A(["Mulai"]) --> B["Login, membuka dashboard"]
+        B0["Melihat paket tes batch-nya"] --> C["Menekan 'Kerjakan' pada paket tes<br/>dan menyetujui konfirmasi"]
+        E["Membaca instruksi dan mencoba simulasi"] --> F["Membuka lembar soal part"]
+        H["Menjawab soal, menandai ragu-ragu,<br/>berpindah nomor soal"] --> I["Menekan Next pada soal terakhir"]
+        Q["Melihat halaman selesai"] --> Z(["Selesai"])
+    end
+    subgraph SY["Sistem"]
+        B --> B1["Membuat baris waktu_ujian untuk setiap part<br/>paket batch peserta (bila belum ada)"] --> B0
+        C --> D["Membuka /siswa/instruksi/{kode}<br/>(setEndTimeForExam memastikan baris part ada)"] --> D1{"Part pertama yang belum selesai<br/>punya instruksi/simulasi?"}
+        D1 -- Ya --> E
+        D1 -- Tidak --> F
+        F --> G["Membuat lembar jawaban peserta<br/>(diacak bila acak = 1)"]
+        G --> G1["Halaman mengirim waktu mulai klien;<br/>waktu_berakhir = mulai + durasi part (hanya sekali)"]
+        G1 --> H
+        H --> H1["Simpan jawaban per soal (AJAX)"]
+        G1 --> T{"Waktu habis?"}
+        T -- Ya --> T1["Alert 'Waktu Ujian Habis',<br/>form dikirim otomatis"] --> J
+        I --> J["Simpan jawaban, waktu_ujian.selesai = 1"]
+        J --> K{"Masih ada part<br/>yang belum selesai?"}
+        K -- Ya --> D1
+        K -- Tidak --> Q
+    end

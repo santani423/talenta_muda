@@ -1,0 +1,41 @@
+[
+ {
+  "tap": "contoh: nama@email.com",
+  "at": {
+   "tag": "INPUT",
+   "role": "",
+   "label": "contoh: nama@email.com",
+   "x": 210,
+   "y": 360,
+   "w": 371,
+   "h": 49
+  }
+ },
+ {
+  "tap": "Masukkan password",
+  "at": {
+   "tag": "INPUT",
+   "role": "",
+   "label": "Masukkan password",
+   "x": 210,
+   "y": 444,
+   "w": 371,
+   "h": 49
+  }
+ },
+ {
+  "tap": "Masuk",
+  "at": {
+   "tag": "FLT-SEMANTICS",
+   "role": "button",
+   "label": "Masuk",
+   "x": 206,
+   "y": 508,
+   "w": 363,
+   "h": 44
+  }
+ },
+ {
+  "shot": "android_07_login_akun_baru_ditolak.png"
+ }
+]

@@ -1,0 +1,2266 @@
+{
+ "dijalankan": "2026-12-07T01:52:55",
+ "tanggal_acuan_umur": "2026-12-07",
+ "hasil": [
+  {
+   "siswa_id": "1",
+   "nis": "SAMPEL-001",
+   "umur": 23.75,
+   "cek": {
+    "cfit_raw": {
+     "independen": 47,
+     "aplikasi": 47,
+     "sama": true
+    },
+    "skor_iq": {
+     "independen": "176",
+     "aplikasi": "176",
+     "sama": true
+    },
+    "kualifikasi": {
+     "independen": "GENIUS",
+     "aplikasi": "GENIUS",
+     "sama": true
+    },
+    "part1_3": {
+     "independen": 12,
+     "aplikasi": 12,
+     "sama": true
+    },
+    "part4_sim": {
+     "independen": 33,
+     "aplikasi": 33,
+     "sama": true
+    },
+    "part3": {
+     "independen": 15,
+     "aplikasi": 15,
+     "sama": true
+    },
+    "domain_5_1": {
+     "independen": {
+      "NEUROTICISM": 141,
+      "EXTRAVERSION": 137,
+      "OPENESS TO EXPERIENCE": 136,
+      "AGREEABLENESS": 156,
+      "CONSCIENTIOUSNESS": 158
+     },
+     "aplikasi": {
+      "NEUROTICISM": 141,
+      "EXTRAVERSION": 137,
+      "OPENESS TO EXPERIENCE": 136,
+      "AGREEABLENESS": 156,
+      "CONSCIENTIOUSNESS": 158
+     },
+     "sama": true
+    },
+    "skala_5_2": {
+     "independen": {
+      "EGO": [
+       17,
+       5
+      ],
+      "GRD": [
+       16,
+       4
+      ],
+      "MACH": [
+       31,
+       7
+      ],
+      "MD": [
+       18,
+       5
+      ],
+      "NARC": [
+       25,
+       6
+      ],
+      "PE": [
+       17,
+       5
+      ],
+      "PSY": [
+       23,
+       7
+      ],
+      "SAD": [
+       31,
+       8
+      ],
+      "SC": [
+       13,
+       4
+      ],
+      "SPITE": [
+       23,
+       6
+      ],
+      "CRUD": [
+       27,
+       7
+      ],
+      "FRUST": [
+       20,
+       6
+      ]
+     },
+     "aplikasi": {
+      "EGO": [
+       17,
+       5
+      ],
+      "GRD": [
+       16,
+       4
+      ],
+      "MACH": [
+       31,
+       7
+      ],
+      "MD": [
+       18,
+       5
+      ],
+      "NARC": [
+       25,
+       6
+      ],
+      "PE": [
+       17,
+       5
+      ],
+      "PSY": [
+       23,
+       7
+      ],
+      "SAD": [
+       31,
+       8
+      ],
+      "SC": [
+       13,
+       4
+      ],
+      "SPITE": [
+       23,
+       6
+      ],
+      "CRUD": [
+       27,
+       7
+      ],
+      "FRUST": [
+       20,
+       6
+      ]
+     },
+     "sama": true
+    },
+    "skala_5_3": {
+     "independen": {
+      "L": [
+       12,
+       15
+      ],
+      "Mt": [
+       32,
+       40
+      ],
+      "TRT": [
+       12,
+       20
+      ]
+     },
+     "aplikasi": {
+      "L": [
+       12,
+       15
+      ],
+      "Mt": [
+       32,
+       40
+      ],
+      "TRT": [
+       12,
+       20
+      ]
+     },
+     "sama": true
+    }
+   }
+  },
+  {
+   "siswa_id": "2",
+   "nis": "SAMPEL-002",
+   "umur": 22.333,
+   "cek": {
+    "cfit_raw": {
+     "independen": 49,
+     "aplikasi": 49,
+     "sama": true
+    },
+    "skor_iq": {
+     "independen": "183",
+     "aplikasi": "183",
+     "sama": true
+    },
+    "kualifikasi": {
+     "independen": "GENIUS",
+     "aplikasi": "GENIUS",
+     "sama": true
+    },
+    "part1_3": {
+     "independen": 13,
+     "aplikasi": 13,
+     "sama": true
+    },
+    "part4_sim": {
+     "independen": 36,
+     "aplikasi": 36,
+     "sama": true
+    },
+    "part3": {
+     "independen": 15,
+     "aplikasi": 15,
+     "sama": true
+    },
+    "domain_5_1": {
+     "independen": {
+      "NEUROTICISM": 146,
+      "EXTRAVERSION": 155,
+      "OPENESS TO EXPERIENCE": 150,
+      "AGREEABLENESS": 139,
+      "CONSCIENTIOUSNESS": 144
+     },
+     "aplikasi": {
+      "NEUROTICISM": 146,
+      "EXTRAVERSION": 155,
+      "OPENESS TO EXPERIENCE": 150,
+      "AGREEABLENESS": 139,
+      "CONSCIENTIOUSNESS": 144
+     },
+     "sama": true
+    },
+    "skala_5_2": {
+     "independen": {
+      "EGO": [
+       16,
+       5
+      ],
+      "GRD": [
+       14,
+       4
+      ],
+      "MACH": [
+       29,
+       7
+      ],
+      "MD": [
+       19,
+       5
+      ],
+      "NARC": [
+       26,
+       6
+      ],
+      "PE": [
+       15,
+       5
+      ],
+      "PSY": [
+       22,
+       7
+      ],
+      "SAD": [
+       28,
+       8
+      ],
+      "SC": [
+       14,
+       4
+      ],
+      "SPITE": [
+       21,
+       6
+      ],
+      "CRUD": [
+       28,
+       7
+      ],
+      "FRUST": [
+       20,
+       6
+      ]
+     },
+     "aplikasi": {
+      "EGO": [
+       16,
+       5
+      ],
+      "GRD": [
+       14,
+       4
+      ],
+      "MACH": [
+       29,
+       7
+      ],
+      "MD": [
+       19,
+       5
+      ],
+      "NARC": [
+       26,
+       6
+      ],
+      "PE": [
+       15,
+       5
+      ],
+      "PSY": [
+       22,
+       7
+      ],
+      "SAD": [
+       28,
+       8
+      ],
+      "SC": [
+       14,
+       4
+      ],
+      "SPITE": [
+       21,
+       6
+      ],
+      "CRUD": [
+       28,
+       7
+      ],
+      "FRUST": [
+       20,
+       6
+      ]
+     },
+     "sama": true
+    },
+    "skala_5_3": {
+     "independen": {
+      "L": [
+       10,
+       15
+      ],
+      "Mt": [
+       35,
+       40
+      ],
+      "TRT": [
+       14,
+       20
+      ]
+     },
+     "aplikasi": {
+      "L": [
+       10,
+       15
+      ],
+      "Mt": [
+       35,
+       40
+      ],
+      "TRT": [
+       14,
+       20
+      ]
+     },
+     "sama": true
+    }
+   }
+  },
+  {
+   "siswa_id": "3",
+   "nis": "SAMPEL-003",
+   "umur": 24.0,
+   "cek": {
+    "cfit_raw": {
+     "independen": 36,
+     "aplikasi": 36,
+     "sama": true
+    },
+    "skor_iq": {
+     "independen": "142",
+     "aplikasi": "142",
+     "sama": true
+    },
+    "kualifikasi": {
+     "independen": "VERY SUPERIOR",
+     "aplikasi": "VERY SUPERIOR",
+     "sama": true
+    },
+    "part1_3": {
+     "independen": 9,
+     "aplikasi": 9,
+     "sama": true
+    },
+    "part4_sim": {
+     "independen": 25,
+     "aplikasi": 25,
+     "sama": true
+    },
+    "part3": {
+     "independen": 11,
+     "aplikasi": 11,
+     "sama": true
+    },
+    "domain_5_1": {
+     "independen": {
+      "NEUROTICISM": 112,
+      "EXTRAVERSION": 115,
+      "OPENESS TO EXPERIENCE": 114,
+      "AGREEABLENESS": 118,
+      "CONSCIENTIOUSNESS": 121
+     },
+     "aplikasi": {
+      "NEUROTICISM": 112,
+      "EXTRAVERSION": 115,
+      "OPENESS TO EXPERIENCE": 114,
+      "AGREEABLENESS": 118,
+      "CONSCIENTIOUSNESS": 121
+     },
+     "sama": true
+    },
+    "skala_5_2": {
+     "independen": {
+      "EGO": [
+       15,
+       5
+      ],
+      "GRD": [
+       15,
+       4
+      ],
+      "MACH": [
+       27,
+       7
+      ],
+      "MD": [
+       16,
+       5
+      ],
+      "NARC": [
+       18,
+       6
+      ],
+      "PE": [
+       17,
+       5
+      ],
+      "PSY": [
+       19,
+       7
+      ],
+      "SAD": [
+       23,
+       7
+      ],
+      "SC": [
+       15,
+       4
+      ],
+      "SPITE": [
+       19,
+       5
+      ],
+      "CRUD": [
+       21,
+       7
+      ],
+      "FRUST": [
+       19,
+       6
+      ]
+     },
+     "aplikasi": {
+      "EGO": [
+       15,
+       5
+      ],
+      "GRD": [
+       15,
+       4
+      ],
+      "MACH": [
+       27,
+       7
+      ],
+      "MD": [
+       16,
+       5
+      ],
+      "NARC": [
+       18,
+       6
+      ],
+      "PE": [
+       17,
+       5
+      ],
+      "PSY": [
+       19,
+       7
+      ],
+      "SAD": [
+       23,
+       7
+      ],
+      "SC": [
+       15,
+       4
+      ],
+      "SPITE": [
+       19,
+       5
+      ],
+      "CRUD": [
+       21,
+       7
+      ],
+      "FRUST": [
+       19,
+       6
+      ]
+     },
+     "sama": true
+    },
+    "skala_5_3": {
+     "independen": {
+      "L": [
+       11,
+       15
+      ],
+      "Mt": [
+       31,
+       39
+      ],
+      "TRT": [
+       18,
+       20
+      ]
+     },
+     "aplikasi": {
+      "L": [
+       11,
+       15
+      ],
+      "Mt": [
+       31,
+       39
+      ],
+      "TRT": [
+       18,
+       20
+      ]
+     },
+     "sama": true
+    }
+   }
+  },
+  {
+   "siswa_id": "4",
+   "nis": "SAMPEL-004",
+   "umur": 23.5,
+   "cek": {
+    "cfit_raw": {
+     "independen": 39,
+     "aplikasi": 39,
+     "sama": true
+    },
+    "skor_iq": {
+     "independen": "152",
+     "aplikasi": "152",
+     "sama": true
+    },
+    "kualifikasi": {
+     "independen": "VERY SUPERIOR",
+     "aplikasi": "VERY SUPERIOR",
+     "sama": true
+    },
+    "part1_3": {
+     "independen": 11,
+     "aplikasi": 11,
+     "sama": true
+    },
+    "part4_sim": {
+     "independen": 32,
+     "aplikasi": 32,
+     "sama": true
+    },
+    "part3": {
+     "independen": 12,
+     "aplikasi": 12,
+     "sama": true
+    },
+    "domain_5_1": {
+     "independen": {
+      "NEUROTICISM": 121,
+      "EXTRAVERSION": 115,
+      "OPENESS TO EXPERIENCE": 130,
+      "AGREEABLENESS": 122,
+      "CONSCIENTIOUSNESS": 118
+     },
+     "aplikasi": {
+      "NEUROTICISM": 121,
+      "EXTRAVERSION": 115,
+      "OPENESS TO EXPERIENCE": 130,
+      "AGREEABLENESS": 122,
+      "CONSCIENTIOUSNESS": 118
+     },
+     "sama": true
+    },
+    "skala_5_2": {
+     "independen": {
+      "EGO": [
+       17,
+       5
+      ],
+      "GRD": [
+       12,
+       4
+      ],
+      "MACH": [
+       28,
+       7
+      ],
+      "MD": [
+       13,
+       5
+      ],
+      "NARC": [
+       22,
+       6
+      ],
+      "PE": [
+       17,
+       5
+      ],
+      "PSY": [
+       20,
+       7
+      ],
+      "SAD": [
+       26,
+       8
+      ],
+      "SC": [
+       15,
+       4
+      ],
+      "SPITE": [
+       17,
+       6
+      ],
+      "CRUD": [
+       24,
+       7
+      ],
+      "FRUST": [
+       22,
+       6
+      ]
+     },
+     "aplikasi": {
+      "EGO": [
+       17,
+       5
+      ],
+      "GRD": [
+       12,
+       4
+      ],
+      "MACH": [
+       28,
+       7
+      ],
+      "MD": [
+       13,
+       5
+      ],
+      "NARC": [
+       22,
+       6
+      ],
+      "PE": [
+       17,
+       5
+      ],
+      "PSY": [
+       20,
+       7
+      ],
+      "SAD": [
+       26,
+       8
+      ],
+      "SC": [
+       15,
+       4
+      ],
+      "SPITE": [
+       17,
+       6
+      ],
+      "CRUD": [
+       24,
+       7
+      ],
+      "FRUST": [
+       22,
+       6
+      ]
+     },
+     "sama": true
+    },
+    "skala_5_3": {
+     "independen": {
+      "L": [
+       10,
+       14
+      ],
+      "Mt": [
+       30,
+       38
+      ],
+      "TRT": [
+       16,
+       20
+      ]
+     },
+     "aplikasi": {
+      "L": [
+       10,
+       14
+      ],
+      "Mt": [
+       30,
+       38
+      ],
+      "TRT": [
+       16,
+       20
+      ]
+     },
+     "sama": true
+    }
+   }
+  },
+  {
+   "siswa_id": "5",
+   "nis": "SAMPEL-005",
+   "umur": 22.833,
+   "cek": {
+    "cfit_raw": {
+     "independen": 33,
+     "aplikasi": 33,
+     "sama": true
+    },
+    "skor_iq": {
+     "independen": "133",
+     "aplikasi": "133",
+     "sama": true
+    },
+    "kualifikasi": {
+     "independen": "SUPERIOR",
+     "aplikasi": "SUPERIOR",
+     "sama": true
+    },
+    "part1_3": {
+     "independen": 6,
+     "aplikasi": 6,
+     "sama": true
+    },
+    "part4_sim": {
+     "independen": 26,
+     "aplikasi": 26,
+     "sama": true
+    },
+    "part3": {
+     "independen": 9,
+     "aplikasi": 9,
+     "sama": true
+    },
+    "domain_5_1": {
+     "independen": {
+      "NEUROTICISM": 84,
+      "EXTRAVERSION": 88,
+      "OPENESS TO EXPERIENCE": 94,
+      "AGREEABLENESS": 91,
+      "CONSCIENTIOUSNESS": 85
+     },
+     "aplikasi": {
+      "NEUROTICISM": 84,
+      "EXTRAVERSION": 88,
+      "OPENESS TO EXPERIENCE": 94,
+      "AGREEABLENESS": 91,
+      "CONSCIENTIOUSNESS": 85
+     },
+     "sama": true
+    },
+    "skala_5_2": {
+     "independen": {
+      "EGO": [
+       13,
+       4
+      ],
+      "GRD": [
+       15,
+       4
+      ],
+      "MACH": [
+       17,
+       6
+      ],
+      "MD": [
+       9,
+       4
+      ],
+      "NARC": [
+       15,
+       6
+      ],
+      "PE": [
+       15,
+       5
+      ],
+      "PSY": [
+       21,
+       7
+      ],
+      "SAD": [
+       24,
+       7
+      ],
+      "SC": [
+       10,
+       4
+      ],
+      "SPITE": [
+       18,
+       6
+      ],
+      "CRUD": [
+       24,
+       7
+      ],
+      "FRUST": [
+       17,
+       6
+      ]
+     },
+     "aplikasi": {
+      "EGO": [
+       13,
+       4
+      ],
+      "GRD": [
+       15,
+       4
+      ],
+      "MACH": [
+       17,
+       6
+      ],
+      "MD": [
+       9,
+       4
+      ],
+      "NARC": [
+       15,
+       6
+      ],
+      "PE": [
+       15,
+       5
+      ],
+      "PSY": [
+       21,
+       7
+      ],
+      "SAD": [
+       24,
+       7
+      ],
+      "SC": [
+       10,
+       4
+      ],
+      "SPITE": [
+       18,
+       6
+      ],
+      "CRUD": [
+       24,
+       7
+      ],
+      "FRUST": [
+       17,
+       6
+      ]
+     },
+     "sama": true
+    },
+    "skala_5_3": {
+     "independen": {
+      "L": [
+       9,
+       14
+      ],
+      "Mt": [
+       8,
+       36
+      ],
+      "TRT": [
+       6,
+       20
+      ]
+     },
+     "aplikasi": {
+      "L": [
+       9,
+       14
+      ],
+      "Mt": [
+       8,
+       36
+      ],
+      "TRT": [
+       6,
+       20
+      ]
+     },
+     "sama": true
+    }
+   }
+  },
+  {
+   "siswa_id": "6",
+   "nis": "SAMPEL-006",
+   "umur": 23.25,
+   "cek": {
+    "cfit_raw": {
+     "independen": 26,
+     "aplikasi": 26,
+     "sama": true
+    },
+    "skor_iq": {
+     "independen": "113",
+     "aplikasi": "113",
+     "sama": true
+    },
+    "kualifikasi": {
+     "independen": "HIGH AVERAGE",
+     "aplikasi": "HIGH AVERAGE",
+     "sama": true
+    },
+    "part1_3": {
+     "independen": 8,
+     "aplikasi": 8,
+     "sama": true
+    },
+    "part4_sim": {
+     "independen": 27,
+     "aplikasi": 27,
+     "sama": true
+    },
+    "part3": {
+     "independen": 9,
+     "aplikasi": 9,
+     "sama": true
+    },
+    "domain_5_1": {
+     "independen": {
+      "NEUROTICISM": 93,
+      "EXTRAVERSION": 100,
+      "OPENESS TO EXPERIENCE": 86,
+      "AGREEABLENESS": 105,
+      "CONSCIENTIOUSNESS": 91
+     },
+     "aplikasi": {
+      "NEUROTICISM": 93,
+      "EXTRAVERSION": 100,
+      "OPENESS TO EXPERIENCE": 86,
+      "AGREEABLENESS": 105,
+      "CONSCIENTIOUSNESS": 91
+     },
+     "sama": true
+    },
+    "skala_5_2": {
+     "independen": {
+      "EGO": [
+       16,
+       5
+      ],
+      "GRD": [
+       11,
+       4
+      ],
+      "MACH": [
+       22,
+       7
+      ],
+      "MD": [
+       16,
+       5
+      ],
+      "NARC": [
+       18,
+       6
+      ],
+      "PE": [
+       6,
+       4
+      ],
+      "PSY": [
+       18,
+       7
+      ],
+      "SAD": [
+       28,
+       8
+      ],
+      "SC": [
+       12,
+       4
+      ],
+      "SPITE": [
+       17,
+       6
+      ],
+      "CRUD": [
+       16,
+       7
+      ],
+      "FRUST": [
+       19,
+       6
+      ]
+     },
+     "aplikasi": {
+      "EGO": [
+       16,
+       5
+      ],
+      "GRD": [
+       11,
+       4
+      ],
+      "MACH": [
+       22,
+       7
+      ],
+      "MD": [
+       16,
+       5
+      ],
+      "NARC": [
+       18,
+       6
+      ],
+      "PE": [
+       6,
+       4
+      ],
+      "PSY": [
+       18,
+       7
+      ],
+      "SAD": [
+       28,
+       8
+      ],
+      "SC": [
+       12,
+       4
+      ],
+      "SPITE": [
+       17,
+       6
+      ],
+      "CRUD": [
+       16,
+       7
+      ],
+      "FRUST": [
+       19,
+       6
+      ]
+     },
+     "sama": true
+    },
+    "skala_5_3": {
+     "independen": {
+      "L": [
+       7,
+       15
+      ],
+      "Mt": [
+       9,
+       39
+      ],
+      "TRT": [
+       6,
+       20
+      ]
+     },
+     "aplikasi": {
+      "L": [
+       7,
+       15
+      ],
+      "Mt": [
+       9,
+       39
+      ],
+      "TRT": [
+       6,
+       20
+      ]
+     },
+     "sama": true
+    }
+   }
+  },
+  {
+   "siswa_id": "7",
+   "nis": "SAMPEL-007",
+   "umur": 24.583,
+   "cek": {
+    "cfit_raw": {
+     "independen": 10,
+     "aplikasi": 10,
+     "sama": true
+    },
+    "skor_iq": {
+     "independen": "63",
+     "aplikasi": "63",
+     "sama": true
+    },
+    "kualifikasi": {
+     "independen": "MENTALLY DEFECTIVE",
+     "aplikasi": "MENTALLY DEFECTIVE",
+     "sama": true
+    },
+    "part1_3": {
+     "independen": 2,
+     "aplikasi": 2,
+     "sama": true
+    },
+    "part4_sim": {
+     "independen": 21,
+     "aplikasi": 21,
+     "sama": true
+    },
+    "part3": {
+     "independen": 7,
+     "aplikasi": 7,
+     "sama": true
+    },
+    "domain_5_1": {
+     "independen": {
+      "NEUROTICISM": 40,
+      "EXTRAVERSION": 63,
+      "OPENESS TO EXPERIENCE": 53,
+      "AGREEABLENESS": 59,
+      "CONSCIENTIOUSNESS": 48
+     },
+     "aplikasi": {
+      "NEUROTICISM": 40,
+      "EXTRAVERSION": 63,
+      "OPENESS TO EXPERIENCE": 53,
+      "AGREEABLENESS": 59,
+      "CONSCIENTIOUSNESS": 48
+     },
+     "sama": true
+    },
+    "skala_5_2": {
+     "independen": {
+      "EGO": [
+       13,
+       5
+      ],
+      "GRD": [
+       13,
+       4
+      ],
+      "MACH": [
+       19,
+       7
+      ],
+      "MD": [
+       13,
+       5
+      ],
+      "NARC": [
+       11,
+       6
+      ],
+      "PE": [
+       14,
+       5
+      ],
+      "PSY": [
+       15,
+       6
+      ],
+      "SAD": [
+       14,
+       7
+      ],
+      "SC": [
+       16,
+       4
+      ],
+      "SPITE": [
+       11,
+       5
+      ],
+      "CRUD": [
+       16,
+       7
+      ],
+      "FRUST": [
+       14,
+       5
+      ]
+     },
+     "aplikasi": {
+      "EGO": [
+       13,
+       5
+      ],
+      "GRD": [
+       13,
+       4
+      ],
+      "MACH": [
+       19,
+       7
+      ],
+      "MD": [
+       13,
+       5
+      ],
+      "NARC": [
+       11,
+       6
+      ],
+      "PE": [
+       14,
+       5
+      ],
+      "PSY": [
+       15,
+       6
+      ],
+      "SAD": [
+       14,
+       7
+      ],
+      "SC": [
+       16,
+       4
+      ],
+      "SPITE": [
+       11,
+       5
+      ],
+      "CRUD": [
+       16,
+       7
+      ],
+      "FRUST": [
+       14,
+       5
+      ]
+     },
+     "sama": true
+    },
+    "skala_5_3": {
+     "independen": {
+      "L": [
+       6,
+       14
+      ],
+      "Mt": [
+       11,
+       38
+      ],
+      "TRT": [
+       8,
+       20
+      ]
+     },
+     "aplikasi": {
+      "L": [
+       6,
+       14
+      ],
+      "Mt": [
+       11,
+       38
+      ],
+      "TRT": [
+       8,
+       20
+      ]
+     },
+     "sama": true
+    }
+   }
+  },
+  {
+   "siswa_id": "8",
+   "nis": "SAMPEL-008",
+   "umur": 21.917,
+   "cek": {
+    "cfit_raw": {
+     "independen": 1,
+     "aplikasi": 1,
+     "sama": true
+    },
+    "skor_iq": {
+     "independen": "40",
+     "aplikasi": "40",
+     "sama": true
+    },
+    "kualifikasi": {
+     "independen": "MENTALLY DEFECTIVE",
+     "aplikasi": "MENTALLY DEFECTIVE",
+     "sama": true
+    },
+    "part1_3": {
+     "independen": 1,
+     "aplikasi": 1,
+     "sama": true
+    },
+    "part4_sim": {
+     "independen": 12,
+     "aplikasi": 12,
+     "sama": true
+    },
+    "part3": {
+     "independen": 3,
+     "aplikasi": 3,
+     "sama": true
+    },
+    "domain_5_1": {
+     "independen": {
+      "NEUROTICISM": 73,
+      "EXTRAVERSION": 63,
+      "OPENESS TO EXPERIENCE": 66,
+      "AGREEABLENESS": 62,
+      "CONSCIENTIOUSNESS": 70
+     },
+     "aplikasi": {
+      "NEUROTICISM": 73,
+      "EXTRAVERSION": 63,
+      "OPENESS TO EXPERIENCE": 66,
+      "AGREEABLENESS": 62,
+      "CONSCIENTIOUSNESS": 70
+     },
+     "sama": true
+    },
+    "skala_5_2": {
+     "independen": {
+      "EGO": [
+       14,
+       5
+      ],
+      "GRD": [
+       11,
+       3
+      ],
+      "MACH": [
+       16,
+       5
+      ],
+      "MD": [
+       10,
+       3
+      ],
+      "NARC": [
+       13,
+       5
+      ],
+      "PE": [
+       11,
+       4
+      ],
+      "PSY": [
+       11,
+       4
+      ],
+      "SAD": [
+       23,
+       7
+      ],
+      "SC": [
+       3,
+       2
+      ],
+      "SPITE": [
+       12,
+       4
+      ],
+      "CRUD": [
+       12,
+       5
+      ],
+      "FRUST": [
+       11,
+       4
+      ]
+     },
+     "aplikasi": {
+      "EGO": [
+       14,
+       5
+      ],
+      "GRD": [
+       11,
+       3
+      ],
+      "MACH": [
+       16,
+       5
+      ],
+      "MD": [
+       10,
+       3
+      ],
+      "NARC": [
+       13,
+       5
+      ],
+      "PE": [
+       11,
+       4
+      ],
+      "PSY": [
+       11,
+       4
+      ],
+      "SAD": [
+       23,
+       7
+      ],
+      "SC": [
+       3,
+       2
+      ],
+      "SPITE": [
+       12,
+       4
+      ],
+      "CRUD": [
+       12,
+       5
+      ],
+      "FRUST": [
+       11,
+       4
+      ]
+     },
+     "sama": true
+    },
+    "skala_5_3": {
+     "independen": {
+      "L": [
+       3,
+       8
+      ],
+      "Mt": [
+       17,
+       30
+      ],
+      "TRT": [
+       4,
+       18
+      ]
+     },
+     "aplikasi": {
+      "L": [
+       3,
+       8
+      ],
+      "Mt": [
+       17,
+       30
+      ],
+      "TRT": [
+       4,
+       18
+      ]
+     },
+     "sama": true
+    }
+   }
+  },
+  {
+   "siswa_id": "9",
+   "nis": "SAMPEL-009",
+   "umur": 23.25,
+   "cek": {
+    "cfit_raw": {
+     "independen": 25,
+     "aplikasi": 25,
+     "sama": true
+    },
+    "skor_iq": {
+     "independen": "109",
+     "aplikasi": "109",
+     "sama": true
+    },
+    "kualifikasi": {
+     "independen": "AVERAGE",
+     "aplikasi": "AVERAGE",
+     "sama": true
+    },
+    "part1_3": {
+     "independen": 6,
+     "aplikasi": 6,
+     "sama": true
+    },
+    "part4_sim": {
+     "independen": 17,
+     "aplikasi": 17,
+     "sama": true
+    },
+    "part3": {
+     "independen": 11,
+     "aplikasi": 11,
+     "sama": true
+    },
+    "domain_5_1": {
+     "independen": {
+      "NEUROTICISM": 119,
+      "EXTRAVERSION": 130,
+      "OPENESS TO EXPERIENCE": 150,
+      "AGREEABLENESS": 106,
+      "CONSCIENTIOUSNESS": 103
+     },
+     "aplikasi": {
+      "NEUROTICISM": 119,
+      "EXTRAVERSION": 130,
+      "OPENESS TO EXPERIENCE": 150,
+      "AGREEABLENESS": 106,
+      "CONSCIENTIOUSNESS": 103
+     },
+     "sama": true
+    },
+    "skala_5_2": {
+     "independen": {
+      "EGO": [
+       12,
+       4
+      ],
+      "GRD": [
+       12,
+       4
+      ],
+      "MACH": [
+       31,
+       7
+      ],
+      "MD": [
+       16,
+       5
+      ],
+      "NARC": [
+       22,
+       6
+      ],
+      "PE": [
+       12,
+       4
+      ],
+      "PSY": [
+       14,
+       6
+      ],
+      "SAD": [
+       32,
+       8
+      ],
+      "SC": [
+       15,
+       3
+      ],
+      "SPITE": [
+       17,
+       5
+      ],
+      "CRUD": [
+       30,
+       7
+      ],
+      "FRUST": [
+       22,
+       6
+      ]
+     },
+     "aplikasi": {
+      "EGO": [
+       12,
+       4
+      ],
+      "GRD": [
+       12,
+       4
+      ],
+      "MACH": [
+       31,
+       7
+      ],
+      "MD": [
+       16,
+       5
+      ],
+      "NARC": [
+       22,
+       6
+      ],
+      "PE": [
+       12,
+       4
+      ],
+      "PSY": [
+       14,
+       6
+      ],
+      "SAD": [
+       32,
+       8
+      ],
+      "SC": [
+       15,
+       3
+      ],
+      "SPITE": [
+       17,
+       5
+      ],
+      "CRUD": [
+       30,
+       7
+      ],
+      "FRUST": [
+       22,
+       6
+      ]
+     },
+     "sama": true
+    },
+    "skala_5_3": {
+     "independen": {
+      "L": [
+       6,
+       15
+      ],
+      "Mt": [
+       14,
+       40
+      ],
+      "TRT": [
+       10,
+       16
+      ]
+     },
+     "aplikasi": {
+      "L": [
+       6,
+       15
+      ],
+      "Mt": [
+       14,
+       40
+      ],
+      "TRT": [
+       10,
+       16
+      ]
+     },
+     "sama": true
+    }
+   }
+  },
+  {
+   "siswa_id": "10",
+   "nis": "SAMPEL-010",
+   "umur": 24.417,
+   "cek": {
+    "cfit_raw": {
+     "independen": 31,
+     "aplikasi": 31,
+     "sama": true
+    },
+    "skor_iq": {
+     "independen": "128",
+     "aplikasi": "128",
+     "sama": true
+    },
+    "kualifikasi": {
+     "independen": "SUPERIOR",
+     "aplikasi": "SUPERIOR",
+     "sama": true
+    },
+    "part1_3": {
+     "independen": 9,
+     "aplikasi": 9,
+     "sama": true
+    },
+    "part4_sim": {
+     "independen": 21,
+     "aplikasi": 21,
+     "sama": true
+    },
+    "part3": {
+     "independen": 9,
+     "aplikasi": 9,
+     "sama": true
+    },
+    "domain_5_1": {
+     "independen": {
+      "NEUROTICISM": 70,
+      "EXTRAVERSION": 77,
+      "OPENESS TO EXPERIENCE": 81,
+      "AGREEABLENESS": 78,
+      "CONSCIENTIOUSNESS": 73
+     },
+     "aplikasi": {
+      "NEUROTICISM": 70,
+      "EXTRAVERSION": 77,
+      "OPENESS TO EXPERIENCE": 81,
+      "AGREEABLENESS": 78,
+      "CONSCIENTIOUSNESS": 73
+     },
+     "sama": true
+    },
+    "skala_5_2": {
+     "independen": {
+      "EGO": [
+       10,
+       3
+      ],
+      "GRD": [
+       9,
+       2
+      ],
+      "MACH": [
+       16,
+       5
+      ],
+      "MD": [
+       6,
+       2
+      ],
+      "NARC": [
+       8,
+       3
+      ],
+      "PE": [
+       6,
+       2
+      ],
+      "PSY": [
+       9,
+       4
+      ],
+      "SAD": [
+       15,
+       4
+      ],
+      "SC": [
+       5,
+       1
+      ],
+      "SPITE": [
+       9,
+       3
+      ],
+      "CRUD": [
+       15,
+       5
+      ],
+      "FRUST": [
+       14,
+       4
+      ]
+     },
+     "aplikasi": {
+      "EGO": [
+       10,
+       3
+      ],
+      "GRD": [
+       9,
+       2
+      ],
+      "MACH": [
+       16,
+       5
+      ],
+      "MD": [
+       6,
+       2
+      ],
+      "NARC": [
+       8,
+       3
+      ],
+      "PE": [
+       6,
+       2
+      ],
+      "PSY": [
+       9,
+       4
+      ],
+      "SAD": [
+       15,
+       4
+      ],
+      "SC": [
+       5,
+       1
+      ],
+      "SPITE": [
+       9,
+       3
+      ],
+      "CRUD": [
+       15,
+       5
+      ],
+      "FRUST": [
+       14,
+       4
+      ]
+     },
+     "sama": true
+    },
+    "skala_5_3": {
+     "independen": {
+      "L": [
+       13,
+       15
+      ],
+      "Mt": [
+       28,
+       33
+      ],
+      "TRT": [
+       4,
+       4
+      ]
+     },
+     "aplikasi": {
+      "L": [
+       13,
+       15
+      ],
+      "Mt": [
+       28,
+       33
+      ],
+      "TRT": [
+       4,
+       4
+      ]
+     },
+     "sama": true
+    }
+   }
+  },
+  {
+   "siswa_id": "11",
+   "nis": "SAMPEL-011",
+   "umur": 22.667,
+   "cek": {
+    "cfit_raw": {
+     "independen": 32,
+     "aplikasi": 32,
+     "sama": true
+    },
+    "skor_iq": {
+     "independen": "131",
+     "aplikasi": "131",
+     "sama": true
+    },
+    "kualifikasi": {
+     "independen": "SUPERIOR",
+     "aplikasi": "SUPERIOR",
+     "sama": true
+    },
+    "part1_3": {
+     "independen": 6,
+     "aplikasi": 6,
+     "sama": true
+    },
+    "part4_sim": {
+     "independen": 0,
+     "aplikasi": 0,
+     "sama": true
+    },
+    "part3": {
+     "independen": 0,
+     "aplikasi": 0,
+     "sama": true
+    },
+    "domain_5_1": {
+     "independen": {
+      "NEUROTICISM": 0,
+      "EXTRAVERSION": 0,
+      "OPENESS TO EXPERIENCE": 0,
+      "AGREEABLENESS": 0,
+      "CONSCIENTIOUSNESS": 0
+     },
+     "aplikasi": {
+      "NEUROTICISM": 0,
+      "EXTRAVERSION": 0,
+      "OPENESS TO EXPERIENCE": 0,
+      "AGREEABLENESS": 0,
+      "CONSCIENTIOUSNESS": 0
+     },
+     "sama": true
+    },
+    "skala_5_2": {
+     "independen": {},
+     "aplikasi": {},
+     "sama": true
+    },
+    "skala_5_3": {
+     "independen": {},
+     "aplikasi": {},
+     "sama": true
+    }
+   }
+  },
+  {
+   "siswa_id": "12",
+   "nis": "SAMPEL-012",
+   "umur": 23.167,
+   "cek": {
+    "cfit_raw": {
+     "independen": 30,
+     "aplikasi": 30,
+     "sama": true
+    },
+    "skor_iq": {
+     "independen": "124",
+     "aplikasi": "124",
+     "sama": true
+    },
+    "kualifikasi": {
+     "independen": "SUPERIOR",
+     "aplikasi": "SUPERIOR",
+     "sama": true
+    },
+    "part1_3": {
+     "independen": 7,
+     "aplikasi": 7,
+     "sama": true
+    },
+    "part4_sim": {
+     "independen": 21,
+     "aplikasi": 21,
+     "sama": true
+    },
+    "part3": {
+     "independen": 13,
+     "aplikasi": 13,
+     "sama": true
+    },
+    "domain_5_1": {
+     "independen": {
+      "NEUROTICISM": 67,
+      "EXTRAVERSION": 68,
+      "OPENESS TO EXPERIENCE": 62,
+      "AGREEABLENESS": 59,
+      "CONSCIENTIOUSNESS": 61
+     },
+     "aplikasi": {
+      "NEUROTICISM": 67,
+      "EXTRAVERSION": 68,
+      "OPENESS TO EXPERIENCE": 62,
+      "AGREEABLENESS": 59,
+      "CONSCIENTIOUSNESS": 61
+     },
+     "sama": true
+    },
+    "skala_5_2": {
+     "independen": {},
+     "aplikasi": {},
+     "sama": true
+    },
+    "skala_5_3": {
+     "independen": {},
+     "aplikasi": {},
+     "sama": true
+    }
+   }
+  },
+  {
+   "siswa_id": "13",
+   "nis": "SAMPEL-013",
+   "umur": 24.833,
+   "cek": {
+    "cfit_raw": {
+     "independen": 0,
+     "aplikasi": 0,
+     "sama": true
+    },
+    "skor_iq": {
+     "independen": "38",
+     "aplikasi": "168",
+     "sama": false
+    },
+    "kualifikasi": {
+     "independen": "MENTALLY DEFECTIVE",
+     "aplikasi": "VERY SUPERIOR",
+     "sama": false
+    },
+    "part1_3": {
+     "independen": 0,
+     "aplikasi": 0,
+     "sama": true
+    },
+    "part4_sim": {
+     "independen": 0,
+     "aplikasi": 0,
+     "sama": true
+    },
+    "part3": {
+     "independen": 0,
+     "aplikasi": 0,
+     "sama": true
+    },
+    "domain_5_1": {
+     "independen": {
+      "NEUROTICISM": 0,
+      "EXTRAVERSION": 0,
+      "OPENESS TO EXPERIENCE": 0,
+      "AGREEABLENESS": 0,
+      "CONSCIENTIOUSNESS": 0
+     },
+     "aplikasi": {
+      "NEUROTICISM": 0,
+      "EXTRAVERSION": 0,
+      "OPENESS TO EXPERIENCE": 0,
+      "AGREEABLENESS": 0,
+      "CONSCIENTIOUSNESS": 0
+     },
+     "sama": true
+    },
+    "skala_5_2": {
+     "independen": {},
+     "aplikasi": {},
+     "sama": true
+    },
+    "skala_5_3": {
+     "independen": {},
+     "aplikasi": {},
+     "sama": true
+    }
+   }
+  },
+  {
+   "siswa_id": "14",
+   "nis": "SAMPEL-014",
+   "umur": 22.167,
+   "cek": {
+    "cfit_raw": {
+     "independen": 5,
+     "aplikasi": 5,
+     "sama": true
+    },
+    "skor_iq": {
+     "independen": "48",
+     "aplikasi": "48",
+     "sama": true
+    },
+    "kualifikasi": {
+     "independen": "MENTALLY DEFECTIVE",
+     "aplikasi": "MENTALLY DEFECTIVE",
+     "sama": true
+    },
+    "part1_3": {
+     "independen": 2,
+     "aplikasi": 2,
+     "sama": true
+    },
+    "part4_sim": {
+     "independen": 0,
+     "aplikasi": 0,
+     "sama": true
+    },
+    "part3": {
+     "independen": 0,
+     "aplikasi": 0,
+     "sama": true
+    },
+    "domain_5_1": {
+     "independen": {
+      "NEUROTICISM": 96,
+      "EXTRAVERSION": 96,
+      "OPENESS TO EXPERIENCE": 96,
+      "AGREEABLENESS": 96,
+      "CONSCIENTIOUSNESS": 96
+     },
+     "aplikasi": {
+      "NEUROTICISM": 96,
+      "EXTRAVERSION": 96,
+      "OPENESS TO EXPERIENCE": 96,
+      "AGREEABLENESS": 96,
+      "CONSCIENTIOUSNESS": 96
+     },
+     "sama": true
+    },
+    "skala_5_2": {
+     "independen": {
+      "EGO": [
+       15,
+       5
+      ],
+      "GRD": [
+       12,
+       4
+      ],
+      "MACH": [
+       21,
+       7
+      ],
+      "MD": [
+       15,
+       5
+      ],
+      "NARC": [
+       18,
+       6
+      ],
+      "PE": [
+       15,
+       5
+      ],
+      "PSY": [
+       21,
+       7
+      ],
+      "SAD": [
+       24,
+       8
+      ],
+      "SC": [
+       12,
+       4
+      ],
+      "SPITE": [
+       18,
+       6
+      ],
+      "CRUD": [
+       21,
+       7
+      ],
+      "FRUST": [
+       18,
+       6
+      ]
+     },
+     "aplikasi": {
+      "EGO": [
+       15,
+       5
+      ],
+      "GRD": [
+       12,
+       4
+      ],
+      "MACH": [
+       21,
+       7
+      ],
+      "MD": [
+       15,
+       5
+      ],
+      "NARC": [
+       18,
+       6
+      ],
+      "PE": [
+       15,
+       5
+      ],
+      "PSY": [
+       21,
+       7
+      ],
+      "SAD": [
+       24,
+       8
+      ],
+      "SC": [
+       12,
+       4
+      ],
+      "SPITE": [
+       18,
+       6
+      ],
+      "CRUD": [
+       21,
+       7
+      ],
+      "FRUST": [
+       18,
+       6
+      ]
+     },
+     "sama": true
+    },
+    "skala_5_3": {
+     "independen": {
+      "L": [
+       1,
+       15
+      ],
+      "Mt": [
+       27,
+       40
+      ],
+      "TRT": [
+       16,
+       20
+      ]
+     },
+     "aplikasi": {
+      "L": [
+       1,
+       15
+      ],
+      "Mt": [
+       27,
+       40
+      ],
+      "TRT": [
+       16,
+       20
+      ]
+     },
+     "sama": true
+    }
+   }
+  }
+ ]
+}
