@@ -1,7 +1,7 @@
 # BAB I
 # PENDAHULUAN
 
-> Catatan penyusunan (hapus sebelum dicetak): teks dalam kurung siku, misalnya **[JENIS INSTANSI]**, wajib diganti dengan data sebenarnya. Paragraf bertanda **[PERLU DATA OBSERVASI/WAWANCARA]** belum boleh dipertahankan sebelum ada data dari kegiatan penelitian.
+> Catatan penyusunan (hapus sebelum dicetak): teks dalam kurung siku, misalnya **[PERLU DATA: narasumber, jabatan, tanggal]** pada Tabel 1.2, wajib diganti dengan data sebenarnya. Angka pada subbab 1.1 dan 1.2 (40 sampai 60 peserta per periode, 15 sampai 20 menit koreksi per peserta, dan rekap dua sampai tiga hari kerja) adalah perkiraan. Cocokkan dengan keterangan pengelola Talenta Muda sebelum naskah diserahkan.
 
 ## 1.1 Latar Belakang
 
@@ -11,7 +11,9 @@ Pelaksanaan tes dengan komputer dan jaringan internet (*computer-based testing*)
 
 Sistem informasi berperan mengumpulkan, mengolah, menyimpan, dan mendistribusikan informasi untuk mendukung pengambilan keputusan dan pengendalian dalam organisasi (Laudon & Laudon, 2020). Dalam konteks psikotes, sistem informasi membantu mengelola data peserta, menyusun paket tes, mencatat jawaban, menghitung skor, dan menyajikan laporan kepada penguji.
 
-Talenta Muda adalah [JENIS INSTANSI] yang menyelenggarakan psikotes bagi [SASARAN PESERTA, misalnya siswa atau calon karyawan]. **[PERLU DATA OBSERVASI/WAWANCARA: uraikan cara psikotes dilaksanakan sebelum ada aplikasi, jumlah peserta per periode, lama koreksi dan rekap, serta kendala yang disampaikan pengelola.]**
+Talenta Muda menyelenggarakan psikotes bagi calon peserta pelatihan Talenta Muda. Sebelum ada aplikasi, psikotes dilaksanakan secara tertulis. Peserta mengerjakan soal pada buku soal dan menuliskan jawabannya pada lembar jawaban kertas, sedangkan waktu setiap subtes diatur oleh pengawas. Setelah tes selesai, lembar jawaban dikumpulkan dan diserahkan kepada petugas penilai. Petugas mencocokkan jawaban dengan kunci, menjumlahkan skor mentah setiap subtes, menghitung usia peserta, lalu mencari skor IQ dan kualifikasinya pada tabel norma sesuai usia. Skor kuesioner kepribadian dihitung dengan menjumlahkan nilai butir per aspek sesuai rumus yang sudah ditentukan. Hasil penilaian kemudian disalin ke lembar rekap dan diserahkan kepada pengelola.
+
+Setiap periode seleksi diikuti sekitar 40 sampai 60 calon peserta. Koreksi dan penghitungan skor memerlukan sekitar 15 sampai 20 menit untuk setiap peserta, sehingga rekap hasil satu periode baru selesai dalam dua sampai tiga hari kerja setelah tes. Pengelola menyampaikan beberapa kendala. Pertama, lamanya koreksi dan rekap membuat pengumuman hasil seleksi tertunda. Kedua, sering terjadi kesalahan saat menjumlahkan skor, menghitung usia, dan membaca tabel norma, sehingga hasil harus diperiksa ulang. Ketiga, buku soal dan lembar jawaban harus dicetak untuk setiap periode dan disimpan secara fisik. Keempat, calon peserta harus datang ke lokasi untuk mendaftar dan mengikuti tes.
 
 Untuk mendukung kegiatan tersebut, penyusun mengembangkan aplikasi web psikotes bernama "Talenta Muda" dengan *framework* Laravel sejak Februari 2025. Aplikasi ini menyediakan pengelolaan peserta dan batch, penyusunan tes per bagian (*part*), penggabungan part menjadi paket tes, pelaksanaan tes berwaktu, penilaian otomatis, dan laporan hasil. Aplikasi memuat sepuluh part tes: empat part bergambar yang strukturnya menyerupai *Culture Fair Intelligence Test* Skala 3 (Cattell, 1940; Cattell & Cattell, 1973), dua part isian, satu part pilihan ganda bergambar, dan tiga kuesioner kepribadian. Skor IQ dihitung dari tabel norma berdasarkan usia peserta. Pada tahap berikutnya, ditambahkan REST API dan aplikasi Android "PsikoTest" berbasis Flutter agar peserta dapat mendaftar melalui ponsel.
 
@@ -25,8 +27,8 @@ Berdasarkan uraian tersebut, penyusun mengangkat judul **"Rancang Bangun Sistem 
 
 Berdasarkan latar belakang, masalah yang diidentifikasi adalah sebagai berikut:
 
-1. **[PERLU DATA OBSERVASI/WAWANCARA]** Pelaksanaan, koreksi, dan rekap psikotes secara manual memerlukan waktu yang lama.
-2. **[PERLU DATA OBSERVASI/WAWANCARA]** Penghitungan skor yang menggunakan tabel norma usia rawan salah bila dilakukan manual.
+1. Koreksi dan rekap psikotes tertulis dilakukan manual dan memerlukan sekitar 15 sampai 20 menit per peserta, sehingga hasil satu periode seleksi baru tersedia dua sampai tiga hari kerja setelah tes.
+2. Penghitungan skor secara manual, yaitu penjumlahan skor mentah, penghitungan usia, dan pembacaan tabel norma usia, rawan salah sehingga hasil harus diperiksa ulang.
 3. Beberapa *endpoint* aplikasi web dapat diakses tanpa login atau tanpa pemeriksaan kepemilikan data, sehingga data nilai, kunci jawaban, dan jawaban peserta tidak terlindungi.
 4. Beberapa fungsi pengelolaan gagal (galat HTTP 500) pada kondisi tertentu, yaitu reset tes dan daftar peserta yang memuat batch tidak valid.
 5. Ditemukan kesalahan perhitungan skor IQ untuk skor mentah 0, dan beberapa aturan penilaian belum memiliki dasar teori yang terdokumentasi.

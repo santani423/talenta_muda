@@ -11,7 +11,7 @@
 - Judul bab 14 pt tebal di tengah. Subjudul 12 pt tebal memakai gaya *Heading 2–4*, sehingga Daftar Isi otomatis Word dapat dibuat.
 - Judul tabel di atas tabel dan judul gambar di bawah gambar memakai gaya *Caption*, sehingga Daftar Tabel dan Daftar Gambar otomatis dapat dibuat.
 - Nomor halaman mulai dari 1: di bawah tengah pada halaman pertama bab, dan di kanan atas pada halaman berikutnya.
-- Teks dalam kurung siku, misalnya [JENIS INSTANSI], diberi sorotan kuning. Ganti dengan data sebenarnya, lalu hapus sorotannya.
+- Teks dalam kurung siku, misalnya [PERLU DATA: tanggal], diberi sorotan kuning. Ganti dengan data sebenarnya, lalu hapus sorotannya.
 - Catatan penyusunan dimuat sebagai komentar Word dan tidak ikut tercetak. Hapus komentar sebelum naskah diserahkan.
 
 Format ini mengikuti kebiasaan umum skripsi. Sesuaikan dengan pedoman penulisan kampus bila berbeda.

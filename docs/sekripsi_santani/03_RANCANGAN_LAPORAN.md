@@ -117,7 +117,7 @@ Catatan kejujuran metodologis: riwayat Git (175 *commit*, Februari 2025 s.d. Des
 
 ## 9. Asumsi yang perlu dikonfirmasi penyusun atau pembimbing
 
-1. **Objek penelitian.** Sudah dikonfirmasi penyusun: instansi objek penelitian adalah Talenta Muda, sama dengan nama sistem. Jenis instansi dan sasaran peserta masih perlu diisi.
+1. **Objek penelitian.** Sudah dikonfirmasi penyusun: instansi objek penelitian adalah Talenta Muda, sama dengan nama sistem. Jenis instansi tidak dicantumkan. Sasaran peserta adalah calon peserta pelatihan Talenta Muda.
 2. **Sistem yang berjalan (BAB III).** Naskah menganggap sistem yang berjalan adalah **aplikasi web Talenta Muda versi saat ini**, karena hanya sistem itu yang dapat dibuktikan dari kode dan uji. Bila instansi sebenarnya masih menjalankan psikotes dengan kertas, BAB III 3.2 perlu ditulis ulang dari hasil observasi, dan aplikasi web dipindahkan ke BAB IV sebagai sistem usulan.
 3. **Metode pengembangan.** *Waterfall* dipilih untuk mengikuti referensi. Lihat catatan bagian 7.3.
 4. **Instrumen tes.** Dugaan nama instrumen (CFIT, NEO PI-R, D70, skala MMPI-2) berasal dari struktur data, bukan dari dokumen resmi. Konfirmasi dengan pemilik soal/psikolog, termasuk izin penggunaan.
