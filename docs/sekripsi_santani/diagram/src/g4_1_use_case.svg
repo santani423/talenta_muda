@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="1010" viewBox="0 0 1180 1010" font-family="Times New Roman, Times, serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="230" y="30" width="720" height="960" fill="#fbfbfb" stroke="#000" stroke-width="1.6"/>
+<text x="590.0" y="60" font-size="19" font-weight="bold" text-anchor="middle">Sistem Psikotes Talenta Muda (Web dan Android)</text>
+<line x1="132.0" y1="276.6" x2="302.6" y2="129.1" stroke="#000" stroke-width="1.1"/>
+<line x1="132.0" y1="276.6" x2="292.0" y2="190.0" stroke="#000" stroke-width="1.1"/>
+<line x1="132.0" y1="276.6" x2="285.7" y2="249.9" stroke="#000" stroke-width="1.1"/>
+<line x1="132.0" y1="276.6" x2="286.1" y2="309.4" stroke="#000" stroke-width="1.1"/>
+<line x1="132.0" y1="276.6" x2="292.9" y2="369.4" stroke="#000" stroke-width="1.1"/>
+<line x1="132.0" y1="276.6" x2="303.9" y2="430.4" stroke="#000" stroke-width="1.1"/>
+<line x1="132.0" y1="276.6" x2="316.4" y2="492.6" stroke="#000" stroke-width="1.1"/>
+<line x1="132.0" y1="276.6" x2="328.5" y2="555.9" stroke="#000" stroke-width="1.1"/>
+<line x1="132.0" y1="725.4" x2="290.3" y2="650.9" stroke="#000" stroke-width="1.1"/>
+<line x1="132.0" y1="725.4" x2="285.2" y2="710.6" stroke="#000" stroke-width="1.1"/>
+<line x1="132.0" y1="725.4" x2="287.0" y2="770.2" stroke="#000" stroke-width="1.1"/>
+<line x1="132.0" y1="725.4" x2="294.9" y2="830.3" stroke="#000" stroke-width="1.1"/>
+<line x1="132.0" y1="725.4" x2="306.3" y2="891.6" stroke="#000" stroke-width="1.1"/>
+<line x1="132.0" y1="725.4" x2="324.9" y2="465.4" stroke="#000" stroke-width="1.1"/>
+<line x1="132.0" y1="725.4" x2="312.6" y2="528.3" stroke="#000" stroke-width="1.1"/>
+<line x1="132.0" y1="725.4" x2="300.3" y2="590.2" stroke="#000" stroke-width="1.1"/>
+<line x1="1043.0" y1="316.2" x2="908.9" y2="194.5" stroke="#000" stroke-width="1.1"/>
+<line x1="1043.0" y1="316.2" x2="920.2" y2="254.5" stroke="#000" stroke-width="1.1"/>
+<line x1="1043.0" y1="316.2" x2="581.7" y2="438.8" stroke="#000" stroke-width="1.1"/>
+<line x1="1043.0" y1="316.2" x2="577.8" y2="501.8" stroke="#000" stroke-width="1.1"/>
+<line x1="1043.0" y1="316.2" x2="572.9" y2="565.2" stroke="#000" stroke-width="1.1"/>
+<line x1="1043.0" y1="738.6" x2="924.1" y2="712.3" stroke="#000" stroke-width="1.1"/>
+<line x1="1043.0" y1="738.6" x2="923.6" y2="771.0" stroke="#000" stroke-width="1.1"/>
+<ellipse cx="435" cy="115" rx="150" ry="30" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="435" y="121.0" font-size="17" text-anchor="middle">Kelola Peserta</text>
+<ellipse cx="435" cy="181" rx="150" ry="30" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="435" y="187.0" font-size="17" text-anchor="middle">Kelola User</text>
+<ellipse cx="435" cy="247" rx="150" ry="30" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="435" y="253.0" font-size="17" text-anchor="middle">Kelola Batch</text>
+<ellipse cx="435" cy="313" rx="150" ry="30" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="435" y="319.0" font-size="17" text-anchor="middle">Kelola Psikotes</text>
+<ellipse cx="435" cy="379" rx="150" ry="30" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="435" y="375.5" font-size="17" text-anchor="middle">Kelola Relasi</text>
+<text x="435" y="394.5" font-size="17" text-anchor="middle">User–Batch–Psikotes</text>
+<ellipse cx="435" cy="445" rx="150" ry="30" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="435" y="451.0" font-size="17" text-anchor="middle">Login</text>
+<ellipse cx="435" cy="511" rx="150" ry="30" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="435" y="517.0" font-size="17" text-anchor="middle">Logout</text>
+<ellipse cx="435" cy="577" rx="150" ry="30" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="435" y="583.0" font-size="17" text-anchor="middle">Kelola Profil</text>
+<ellipse cx="435" cy="643" rx="150" ry="30" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="435" y="649.0" font-size="17" text-anchor="middle">Kelola Tes per Part</text>
+<ellipse cx="435" cy="709" rx="150" ry="30" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="435" y="705.5" font-size="17" text-anchor="middle">Kelola Instruksi</text>
+<text x="435" y="724.5" font-size="17" text-anchor="middle">dan Simulasi</text>
+<ellipse cx="435" cy="775" rx="150" ry="30" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="435" y="781.0" font-size="17" text-anchor="middle">Kelola Merge Tes</text>
+<ellipse cx="435" cy="841" rx="150" ry="30" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="435" y="847.0" font-size="17" text-anchor="middle">Reset Tes Peserta</text>
+<ellipse cx="435" cy="907" rx="150" ry="30" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="435" y="903.5" font-size="17" text-anchor="middle">Lihat Laporan</text>
+<text x="435" y="922.5" font-size="17" text-anchor="middle">Hasil Tes</text>
+<ellipse cx="775" cy="181" rx="150" ry="30" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="775" y="187.0" font-size="17" text-anchor="middle">Registrasi Akun</text>
+<ellipse cx="775" cy="247" rx="150" ry="30" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="775" y="243.5" font-size="17" text-anchor="middle">Mengerjakan Tes</text>
+<text x="775" y="262.5" font-size="17" text-anchor="middle">Berwaktu</text>
+<ellipse cx="775" cy="709" rx="150" ry="30" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="775" y="705.5" font-size="17" text-anchor="middle">Registrasi lewat</text>
+<text x="775" y="724.5" font-size="17" text-anchor="middle">REST API</text>
+<ellipse cx="775" cy="775" rx="150" ry="30" fill="#fff" stroke="#000" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="775" y="771.5" font-size="17" text-anchor="middle">Simulasi Ujian dan Riwayat</text>
+<text x="775" y="790.5" font-size="17" text-anchor="middle">(dalam pengembangan)</text>
+<circle cx="110" cy="228.60000000000002" r="13" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<line x1="110" y1="241.60000000000002" x2="110" y2="281.6" stroke="#000" stroke-width="1.6"/>
+<line x1="86" y1="254.60000000000002" x2="134" y2="254.60000000000002" stroke="#000" stroke-width="1.6"/>
+<line x1="110" y1="281.6" x2="90" y2="311.6" stroke="#000" stroke-width="1.6"/>
+<line x1="110" y1="281.6" x2="130" y2="311.6" stroke="#000" stroke-width="1.6"/>
+<text x="110" y="334.6" font-size="17" text-anchor="middle">Admin</text>
+<circle cx="110" cy="677.4" r="13" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<line x1="110" y1="690.4" x2="110" y2="730.4" stroke="#000" stroke-width="1.6"/>
+<line x1="86" y1="703.4" x2="134" y2="703.4" stroke="#000" stroke-width="1.6"/>
+<line x1="110" y1="730.4" x2="90" y2="760.4" stroke="#000" stroke-width="1.6"/>
+<line x1="110" y1="730.4" x2="130" y2="760.4" stroke="#000" stroke-width="1.6"/>
+<text x="110" y="783.4" font-size="17" text-anchor="middle">User</text>
+<text x="110" y="802.4" font-size="17" text-anchor="middle">(penguji)</text>
+<circle cx="1065" cy="268.20000000000005" r="13" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<line x1="1065" y1="281.20000000000005" x2="1065" y2="321.20000000000005" stroke="#000" stroke-width="1.6"/>
+<line x1="1041" y1="294.20000000000005" x2="1089" y2="294.20000000000005" stroke="#000" stroke-width="1.6"/>
+<line x1="1065" y1="321.20000000000005" x2="1045" y2="351.20000000000005" stroke="#000" stroke-width="1.6"/>
+<line x1="1065" y1="321.20000000000005" x2="1085" y2="351.20000000000005" stroke="#000" stroke-width="1.6"/>
+<text x="1065" y="374.20000000000005" font-size="17" text-anchor="middle">Peserta</text>
+<text x="1065" y="393.20000000000005" font-size="17" text-anchor="middle">(web)</text>
+<circle cx="1065" cy="690.6" r="13" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<line x1="1065" y1="703.6" x2="1065" y2="743.6" stroke="#000" stroke-width="1.6"/>
+<line x1="1041" y1="716.6" x2="1089" y2="716.6" stroke="#000" stroke-width="1.6"/>
+<line x1="1065" y1="743.6" x2="1045" y2="773.6" stroke="#000" stroke-width="1.6"/>
+<line x1="1065" y1="743.6" x2="1085" y2="773.6" stroke="#000" stroke-width="1.6"/>
+<text x="1065" y="796.6" font-size="17" text-anchor="middle">Peserta</text>
+<text x="1065" y="815.6" font-size="17" text-anchor="middle">(aplikasi Android)</text>
+</svg>

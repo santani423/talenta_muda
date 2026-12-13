@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="832" height="986.2" viewBox="-1 -1 832 986.2" font-family="Times New Roman, Times, serif" font-size="16">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker></defs>
+<rect x="0" y="0" width="830" height="984.2" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<rect x="0" y="0" width="290" height="44" fill="#ececec" stroke="#000" stroke-width="1.2"/>
+<text x="145.0" y="28.0" text-anchor="middle" font-weight="bold" font-size="17">Pengguna</text>
+<rect x="290" y="0" width="540" height="44" fill="#ececec" stroke="#000" stroke-width="1.2"/>
+<text x="560.0" y="28.0" text-anchor="middle" font-weight="bold" font-size="17">Sistem</text>
+<line x1="290" y1="0" x2="290" y2="984.2" stroke="#000" stroke-width="1.2"/>
+<path d="M145.0,90.0 L145.0,120.0" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M145.0,176.0 L145.0,206.0" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M145.0,281.0 L145.0,296.0 L670.0,296.0 L670.0,311.0" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M670.0,367.0 L670.0,382.0 L670.0,382.0 L670.0,397.0" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M670.0,485.6 L670.0,518.3" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M670.0,606.9 L670.0,639.6" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M602.5,441.3 L405.0,441.3 L405.0,515.6" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M552.5,562.6 L499.4,562.6" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M613.6,683.9 L405.0,683.9 L405.0,609.6" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M310.6,562.6 L206.1,562.6" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M83.9,562.6 L65.9,562.6 L65.9,148.0 L76.5,148.0" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M670.0,728.2 L670.0,743.2 L670.0,743.2 L670.0,758.2" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M523.8,786.2 L145.0,786.2 L145.0,844.2" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M145.0,900.2 L145.0,930.2" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ah)"/>
+<circle cx="145.0" cy="78.0" r="12" fill="#000"/>
+<rect x="76.5" y="120.0" width="137.0" height="56.0" rx="12" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="145.0" y="144.0" text-anchor="middle">Membuka halaman</text>
+<text x="145.0" y="163.0" text-anchor="middle">/login</text>
+<rect x="69.1" y="206.0" width="151.8" height="75.0" rx="12" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="145.0" y="230.0" text-anchor="middle">Mengisi email dan</text>
+<text x="145.0" y="249.0" text-anchor="middle">password, menekan</text>
+<text x="145.0" y="268.0" text-anchor="middle">Login</text>
+<rect x="534.9" y="311.0" width="270.2" height="56.0" rx="12" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="670.0" y="335.0" text-anchor="middle">Mencari email berturut-turut pada</text>
+<text x="670.0" y="354.0" text-anchor="middle">tabel admins, guru, lalu siswa</text>
+<polygon points="670.0,397.0 737.5,441.3 670.0,485.6 602.5,441.3" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="670.0" y="437.3" text-anchor="middle">Akun</text>
+<text x="670.0" y="456.3" text-anchor="middle">ditemukan?</text>
+<polygon points="670.0,518.3000000000001 787.45,562.6 670.0,606.9 552.55,562.6" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="670.0" y="558.6" text-anchor="middle">Akun aktif? (khusus</text>
+<text x="670.0" y="577.6" text-anchor="middle">User dan Peserta)</text>
+<polygon points="670.0,639.6 726.4,683.9 670.0,728.1999999999999 613.6,683.9" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="670.0" y="679.9" text-anchor="middle">Password</text>
+<text x="670.0" y="698.9" text-anchor="middle">cocok?</text>
+<rect x="310.6" y="515.6" width="188.8" height="94.0" rx="12" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="405.0" y="539.6" text-anchor="middle">Menampilkan pesan:</text>
+<text x="405.0" y="558.6" text-anchor="middle">Akun tidak ditemukan /</text>
+<text x="405.0" y="577.6" text-anchor="middle">akun tidak aktif /</text>
+<text x="405.0" y="596.6" text-anchor="middle">Password salah</text>
+<rect x="83.9" y="534.6" width="122.2" height="56.0" rx="12" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="145.0" y="558.6" text-anchor="middle">Membaca pesan</text>
+<text x="145.0" y="577.6" text-anchor="middle">kesalahan</text>
+<rect x="523.8" y="758.2" width="292.4" height="56.0" rx="12" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="670.0" y="782.2" text-anchor="middle">Menyimpan session (id, email, role):</text>
+<text x="670.0" y="801.2" text-anchor="middle">1 Admin, 2 User, 3 Peserta</text>
+<rect x="65.4" y="844.2" width="159.2" height="56.0" rx="12" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="145.0" y="868.2" text-anchor="middle">Masuk ke dashboard</text>
+<text x="145.0" y="887.2" text-anchor="middle">sesuai peran</text>
+<circle cx="145.0" cy="944.2" r="14" fill="#fff" stroke="#000" stroke-width="1.8"/><circle cx="145.0" cy="944.2" r="8.5" fill="#000"/>
+<text x="677.0" y="501.6" text-anchor="start" font-size="15" font-style="italic">Ya</text>
+<text x="677.0" y="622.9" text-anchor="start" font-size="15" font-style="italic">Ya</text>
+<text x="594.5" y="435.3" text-anchor="end" font-size="15" font-style="italic">Tidak</text>
+<text x="544.5" y="556.6" text-anchor="end" font-size="15" font-style="italic">Tidak</text>
+<text x="605.6" y="677.9" text-anchor="end" font-size="15" font-style="italic">Tidak</text>
+<text x="677.0" y="744.2" text-anchor="start" font-size="15" font-style="italic">Ya</text>
+</svg>

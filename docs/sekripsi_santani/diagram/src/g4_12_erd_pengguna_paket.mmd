@@ -1,0 +1,63 @@
+erDiagram
+    direction LR
+    KELAS ||..o{ SISWA : ""
+    KELAS ||..o{ MERGE_UJIAN : ""
+    KELAS ||..o{ GURUKELAS : ""
+    GURU ||..o{ GURUKELAS : ""
+    GURU ||..o{ GURUMAPEL : ""
+    MAPEL ||..o{ GURUMAPEL : ""
+    GURU ||..o{ UJIAN : ""
+    MAPEL ||..o{ UJIAN : ""
+    MERGE_UJIAN ||..o{ RELASI_UJIAN_MERGE : ""
+    UJIAN ||..o{ RELASI_UJIAN_MERGE : ""
+    UJIAN ||..o{ INTRUKSI_UJIANS : ""
+    SISWA ||..o{ WAKTU_UJIAN : ""
+    UJIAN ||..o{ WAKTU_UJIAN : ""
+    KELAS {
+        bigint id PK
+    }
+    SISWA {
+        bigint id PK
+        bigint kelas_id FK
+    }
+    GURU {
+        bigint id PK
+    }
+    MAPEL {
+        bigint id PK
+    }
+    GURUKELAS {
+        bigint id PK
+        bigint kelas_id FK
+        bigint guru_id FK
+    }
+    GURUMAPEL {
+        bigint id PK
+        bigint guru_id FK
+        bigint mapel_id FK
+    }
+    UJIAN {
+        bigint id PK
+        bigint guru_id FK
+        bigint mapel_id FK
+        varchar kode UK
+    }
+    MERGE_UJIAN {
+        bigint id PK
+        bigint kelas_id FK
+        varchar kode UK
+    }
+    RELASI_UJIAN_MERGE {
+        bigint id PK
+        varchar kode_merge_ujian FK
+        varchar kode_ujian FK
+    }
+    INTRUKSI_UJIANS {
+        bigint id PK
+        varchar kode FK
+    }
+    WAKTU_UJIAN {
+        bigint id PK
+        bigint siswa_id FK
+        varchar kode FK
+    }

@@ -124,5 +124,5 @@ Sistematika penulisan skripsi ini disajikan pada Tabel 1.3.
 | BAB I PENDAHULUAN | Latar belakang, identifikasi masalah, rumusan masalah, ruang lingkup, tujuan dan manfaat, metode penelitian, dan sistematika penulisan |
 | BAB II LANDASAN TEORI | Teori umum tentang sistem, sistem informasi, SDLC, UML, basis data, dan pengujian perangkat lunak; teori khusus tentang tes psikologi, tes berbasis komputer, instrumen yang dimuat aplikasi, dan teknologi yang digunakan; penelitian terdahulu dan *literature review* |
 | BAB III ANALISA SISTEM YANG BERJALAN | Gambaran umum Talenta Muda, tata laksana sistem yang berjalan, masalah yang dihadapi, alternatif pemecahan masalah, dan elisitasi kebutuhan pengguna |
-| BAB IV RANCANGAN SISTEM YANG DIUSULKAN | Usulan prosedur, diagram rancangan (*use case, activity, sequence, class*), rancangan basis data dan algoritma penilaian, rancangan dan tampilan antarmuka, implementasi, jadwal, dan hasil pengujian |
-| BAB V PENUTUP | Simpulan terhadap rumusan masalah, simpulan terhadap tujuan dan manfaat, serta saran |
+| BAB IV RANCANGAN SISTEM YANG DIUSULKAN | Usulan prosedur, diagram rancangan (*use case, activity, sequence, class*), rancangan basis data dan algoritma penilaian, rancangan dan tampilan antarmuka, implementasi, jadwal, hasil pengujian, dan pembahasan |
+| BAB V PENUTUP | Simpulan terhadap rumusan masalah, simpulan terhadap tujuan dan manfaat, kelebihan dan keterbatasan sistem, serta saran |

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="822" height="1349.3" viewBox="-1 -1 822 1349.3" font-family="Times New Roman, Times, serif" font-size="16">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker></defs>
+<rect x="0" y="0" width="820" height="1347.3" fill="#fff" stroke="none" stroke-width="1.6"/>
+<path d="M410.0,59.0 L410.0,89.0" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M410.0,126.0 L410.0,156.0" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M555.2,200.3 L584.5,200.3" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M690.0,218.8 L690.0,284.1" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M410.0,244.6 L410.0,274.6" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M410.0,330.6 L410.0,360.6" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M521.9,404.9 L573.7,404.9" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M670.0,432.9 L670.0,507.2 L556.2,507.2" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M410.0,449.2 L410.0,479.2" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M410.0,535.2 L410.0,565.2" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M499.7,609.5 L640.0,609.5 L640.0,683.8" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M544.8,712.0 L550.0,712.0 L550.0,770.1" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M735.2,712.0 L740.0,712.0 L740.0,770.1" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M550.0,826.1 L550.0,878.1 L517.4,878.1 L517.4,884.1" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M740.0,826.1 L740.0,890.1 L509.4,890.1 L517.4,884.1" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M410.0,653.8 L410.0,856.1" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M410.0,912.1 L410.0,942.1" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M499.7,986.4 L563.4,986.4" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M680.0,1014.4 L680.0,1088.7 L497.0,1088.7" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M410.0,1030.7 L410.0,1060.7" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M410.0,1116.7 L410.0,1146.7" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M549.6,1191.0 L587.4,1191.0" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M680.0,1163.0 L680.0,1088.7 L497.0,1088.7" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M410.0,1235.3 L410.0,1265.3" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M311.9,1293.3 L224.8,1293.3 L224.8,200.3 L264.8,200.3" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ah)"/>
+<rect x="355.0" y="22.0" width="110.0" height="37.0" rx="18.5" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="410.0" y="46.0" text-anchor="middle">Mulai</text>
+<polygon points="231.5,89.0 602.5,89.0 588.5,126.0 217.5,126.0" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="410.0" y="113.0" text-anchor="middle">Peserta membuka /siswa/instruksi/{kode_merge}</text>
+<polygon points="410.0,156.0 555.2,200.3 410.0,244.60000000000002 264.79999999999995,200.3" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="410.0" y="196.3" text-anchor="middle">Ada part dengan</text>
+<text x="410.0" y="215.3" text-anchor="middle">waktu_ujian.selesai ≠ 1?</text>
+<rect x="584.5" y="181.8" width="211.0" height="37.0" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="690.0" y="205.8" text-anchor="middle">Tampilkan halaman selesai</text>
+<rect x="635.0" y="284.1" width="110.0" height="37.0" rx="18.5" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="690.0" y="308.1" text-anchor="middle">Selesai</text>
+<rect x="297.1" y="274.6" width="225.8" height="56.0" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="410.0" y="298.6" text-anchor="middle">Ambil part dengan urutan</text>
+<text x="410.0" y="317.6" text-anchor="middle">terkecil yang belum selesai</text>
+<polygon points="410.0,360.6 521.9,404.90000000000003 410.0,449.20000000000005 298.1,404.90000000000003" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="410.0" y="400.9" text-anchor="middle">Ada instruksi atau</text>
+<text x="410.0" y="419.9" text-anchor="middle">contoh soal?</text>
+<polygon points="587.7,376.9 766.3,376.9 752.3,432.9 573.7,432.9" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="670.0" y="400.9" text-anchor="middle">Tampilkan instruksi</text>
+<text x="670.0" y="419.9" text-anchor="middle">dan contoh soal</text>
+<rect x="263.8" y="479.2" width="292.4" height="56.0" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="410.0" y="503.2" text-anchor="middle">Buka lembar soal sesuai jenis part:</text>
+<text x="410.0" y="522.2" text-anchor="middle">0 PG, 1 isian, 2 kuesioner, 3 visual</text>
+<polygon points="410.0,565.2 499.7,609.5 410.0,653.8 320.3,609.5" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="410.0" y="605.5" text-anchor="middle">Lembar jawaban</text>
+<text x="410.0" y="624.5" text-anchor="middle">sudah ada?</text>
+<polygon points="640.0,683.8000000000001 735.25,711.95 640.0,740.1 544.75,711.95" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="640.0" y="717.5" text-anchor="middle">ujian.acak = 1?</text>
+<rect x="466.7" y="770.1" width="166.6" height="56.0" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="550.0" y="794.1" text-anchor="middle">Buat lembar jawaban</text>
+<text x="550.0" y="813.1" text-anchor="middle">dengan urutan acak</text>
+<rect x="656.7" y="770.1" width="166.6" height="56.0" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="740.0" y="794.1" text-anchor="middle">Buat lembar jawaban</text>
+<text x="740.0" y="813.1" text-anchor="middle">urut id soal</text>
+<polygon points="316.6,856.1 517.4,856.1 503.4,912.1 302.6,912.1" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="410.0" y="880.1" text-anchor="middle">Kirim waktu mulai dari</text>
+<text x="410.0" y="899.1" text-anchor="middle">jam perangkat peserta</text>
+<polygon points="410.0,942.1 499.7,986.4 410.0,1030.7 320.3,986.4" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="410.0" y="982.4" text-anchor="middle">waktu_berakhir</text>
+<text x="410.0" y="1001.4" text-anchor="middle">masih kosong?</text>
+<rect x="563.4" y="958.4" width="233.2" height="56.0" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="680.0" y="982.4" text-anchor="middle">waktu_berakhir = waktu_mulai</text>
+<text x="680.0" y="1001.4" text-anchor="middle">+ jam + menit part</text>
+<rect x="323.0" y="1060.7" width="174.0" height="56.0" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="410.0" y="1084.7" text-anchor="middle">Hitung mundur sampai</text>
+<text x="410.0" y="1103.7" text-anchor="middle">waktu_berakhir</text>
+<polygon points="410.0,1146.7 549.65,1191.0 410.0,1235.3 270.35,1191.0" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="410.0" y="1187.0" text-anchor="middle">Next pada soal terakhir</text>
+<text x="410.0" y="1206.0" text-anchor="middle">atau waktu habis?</text>
+<polygon points="601.4,1163.0 772.6,1163.0 758.6,1219.0 587.4,1219.0" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="680.0" y="1187.0" text-anchor="middle">Peserta menjawab /</text>
+<text x="680.0" y="1206.0" text-anchor="middle">menandai ragu-ragu</text>
+<rect x="311.9" y="1265.3" width="196.2" height="56.0" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="410.0" y="1289.3" text-anchor="middle">Simpan jawaban;</text>
+<text x="410.0" y="1308.3" text-anchor="middle">waktu_ujian.selesai = 1</text>
+<text x="563.2" y="194.3" text-anchor="start" font-size="15" font-style="italic">Tidak</text>
+<text x="417.0" y="260.6" text-anchor="start" font-size="15" font-style="italic">Ya</text>
+<text x="529.9" y="398.9" text-anchor="start" font-size="15" font-style="italic">Ya</text>
+<text x="417.0" y="465.2" text-anchor="start" font-size="15" font-style="italic">Tidak</text>
+<text x="507.7" y="603.5" text-anchor="start" font-size="15" font-style="italic">Tidak</text>
+<text x="552.8" y="706.0" text-anchor="start" font-size="15" font-style="italic">Ya</text>
+<text x="743.2" y="706.0" text-anchor="start" font-size="15" font-style="italic">Tidak</text>
+<text x="417.0" y="669.8" text-anchor="start" font-size="15" font-style="italic">Ya</text>
+<text x="507.7" y="980.4" text-anchor="start" font-size="15" font-style="italic">Ya</text>
+<text x="417.0" y="1046.7" text-anchor="start" font-size="15" font-style="italic">Tidak</text>
+<text x="557.6" y="1185.0" text-anchor="start" font-size="15" font-style="italic">Belum</text>
+<text x="417.0" y="1251.3" text-anchor="start" font-size="15" font-style="italic">Ya</text>
+</svg>

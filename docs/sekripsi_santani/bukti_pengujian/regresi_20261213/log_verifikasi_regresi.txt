@@ -1,0 +1,19 @@
+Verifikasi perhitungan ulang 2026-12-13T13:44:54 (acuan usia 2026-12-13), commit a211c62.
+Catatan: jawaban CFIT SAMPEL-013 (Part 1.1-1.4) diubah menjadi salah semua di basis data uji untuk menguji nilai batas skor mentah 0.
+SAMPEL-001 umur=23.75 skor_iq=176/176 kualifikasi=GENIUS/GENIUS sama=True
+SAMPEL-002 umur=22.417 skor_iq=183/183 kualifikasi=GENIUS/GENIUS sama=True
+SAMPEL-003 umur=24.0 skor_iq=142/142 kualifikasi=VERY SUPERIOR/VERY SUPERIOR sama=True
+SAMPEL-004 umur=23.5 skor_iq=152/152 kualifikasi=VERY SUPERIOR/VERY SUPERIOR sama=True
+SAMPEL-005 umur=22.833 skor_iq=133/133 kualifikasi=SUPERIOR/SUPERIOR sama=True
+SAMPEL-006 umur=23.25 skor_iq=113/113 kualifikasi=HIGH AVERAGE/HIGH AVERAGE sama=True
+SAMPEL-007 umur=24.583 skor_iq=63/63 kualifikasi=MENTALLY DEFECTIVE/MENTALLY DEFECTIVE sama=True
+SAMPEL-008 umur=22.0 skor_iq=40/40 kualifikasi=MENTALLY DEFECTIVE/MENTALLY DEFECTIVE sama=True
+SAMPEL-009 umur=23.333 skor_iq=109/109 kualifikasi=AVERAGE/AVERAGE sama=True
+SAMPEL-010 umur=24.417 skor_iq=128/128 kualifikasi=SUPERIOR/SUPERIOR sama=True
+SAMPEL-011 umur=22.667 skor_iq=131/131 kualifikasi=SUPERIOR/SUPERIOR sama=True
+SAMPEL-012 umur=23.167 skor_iq=124/124 kualifikasi=SUPERIOR/SUPERIOR sama=True
+SAMPEL-013 umur=24.833 skor_iq=38/168 kualifikasi=MENTALLY DEFECTIVE/VERY SUPERIOR sama=False
+SAMPEL-014 umur=22.167 skor_iq=48/48 kualifikasi=MENTALLY DEFECTIVE/MENTALLY DEFECTIVE sama=True
+Sesuai: 13 dari 14
+
+Putaran 1 (data seeder apa adanya, sebelum jawaban SAMPEL-013 diubah): 14 dari 14 sesuai; SAMPEL-013 skor mentah 1/1, IQ 40/40, MENTALLY DEFECTIVE/MENTALLY DEFECTIVE.

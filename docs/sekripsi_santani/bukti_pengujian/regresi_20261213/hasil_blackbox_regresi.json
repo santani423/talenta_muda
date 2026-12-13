@@ -1,0 +1,394 @@
+{
+ "dijalankan": "2026-12-13T13:43:15",
+ "base": "http://127.0.0.1:8765",
+ "db": "talenta_muda_skripsi_regresi",
+ "hasil": [
+  {
+   "id": "BB-01",
+   "kelompok": "A",
+   "fitur": "Halaman login",
+   "skenario": "Membuka /login",
+   "harapan": "Form email dan password tampil",
+   "aktual": "HTTP 200; form email dan password ditemukan",
+   "status": "Sesuai"
+  },
+  {
+   "id": "BB-02",
+   "kelompok": "A",
+   "fitur": "Login admin",
+   "skenario": "Email admin dan password benar",
+   "harapan": "Masuk ke dashboard admin (/admin)",
+   "aktual": "HTTP 302 redirect ke /admin; GET /admin HTTP 200",
+   "status": "Sesuai"
+  },
+  {
+   "id": "BB-03",
+   "kelompok": "A",
+   "fitur": "Login",
+   "skenario": "Email benar, password salah",
+   "harapan": "Kembali ke /login dengan pesan 'Password salah'",
+   "aktual": "redirect ke /login; pesan: 'Password salah'",
+   "status": "Sesuai"
+  },
+  {
+   "id": "BB-04",
+   "kelompok": "A",
+   "fitur": "Login",
+   "skenario": "Email tidak terdaftar",
+   "harapan": "Kembali ke /login dengan pesan 'Akun tidak ditemukan'",
+   "aktual": "redirect ke /login; pesan: 'Akun tidak ditemukan'",
+   "status": "Sesuai"
+  },
+  {
+   "id": "BB-05",
+   "kelompok": "A",
+   "fitur": "Hak akses",
+   "skenario": "Membuka /admin, /guru, /siswa tanpa login",
+   "harapan": "Dialihkan ke halaman awal (/)",
+   "aktual": "/admin: HTTP 302 -> /; /guru: HTTP 302 -> /; /siswa: HTTP 302 -> /",
+   "status": "Sesuai"
+  },
+  {
+   "id": "BB-06",
+   "kelompok": "A",
+   "fitur": "Login user (guru)",
+   "skenario": "Email dan password user benar",
+   "harapan": "Masuk ke dashboard user (/guru)",
+   "aktual": "redirect ke /guru; GET /guru HTTP 200",
+   "status": "Sesuai"
+  },
+  {
+   "id": "BB-07",
+   "kelompok": "A",
+   "fitur": "Login peserta",
+   "skenario": "Email peserta dan password benar",
+   "harapan": "Masuk ke dashboard peserta (/siswa)",
+   "aktual": "redirect ke /siswa; GET /siswa HTTP 200",
+   "status": "Sesuai"
+  },
+  {
+   "id": "BB-08",
+   "kelompok": "A",
+   "fitur": "Hak akses",
+   "skenario": "Peserta membuka /admin dan /guru",
+   "harapan": "Akses ditolak (dialihkan)",
+   "aktual": "/admin: HTTP 302 -> /; /guru: HTTP 302 -> /",
+   "status": "Sesuai"
+  },
+  {
+   "id": "BB-09",
+   "kelompok": "A",
+   "fitur": "Logout",
+   "skenario": "Peserta logout lalu membuka /siswa",
+   "harapan": "Session dihapus; /siswa dialihkan",
+   "aktual": "/logout HTTP 302 -> /login; setelah logout GET /siswa HTTP 302 -> /",
+   "status": "Sesuai"
+  },
+  {
+   "id": "BB-10",
+   "kelompok": "A",
+   "fitur": "Login",
+   "skenario": "Akun peserta berstatus nonaktif",
+   "harapan": "Ditolak dengan pesan 'akun tidak aktif'",
+   "aktual": "redirect ke /login; pesan: 'akun tidak aktif'",
+   "status": "Sesuai"
+  },
+  {
+   "id": "BB-11",
+   "kelompok": "B",
+   "fitur": "Registrasi web",
+   "skenario": "Membuka /register",
+   "harapan": "Form tampil dengan pilihan batch aktif",
+   "aktual": "HTTP 200; 6 opsi batch pada form",
+   "status": "Sesuai"
+  },
+  {
+   "id": "BB-12",
+   "kelompok": "B",
+   "fitur": "Registrasi web",
+   "skenario": "Mengisi semua field dengan data valid",
+   "harapan": "Akun tersimpan, aktif, password ter-hash; dialihkan ke /login",
+   "aktual": "HTTP 302 -> /login; data tersimpan: ya (is_active=1, role=3, password ter-hash bcrypt=True)",
+   "status": "Sesuai"
+  },
+  {
+   "id": "BB-13",
+   "kelompok": "B",
+   "fitur": "Registrasi web",
+   "skenario": "Mendaftar dengan email yang sudah dipakai",
+   "harapan": "Ditolak dengan pesan email sudah terdaftar",
+   "aktual": "HTTP 302 -> /register; jumlah akun dengan email itu tetap 1 (tidak terduplikasi); pesan yang tampil di bawah field: ['The email has already been taken.']",
+   "status": "Sesuai"
+  },
+  {
+   "id": "BB-14",
+   "kelompok": "B",
+   "fitur": "API daftar batch",
+   "skenario": "GET /api/kelas",
+   "harapan": "JSON berisi batch berstatus aktif saja",
+   "aktual": "HTTP 200; 6 batch dikirim, sama dengan batch berstatus aktif di DB: True",
+   "status": "Sesuai"
+  },
+  {
+   "id": "BB-15",
+   "kelompok": "B",
+   "fitur": "API registrasi",
+   "skenario": "POST /api/register data valid",
+   "harapan": "HTTP 201",
+   "aktual": "HTTP 201; respons: {\"message\":\"Registrasi berhasil. Akun Anda sudah aktif, silakan login.\",\"verification_required\":false}",
+   "status": "Sesuai"
+  },
+  {
+   "id": "BB-16",
+   "kelompok": "B",
+   "fitur": "API registrasi",
+   "skenario": "POST /api/register tanpa isi",
+   "harapan": "HTTP 422 dengan pesan untuk 7 field",
+   "aktual": "HTTP 422; field yang ditolak: email, gender, kelas_id, nama, password, tanggal_lahir, tempat_lahir; contoh pesan: 'Nama wajib diisi.'",
+   "status": "Sesuai"
+  },
+  {
+   "id": "BB-17",
+   "kelompok": "B",
+   "fitur": "API registrasi",
+   "skenario": "POST /api/register email terdaftar",
+   "harapan": "HTTP 422",
+   "aktual": "HTTP 422; pesan email: 'Email sudah terdaftar. Gunakan email lain atau masuk dengan email tersebut.'",
+   "status": "Sesuai"
+  },
+  {
+   "id": "BB-18",
+   "kelompok": "B",
+   "fitur": "API registrasi",
+   "skenario": "POST /api/register format email salah",
+   "harapan": "HTTP 422",
+   "aktual": "HTTP 422; pesan email: 'Email tidak valid. Periksa kembali alamat email Anda.'",
+   "status": "Sesuai"
+  },
+  {
+   "id": "BB-19",
+   "kelompok": "C",
+   "fitur": "Kelola peserta",
+   "skenario": "Admin membuka daftar peserta",
+   "harapan": "Daftar peserta tampil",
+   "aktual": "HTTP 200; baris peserta sampel yang tampil: 42",
+   "status": "Sesuai"
+  },
+  {
+   "id": "BB-20",
+   "kelompok": "C",
+   "fitur": "Kelola peserta",
+   "skenario": "Admin menambah satu peserta",
+   "harapan": "Data peserta tersimpan",
+   "aktual": "HTTP 302 -> /admin/siswa; tersimpan: ['Peserta Tambahan Admin', '2', '1']",
+   "status": "Sesuai"
+  },
+  {
+   "id": "BB-21",
+   "kelompok": "C",
+   "fitur": "Ekspor peserta",
+   "skenario": "Admin mengunduh ekspor peserta",
+   "harapan": "File Excel (.xlsx) terunduh",
+   "aktual": "HTTP 200; Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet; attachment; filename=data-siswa.xlsx",
+   "status": "Sesuai"
+  },
+  {
+   "id": "BB-22",
+   "kelompok": "C",
+   "fitur": "Kelola batch",
+   "skenario": "Admin membuka halaman batch",
+   "harapan": "Daftar batch tampil",
+   "aktual": "HTTP 200; halaman memuat 'Batch 1': True",
+   "status": "Sesuai"
+  },
+  {
+   "id": "BB-23",
+   "kelompok": "C",
+   "fitur": "Kelola batch",
+   "skenario": "Admin menonaktifkan batch 6",
+   "harapan": "Status menjadi nonaktif dan batch hilang dari /api/kelas",
+   "aktual": "HTTP 302; status batch 6: aktif -> nonaktif; /api/kelas sekarang: [1, 2, 3, 4, 5]",
+   "status": "Sesuai"
+  },
+  {
+   "id": "BB-24",
+   "kelompok": "C",
+   "fitur": "Hak akses",
+   "skenario": "Mengubah status batch tanpa login",
+   "harapan": "Ditolak; status tidak berubah",
+   "aktual": "tanpa login: HTTP 302 -> /login; status batch 5 setelah permintaan: nonaktif",
+   "status": "Tidak Sesuai"
+  },
+  {
+   "id": "BB-25",
+   "kelompok": "C",
+   "fitur": "Kelola psikotes",
+   "skenario": "Admin membuka halaman psikotes (mapel)",
+   "harapan": "Halaman tampil",
+   "aktual": "HTTP 200",
+   "status": "Sesuai"
+  },
+  {
+   "id": "BB-26",
+   "kelompok": "D",
+   "fitur": "Kelola tes",
+   "skenario": "User membuka daftar tes",
+   "harapan": "Part 1.1 s.d. Part 5.3 tampil",
+   "aktual": "HTTP 200; nama part yang ditemukan: 3/3",
+   "status": "Sesuai"
+  },
+  {
+   "id": "BB-27",
+   "kelompok": "D",
+   "fitur": "Merge tes",
+   "skenario": "User membuka daftar merge tes",
+   "harapan": "Paket 'Tes Kepribadian' tampil",
+   "aktual": "HTTP 200; memuat 'Tes Kepribadian': True",
+   "status": "Sesuai"
+  },
+  {
+   "id": "BB-28",
+   "kelompok": "D",
+   "fitur": "Laporan",
+   "skenario": "User membuka halaman laporan",
+   "harapan": "Tabel laporan tampil",
+   "aktual": "HTTP 200; memuat tabel laporan (IQ CFIT): True",
+   "status": "Sesuai"
+  },
+  {
+   "id": "BB-29",
+   "kelompok": "D",
+   "fitur": "API laporan",
+   "skenario": "GET /api/laporan/siswa?kelas_id=1",
+   "harapan": "JSON daftar peserta batch 1",
+   "aktual": "HTTP 200; jumlah baris peserta: 10",
+   "status": "Sesuai"
+  },
+  {
+   "id": "BB-30",
+   "kelompok": "D",
+   "fitur": "Reset tes",
+   "skenario": "User mereset Part 1.1 milik seorang peserta",
+   "harapan": "Jawaban part itu terhapus dan waktu dikosongkan",
+   "aktual": "HTTP 500; jawaban part1_1: 13 -> 13 baris; waktu_ujian: [['2026-11-17 09:21:00', '2026-11-17 10:51:00', '1']]",
+   "status": "Tidak Sesuai"
+  },
+  {
+   "id": "BB-31",
+   "kelompok": "D",
+   "fitur": "Hasil tes peserta",
+   "skenario": "User membuka hasil tes seorang peserta",
+   "harapan": "Halaman hasil tampil",
+   "aktual": "HTTP 200",
+   "status": "Sesuai"
+  },
+  {
+   "id": "BB-32",
+   "kelompok": "E",
+   "fitur": "Dashboard peserta",
+   "skenario": "Peserta yang belum mulai membuka dashboard",
+   "harapan": "Paket tes tampil",
+   "aktual": "HTTP 200; paket 'Tes Kepribadian' tampil: True",
+   "status": "Sesuai"
+  },
+  {
+   "id": "BB-33",
+   "kelompok": "E",
+   "fitur": "Instruksi tes",
+   "skenario": "Peserta membuka instruksi paket tes",
+   "harapan": "Halaman instruksi/simulasi Part 1.1 tampil",
+   "aktual": "HTTP 200; halaman instruksi tampil: True; baris waktu_ujian peserta: 10",
+   "status": "Sesuai"
+  },
+  {
+   "id": "BB-34",
+   "kelompok": "E",
+   "fitur": "Lembar soal",
+   "skenario": "Peserta membuka soal Part 1.1",
+   "harapan": "Lembar jawaban dibuat sebanyak jumlah soal",
+   "aktual": "HTTP 200; lembar jawaban dibuat: 13 baris (soal part1_1 = 13)",
+   "status": "Sesuai"
+  },
+  {
+   "id": "BB-35",
+   "kelompok": "E",
+   "fitur": "Timer",
+   "skenario": "Halaman soal mengirim waktu mulai",
+   "harapan": "waktu_berakhir = waktu_mulai + durasi part (90 menit)",
+   "aktual": "HTTP 200; waktu_mulai=2026-12-13 13:43:12; waktu_berakhir=2026-12-13 15:13:12; selisih 90 menit (ujian.jam=1, menit=30)",
+   "status": "Sesuai"
+  },
+  {
+   "id": "BB-36",
+   "kelompok": "E",
+   "fitur": "Timer",
+   "skenario": "Waktu mulai dikirim ulang 30 menit kemudian",
+   "harapan": "waktu_berakhir tidak berubah",
+   "aktual": "HTTP 200; waktu_berakhir sebelum=2026-12-13 15:13:12, sesudah=2026-12-13 15:13:12",
+   "status": "Sesuai"
+  },
+  {
+   "id": "BB-37",
+   "kelompok": "E",
+   "fitur": "Simpan jawaban",
+   "skenario": "Peserta menyimpan satu jawaban benar dan satu salah",
+   "harapan": "Kolom benar bernilai 1 dan 0",
+   "aktual": "HTTP 200; jawaban benar tersimpan ['B', '1'] ; jawaban salah tersimpan ['F', '0'] (format [jawaban, benar])",
+   "status": "Sesuai"
+  },
+  {
+   "id": "BB-38",
+   "kelompok": "E",
+   "fitur": "Selesai part",
+   "skenario": "Peserta mengirim Part 1.1",
+   "harapan": "Part ditandai selesai; peserta diarahkan ke Part 1.2",
+   "aktual": "HTTP 302 -> /siswa/instruksi/merge_ujian_1; waktu_ujian.selesai=1; langkah berikutnya mengarah ke Part 1.2: True",
+   "status": "Sesuai"
+  },
+  {
+   "id": "BB-39",
+   "kelompok": "F",
+   "fitur": "Keamanan",
+   "skenario": "Peserta mengirim simpan_pg dengan id jawaban milik peserta lain",
+   "harapan": "Ditolak; jawaban peserta lain tidak berubah",
+   "aktual": "jawaban milik peserta lain sebelum='c', sesudah permintaan='x' (dipulihkan setelah uji)",
+   "status": "Tidak Sesuai"
+  },
+  {
+   "id": "BB-40",
+   "kelompok": "F",
+   "fitur": "Keamanan",
+   "skenario": "Membuka /api/laporan/siswa/1/semua-nilai tanpa login",
+   "harapan": "Ditolak (401/403)",
+   "aktual": "tanpa login: HTTP 200; data nilai peserta dikirim: True",
+   "status": "Tidak Sesuai"
+  },
+  {
+   "id": "BB-41",
+   "kelompok": "F",
+   "fitur": "Keamanan",
+   "skenario": "Login dengan token CSRF palsu",
+   "harapan": "Ditolak (HTTP 419)",
+   "aktual": "token CSRF salah: HTTP 419",
+   "status": "Sesuai"
+  },
+  {
+   "id": "BB-42",
+   "kelompok": "F",
+   "fitur": "Validasi data",
+   "skenario": "POST /api/register dengan kelas_id yang tidak ada (999)",
+   "harapan": "HTTP 422 (batch harus valid)",
+   "aktual": "HTTP 201; akun tersimpan dengan kelas_id 999",
+   "status": "Tidak Sesuai"
+  },
+  {
+   "id": "BB-43",
+   "kelompok": "F",
+   "fitur": "Validasi data",
+   "skenario": "Admin membuka daftar dan ekspor peserta setelah kasus sebelumnya",
+   "harapan": "Halaman tetap tampil (HTTP 200)",
+   "aktual": "setelah ada peserta dengan kelas_id 999: GET /admin/siswa HTTP 500; GET /admin/ekspor_siswa HTTP 500",
+   "status": "Tidak Sesuai"
+  }
+ ]
+}

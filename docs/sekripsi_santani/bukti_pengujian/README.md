@@ -39,7 +39,9 @@ Kasus FL dijalankan dengan `skrip/flutter_shot.mjs` terhadap *build* web aplikas
 | FL-07 | Menjawab, menandai ragu-ragu, membuka daftar soal | Status soal tercatat | Terjawab 3, Ragu-ragu 1, Belum 117 | Sesuai | `android_11`, `android_12` |
 | FL-08 | Menekan "Selesaikan" dan mengonfirmasi | Skor `round(benar/120 × 100)` | 1/100 (1 benar, 2 salah, 117 tidak dijawab) | Sesuai | `android_13`, `android_14` |
 | FL-09 | Membuka detail hasil dan riwayat | Ujian baru tercatat | Entri baru "Skor 1 / 100" bersama data contoh | Sesuai | `android_15`, `android_16` |
-| FL-10 | Membuka profil dan pengaturan | Layar tampil | Tampil dengan data contoh | Sesuai | `android_17`, `android_18` |
+| FL-10 | Membuka layar profil | Layar tampil | Tampil dengan data contoh | Sesuai | `android_17` |
+
+Koreksi 13 Desember 2026: `android_18_pengaturan.png` identik dengan `android_16_riwayat.png`, sehingga layar pengaturan tidak terbukti tampil. Layar pengaturan dikeluarkan dari FL-10, dan gambar tersebut tidak dimuat di naskah.
 
 Catatan: pada percobaan pertama rencana `plan_flutter_registrasi.json`, langkah login setelah registrasi gagal karena isian email tidak ditemukan setelah kembali ke halaman masuk. Langkah tersebut dijalankan ulang secara terpisah dengan `plan_flutter_loginbaru.json`. FL-05 s.d. FL-10 menguji antarmuka yang masih memakai data contoh, bukan keterhubungan dengan server.
 
@@ -74,3 +76,13 @@ Catatan:
 - `blackbox.py` mengubah data di basis data uji (menambah akun, menonaktifkan batch, dan sebagainya). Untuk hasil yang sebanding, mulai dari basis data uji yang baru.
 - Perintah `mysql` pada skrip memakai pengguna `root` lokal. Sesuaikan bila konfigurasi MySQL berbeda.
 - Hasil verifikasi bergantung pada tanggal saat skrip dijalankan, karena usia dihitung sampai hari itu.
+
+## 5. Pengujian ulang 13 Desember 2026
+
+Folder `regresi_20261213/` berisi pengujian ulang pada *commit* a211c62, setelah fungsi `simpan_essay` dan `ragu_essay` diubah.
+
+- Basis data: `talenta_muda_skripsi_regresi` di MySQL lokal, dibuat baru dengan migrasi dan *seeder* yang sama. Skrip dijalankan dari salinan `blackbox.py` dan `verify_scoring.py` dengan nama basis data tersebut.
+- Server: `php -S 127.0.0.1:8765` dari folder `public/` dengan router `vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php` dan variabel lingkungan uji. `php artisan serve` tidak dipakai, karena perintah itu tidak meneruskan variabel lingkungan ke proses server bila `.env` ada, sehingga server bisa membaca basis data hosting.
+- Sebelum pengujian, nama batch 1 diubah sementara menjadi penanda, dan `GET /api/kelas` dipastikan mengembalikan penanda tersebut.
+- Hasil: 37/43 kasus *black box* sesuai, dengan status setiap kasus sama seperti 7 Desember (`hasil_blackbox_regresi.json`). Verifikasi: 14/14 sesuai pada data *seeder* apa adanya; setelah jawaban CFIT SAMPEL-013 dibuat salah semua (uji nilai batas skor mentah 0), 13/14 sesuai, sehingga P-12 masih ada (`hasil_verifikasi_regresi.json`).
+- `cek_api_laporan_siswa.txt`: pemeriksaan tambahan PT-01. Hanya nama kolom yang dicatat, bukan nilai *hash* atau data peserta.

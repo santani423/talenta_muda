@@ -1,197 +1,97 @@
 classDiagram
     direction LR
-    class Admin {
-        +id
-        +nama_admin
-        +email
-        +password
-        +role
-        +is_active
+    class AuthController {
+        +login(request)
+        +register_(request, registrasi)
+        +logout()
     }
-    class Guru {
-        +id
-        +nama_guru
-        +gender
-        +email
-        +password
-        +role
-        +is_active
+    class RegistrasiApiController {
+        +kelas()
+        +register(request, registrasi)
     }
-    class Siswa {
-        +id
-        +nis
-        +nama_siswa
-        +gender
-        +kelas_id
-        +email
-        +password
-        +role
-        +is_active
-        +tempat_lahir
-        +tanggal_lahir
+    class RegistrasiSiswaService {
+        +RULES
+        +MESSAGES
+        +butuhVerifikasi() bool
+        +daftar(data)
+    }
+    class UjianSiswaController {
+        +instruksi(kode)
+        +show(kode)
+        +store(request)
+        +simpan_pg(request)
+        +simpan_essay(request)
+        +simulasiUjian(request)
+    }
+    class UjianServiceController {
+        +setEndTimeForExam(kode)
+        +startUjian(kode, waktu)
+        +createOrRetrievePgSiswa(kode)
+        +createOrRetrieveVisualSiswa(kode)
+        +createOrRetrieveKuesionerSiswa(kode)
+    }
+    class LaporanApiController {
+        +siswa(request)
+        +batch()
+        +semuaNilai(request, id)
+        -scorePg(id, kode)
+        -scoreVisual(id, kode)
+        -scoreEssay(id, kode)
+        -scoreKuisoner(id, kode)
+        -calcFacet(id, kode)
+        -calcSekala(id, kode)
+        -calcTScore(nilai, tanggalLahir)
     }
     class Kelas {
         +id
         +nama_kelas
         +status
     }
-    class Mapel {
+    class Siswa {
         +id
-        +nama_mapel
+        +nama_siswa
+        +kelas_id
+        +tanggal_lahir
     }
     class Ujian {
-        +id
         +kode
-        +nama
         +jenis
-        +guru_id
-        +kelas_id
-        +mapel_id
-        +nilai_tambahan
-        +jam
-        +menit
+        +jam, menit
         +acak
     }
-    class MergeUjian {
-        +id
-        +kode
-        +nama
-        +jenis
-        +kelas_id
-    }
-    class RelasiMergeUjian {
-        +id
-        +kode_ujian
-        +kode_merge_ujian
-        +urutan
-    }
     class WaktuUjian {
-        +id
         +kode
         +siswa_id
-        +waktu_mulai
         +waktu_berakhir
         +selesai
     }
-    class DetailUjian {
-        +id
-        +kode
-        +soal
-        +pg_1_sd_pg_6
-        +file_pg_1_sd_6
-        +jawaban
-    }
-    class DetailVisual {
-        +id
-        +kode
-        +soal
-        +pg_1_sd_pg_6
-        +jawaban_1
-        +jawaban_2
-    }
-    class DetailEssay {
-        +id
-        +kode
-        +soal
-        +type_kunci_jawaban
-    }
-    class JawabanEssay {
-        +id
-        +detail_essay_id
-        +jawaban
-        +nilai
-    }
-    class DetailKuisoner {
-        +id
-        +kode
-        +item
-        +jawaban
-        +jenis_jawaban_kuesioner_id
-        +soal
-    }
     class PgSiswa {
-        +id
+        +siswa_id
         +detail_ujian_id
-        +kode
-        +siswa_id
         +jawaban
-        +benar
-        +ragu
-        +nilai
-    }
-    class VisualSiswa {
-        +id
-        +siswa_id
-        +detail_visual_id
-        +kode
-        +jawaban_1
-        +jawaban_2
-        +nilai
-    }
-    class EssaySiswa {
-        +id
-        +detail_ujian_id
-        +kode
-        +siswa_id
-        +jawaban
-        +ragu
-        +nilai
-    }
-    class KuesionerSiswa {
-        +id
-        +siswa_id
-        +kode
-        +detail_kuisoner
-        +detail_jawaban_kuesioner_id
         +nilai
     }
     class SkorKalender {
         +total_raw_score
-        +usia_dari_tahun
-        +usia_dari_bulan
-        +usia_sampai_tahun
-        +usia_sampai_bulan
+        +rentang usia
         +nilai
     }
     class KlasifikasiIq {
-        +iq_min
-        +iq_max
+        +iq_min, iq_max
         +klasifikasi
     }
-    class Domain {
-        +id
-        +kode
-        +deskripsi
-    }
-    class Facet {
-        +code
-        +deskripsi
-    }
-    class Sekala {
-        +kode
-        +sekala
-    }
-    Kelas "1" --> "*" Siswa : kelas_id
-    Kelas "1" --> "*" MergeUjian : kelas_id
-    Guru "1" --> "*" Ujian : guru_id
-    Mapel "1" --> "*" Ujian : mapel_id
-    MergeUjian "1" --> "*" RelasiMergeUjian : kode_merge_ujian
-    Ujian "1" --> "*" RelasiMergeUjian : kode_ujian
-    Ujian "1" --> "*" DetailUjian : kode
-    Ujian "1" --> "*" DetailVisual : kode
-    Ujian "1" --> "*" DetailEssay : kode
-    Ujian "1" --> "*" DetailKuisoner : kode
-    DetailEssay "1" --> "*" JawabanEssay
+    AuthController ..> RegistrasiSiswaService
+    RegistrasiApiController ..> RegistrasiSiswaService
+    RegistrasiApiController ..> Kelas
+    RegistrasiSiswaService ..> Siswa
+    UjianSiswaController ..> UjianServiceController
+    UjianServiceController ..> WaktuUjian
+    UjianServiceController ..> PgSiswa
+    LaporanApiController ..> Siswa
+    LaporanApiController ..> PgSiswa
+    LaporanApiController ..> SkorKalender
+    LaporanApiController ..> KlasifikasiIq
+    Kelas "1" --> "*" Siswa
     Siswa "1" --> "*" WaktuUjian
-    Ujian "1" --> "*" WaktuUjian : kode
-    DetailUjian "1" --> "*" PgSiswa
-    DetailVisual "1" --> "*" VisualSiswa
-    DetailEssay "1" --> "*" EssaySiswa : detail_ujian_id
-    DetailKuisoner "1" --> "*" KuesionerSiswa
+    Ujian "1" --> "*" WaktuUjian
     Siswa "1" --> "*" PgSiswa
-    Siswa "1" --> "*" VisualSiswa
-    Siswa "1" --> "*" EssaySiswa
-    Siswa "1" --> "*" KuesionerSiswa
-    Domain "1" --> "*" Facet : domain_facets
-    DetailKuisoner "*" --> "*" Facet : detail_kuisoner_facets
-    DetailKuisoner "*" --> "*" Sekala : detail_kuisoner_sekalas

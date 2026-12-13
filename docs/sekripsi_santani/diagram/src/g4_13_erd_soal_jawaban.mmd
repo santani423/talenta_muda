@@ -1,0 +1,77 @@
+erDiagram
+    direction LR
+    UJIAN ||..o{ DETAIL_UJIAN : ""
+    UJIAN ||..o{ DETAIL_VISUAL : ""
+    UJIAN ||..o{ DETAIL_ESSAY : ""
+    UJIAN ||..o{ DETAIL_KUISONER : ""
+    DETAIL_ESSAY ||..o{ JAWABAN_ESSAYS : ""
+    JENIS_JAWABAN_KUESIONER ||..o{ DETAIL_JAWABAN_KUESIONER : ""
+    JENIS_JAWABAN_KUESIONER ||..o{ DETAIL_KUISONER : ""
+    SISWA ||..o{ PG_SISWA : ""
+    DETAIL_UJIAN ||..o{ PG_SISWA : ""
+    SISWA ||..o{ VISUAL_SISWA : ""
+    DETAIL_VISUAL ||..o{ VISUAL_SISWA : ""
+    SISWA ||..o{ ESSAY_SISWA : ""
+    DETAIL_ESSAY ||..o{ ESSAY_SISWA : ""
+    SISWA ||..o{ KUESIONER_SISWA : ""
+    DETAIL_KUISONER ||..o{ KUESIONER_SISWA : ""
+    DETAIL_JAWABAN_KUESIONER ||..o{ KUESIONER_SISWA : ""
+    UJIAN {
+        bigint id PK
+        bigint guru_id FK
+        bigint mapel_id FK
+        varchar kode UK
+    }
+    SISWA {
+        bigint id PK
+        bigint kelas_id FK
+    }
+    DETAIL_UJIAN {
+        bigint id PK
+        varchar kode FK
+    }
+    DETAIL_VISUAL {
+        bigint id PK
+        varchar kode FK
+    }
+    DETAIL_ESSAY {
+        bigint id PK
+        varchar kode FK
+    }
+    JAWABAN_ESSAYS {
+        bigint id PK
+        bigint detail_essay_id FK
+    }
+    DETAIL_KUISONER {
+        bigint id PK
+        varchar kode FK
+        bigint jenis_jawaban_kuesioner_id FK
+    }
+    JENIS_JAWABAN_KUESIONER {
+        bigint id PK
+    }
+    DETAIL_JAWABAN_KUESIONER {
+        bigint id PK
+        bigint jenis_jawaban_kuesioner_id FK
+    }
+    PG_SISWA {
+        bigint id PK
+        bigint siswa_id FK
+        bigint detail_ujian_id FK
+    }
+    VISUAL_SISWA {
+        bigint id PK
+        bigint siswa_id FK
+        bigint detail_visual_id FK
+    }
+    ESSAY_SISWA {
+        bigint id PK
+        bigint siswa_id FK
+        bigint detail_ujian_id FK
+    }
+    KUESIONER_SISWA {
+        bigint id PK
+        bigint siswa_id FK
+        bigint detail_kuisoner FK
+        bigint detail_jawaban_kuesioner_id FK
+    }

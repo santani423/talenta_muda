@@ -62,3 +62,9 @@ Tangkapan layar diambil pada **7 Desember 2026** dari aplikasi yang dijalankan d
 | `android/android_18_pengaturan.png` | 4.62 | Pengaturan |
 
 Tidak ada berkas `web_17`. Nomor tersebut tidak dipakai saat pengambilan.
+
+## Pembaruan 13 Desember 2026
+
+- `web/web_05_admin_user.png`: kolom email disamarkan karena berisi alamat email akun User dari *seeder* proyek.
+- `android/android_18_pengaturan.png` identik dengan `android/android_16_riwayat.png`, karena ketukan otomatis ke menu Pengaturan tidak membuka layar pengaturan. Berkas ini tidak dimuat di naskah.
+- Nomor gambar di naskah bergeser: tangkapan layar web kini Gambar 4.18–4.46 dan Android Gambar 4.47–4.63.

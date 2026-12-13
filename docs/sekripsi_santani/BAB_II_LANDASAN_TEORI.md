@@ -200,7 +200,7 @@ OWASP Top 10:2021 adalah daftar sepuluh kategori risiko keamanan aplikasi web ya
 | A04:2021 *Insecure Design* | Kelemahan yang berasal dari rancangan, bukan dari kesalahan implementasi | T-05, T-08, T-15 |
 | A07:2021 *Identification and Authentication Failures* | Kelemahan autentikasi dan pengelolaan *session*, termasuk *session fixation* | T-10 |
 
-Sumber: OWASP Foundation (2021); pemetaan temuan oleh penyusun. Uraian temuan terdapat pada BAB III subbab 3.3 dan BAB IV subbab 4.8. Temuan T-04, T-06, T-07, T-11, T-12, dan T-13 merupakan cacat fungsional atau fitur yang belum selesai sehingga tidak dipetakan ke kategori keamanan.
+Sumber: OWASP Foundation (2021); pemetaan temuan oleh penyusun. Uraian temuan terdapat pada BAB III subbab 3.3, BAB IV subbab 4.8, dan Lampiran 4. Temuan T-04, T-06, T-07, T-11, T-12, dan T-13 merupakan cacat fungsional atau fitur yang belum selesai sehingga tidak dipetakan ke kategori keamanan.
 
 ### 2.2.15 Penelitian Terdahulu
 

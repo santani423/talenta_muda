@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="822" height="1152.5" viewBox="-1 -1 822 1152.5" font-family="Times New Roman, Times, serif" font-size="16">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker></defs>
+<rect x="0" y="0" width="820" height="1150.5" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<rect x="0" y="0" width="330" height="44" fill="#ececec" stroke="#000" stroke-width="1.2"/>
+<text x="165.0" y="28.0" text-anchor="middle" font-weight="bold" font-size="17">Calon Peserta</text>
+<rect x="330" y="0" width="490" height="44" fill="#ececec" stroke="#000" stroke-width="1.2"/>
+<text x="575.0" y="28.0" text-anchor="middle" font-weight="bold" font-size="17">Sistem</text>
+<line x1="330" y1="0" x2="330" y2="1150.5" stroke="#000" stroke-width="1.2"/>
+<path d="M165.0,90.0 L165.0,120.0" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M165.0,195.0 L165.0,210.0 L575.0,210.0 L575.0,225.0" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M575.0,281.0 L575.0,296.0 L165.0,296.0 L165.0,311.0" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M165.0,386.0 L165.0,416.0" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M165.0,453.0 L165.0,468.0 L575.0,468.0 L575.0,483.0" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M402.0,543.5 L475.0,543.5 L475.0,633.9" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M365.8,671.4 L240.9,671.4" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M89.1,671.4 L71.1,671.4 L71.1,434.5 L74.3,434.5" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M748.0,543.5 L635.0,543.5 L635.0,738.9" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M635.0,794.9 L635.0,824.9" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M534.2,869.2 L485.0,869.2 L485.0,953.0" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M735.8,869.2 L705.0,869.2 L705.0,943.5" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M485.0,990.0 L485.0,1048.0 L259.4,1048.0" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M705.0,999.5 L705.0,1056.0 L259.4,1056.0 L259.4,1048.0" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M165.0,1066.5 L165.0,1096.5" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#ah)"/>
+<circle cx="165.0" cy="78.0" r="12" fill="#000"/>
+<rect x="52.1" y="120.0" width="225.8" height="75.0" rx="12" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="165.0" y="144.0" text-anchor="middle">Membuka formulir registrasi</text>
+<text x="165.0" y="163.0" text-anchor="middle">(web /register atau layar</text>
+<text x="165.0" y="182.0" text-anchor="middle">Daftar di aplikasi Android)</text>
+<rect x="458.4" y="225.0" width="233.2" height="56.0" rx="12" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="575.0" y="249.0" text-anchor="middle">Mengambil daftar batch aktif</text>
+<text x="575.0" y="268.0" text-anchor="middle">(Android: GET /api/kelas)</text>
+<rect x="52.1" y="311.0" width="225.8" height="75.0" rx="12" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="165.0" y="335.0" text-anchor="middle">Mengisi nama, email, tempat</text>
+<text x="165.0" y="354.0" text-anchor="middle">dan tanggal lahir, jenis</text>
+<text x="165.0" y="373.0" text-anchor="middle">kelamin, batch, password</text>
+<rect x="74.3" y="416.0" width="181.4" height="37.0" rx="12" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="165.0" y="440.0" text-anchor="middle">Menekan tombol Daftar</text>
+<polygon points="575.0,483.00000000000006 747.95,543.45 575.0,603.9000000000001 402.04999999999995,543.45" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="575.0" y="530.0" text-anchor="middle">Lolos validasi? (isian wajib,</text>
+<text x="575.0" y="549.0" text-anchor="middle">email:dns, email unik,</text>
+<text x="575.0" y="568.0" text-anchor="middle">tanggal valid)</text>
+<rect x="365.8" y="633.9" width="218.4" height="75.0" rx="12" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="475.0" y="657.9" text-anchor="middle">Menampilkan pesan validasi</text>
+<text x="475.0" y="676.9" text-anchor="middle">(web: di bawah isian;</text>
+<text x="475.0" y="695.9" text-anchor="middle">API: HTTP 422)</text>
+<rect x="89.1" y="643.4" width="151.8" height="56.0" rx="12" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="165.0" y="667.4" text-anchor="middle">Memperbaiki isian</text>
+<text x="165.0" y="686.4" text-anchor="middle">sesuai pesan</text>
+<rect x="511.0" y="738.9" width="248.0" height="56.0" rx="12" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="635.0" y="762.9" text-anchor="middle">Membuat hash password (bcrypt)</text>
+<text x="635.0" y="781.9" text-anchor="middle">dan menyimpan ke tabel siswa</text>
+<polygon points="635.0,824.9 735.8,869.1999999999999 635.0,913.4999999999999 534.2,869.1999999999999" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="635.0" y="865.2" text-anchor="middle">Verifikasi email</text>
+<text x="635.0" y="884.2" text-anchor="middle">aktif?</text>
+<rect x="423.9" y="953.0" width="122.2" height="37.0" rx="12" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="485.0" y="977.0" text-anchor="middle">is_active = 1</text>
+<rect x="588.4" y="943.5" width="233.2" height="56.0" rx="12" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="705.0" y="967.5" text-anchor="middle">is_active = 0, membuat token</text>
+<text x="705.0" y="986.5" text-anchor="middle">(60 menit), mengirim email</text>
+<rect x="70.6" y="1029.5" width="188.8" height="37.0" rx="12" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="165.0" y="1053.5" text-anchor="middle">Membaca pesan berhasil</text>
+<circle cx="165.0" cy="1110.5" r="14" fill="#fff" stroke="#000" stroke-width="1.8"/><circle cx="165.0" cy="1110.5" r="8.5" fill="#000"/>
+<text x="410.0" y="537.5" text-anchor="start" font-size="15" font-style="italic">Tidak</text>
+<text x="740.0" y="537.5" text-anchor="end" font-size="15" font-style="italic">Ya</text>
+<text x="526.2" y="863.2" text-anchor="end" font-size="15" font-style="italic">Tidak</text>
+<text x="727.8" y="863.2" text-anchor="end" font-size="15" font-style="italic">Ya</text>
+</svg>

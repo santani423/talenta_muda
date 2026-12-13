@@ -1,0 +1,6 @@
+Pemeriksaan tambahan PT-01, 2026-12-13T14:09:53 (commit a211c62, DB talenta_muda_skripsi_regresi)
+Permintaan: GET /api/laporan/siswa?limit=1 tanpa login (tanpa cookie session)
+Status: 200; total peserta menurut meta: 18
+Kolom yang dikirim: avatar, created_at, email, gender, id, is_active, kelas, kelas_id, nama_siswa, nis, password, role, tanggal_lahir, tempat_lahir, updated_at
+Kolom password berisi hash bcrypt (awalan $2y$): True
+Nilai hash, email, dan identitas tidak dicatat di berkas ini.

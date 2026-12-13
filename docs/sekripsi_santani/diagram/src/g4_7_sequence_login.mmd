@@ -1,20 +1,17 @@
 sequenceDiagram
     actor P as Pengguna
-    participant V as View login.blade.php
+    participant V as login.blade.php
     participant C as AuthController
-    participant M as Model Admin / Guru / Siswa
-    participant DB as Basis Data MySQL
-    P->>V: buka /login
-    V-->>P: form email dan password
-    P->>V: isi form, tekan Login
-    V->>C: POST /login (email, password, _token)
-    C->>M: firstWhere('email', email) berurutan admins → guru → siswa
-    M->>DB: SELECT ... WHERE email = ?
-    DB-->>M: baris akun atau kosong
-    M-->>C: objek akun
-    alt akun ditemukan, aktif, dan Hash::check benar
-        C->>C: session()->put(id, email, role)
-        C-->>P: redirect /admin, /guru, atau /siswa
-    else password salah / akun nonaktif / tidak ditemukan
-        C-->>P: redirect /login + pesan SweetAlert
+    participant DB as MySQL
+    P->>V: membuka /login
+    V-->>P: formulir login
+    P->>V: mengisi email,<br/>password, Login
+    V->>C: POST /login
+    C->>DB: cari email: admins,<br/>guru, lalu siswa
+    DB-->>C: baris akun / kosong
+    alt ditemukan, aktif, Hash::check benar
+        C->>C: session()->put<br/>(id, email, role)
+        C-->>P: redirect ke dashboard<br/>sesuai role
+    else tidak ditemukan / nonaktif / salah
+        C-->>P: redirect /login<br/>dengan pesan
     end

@@ -1,3 +1,5 @@
+> **Pembaruan 13 Desember 2026.** Sumber diagram berubah. *Activity diagram* (Gambar 3.1, 3.2, 4.2–4.6) dan *flowchart* (Gambar 4.15, 4.16) kini digambar dengan `word/skrip/activity_svg.py`, dan *use case diagram* (Gambar 4.1) dengan `word/skrip/use_case_svg.py`. Keduanya menghasilkan berkas `.svg` di `src/`. ERD dibagi tiga (`g4_12_erd_pengguna_paket.mmd`, `g4_13_erd_soal_jawaban.mmd`, `g4_14_erd_skala_norma.mmd`), *class diagram* menampilkan operasi kelas inti, dan arsitektur kini `g4_17_arsitektur.mmd`. PNG dibuat dengan `word/skrip/render_diagram.mjs`. Penomoran dan cara membangun ulang ada di `word/README.md` dan `04_CATATAN_FINALISASI.md`. Uraian di bawah ini adalah catatan penyusunan awal (7 Desember 2026).
+
 # Diagram Skripsi
 
 Sumber setiap diagram ada di folder `src/` dalam format Mermaid (`.mmd`). Isi yang sama dimuat di bawah ini dalam blok `mermaid` sehingga dapat dilihat langsung pada pratinjau Markdown yang mendukung Mermaid (misalnya GitHub atau VS Code dengan ekstensi pratinjau Mermaid).

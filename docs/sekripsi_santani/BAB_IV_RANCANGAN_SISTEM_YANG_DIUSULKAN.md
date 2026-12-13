@@ -1,11 +1,6 @@
 # BAB IV
 # RANCANGAN SISTEM YANG DIUSULKAN
 
-> Catatan penyusunan (hapus sebelum dicetak):
-> 1. Gambar 4.1–4.15 belum berupa berkas PNG. Ekspor dari `diagram/src/*.mmd` dengan perintah pada `diagram/README.md` ke folder `diagram/png/`.
-> 2. Tangkapan layar Android dirender dengan Flutter Web pada ukuran layar ponsel (411×731 piksel logis), **bukan** dari perangkat Android fisik. Ganti dengan tangkapan layar perangkat fisik bila sudah diuji di perangkat.
-> 3. Butir soal pada tangkapan layar sengaja disamarkan untuk menjaga kerahasiaan alat tes.
-> 4. Semua data peserta pada tangkapan layar dan tabel pengujian adalah data **sintetis**.
 
 ## 4.1 Usulan Prosedur yang Baru
 
@@ -64,7 +59,9 @@ Gambar 4.1 menunjukkan aktor dan fungsi sistem. Aktor dijelaskan pada Tabel 4.1,
 ![Gambar 4.1 Use Case Diagram](diagram/png/g4_1_use_case.png)
 
 **Gambar 4.1 *Use Case Diagram* Sistem Psikotes**
-Sumber: diolah penyusun dari `routes/web.php`, `routes/api.php`, menu *navbar*, dan aplikasi Flutter. Berkas sumber: `diagram/src/g4_1_use_case.mmd`.
+Sumber: diolah penyusun dari `routes/web.php`, `routes/api.php`, menu *navbar*, dan aplikasi Flutter. Berkas sumber: `diagram/src/g4_1_use_case.svg`.
+
+Diagram memuat empat aktor dan 17 *use case* di dalam satu batas sistem. Admin dan User berada di sisi kiri karena keduanya mengelola sistem, sedangkan Peserta (web) dan Peserta (aplikasi Android) berada di sisi kanan sebagai pengguna layanan tes. *Use case* Login, Logout, dan Kelola Profil dipakai bersama oleh Admin, User, dan Peserta (web). Pembagian *use case* lainnya mengikuti *middleware* pada `routes/web.php`: rute Admin dilindungi `is_admin`, rute User dilindungi `is_guru`, dan rute Peserta dilindungi `is_siswa`. *Use case* Simulasi Ujian dan Riwayat digambar dengan garis putus-putus karena masih memakai data contoh di perangkat dan belum terhubung ke server.
 
 **Tabel 4.1 Deskripsi Aktor**
 
@@ -299,27 +296,37 @@ Skenario setiap *use case* disajikan pada Tabel 4.3 sampai Tabel 4.19.
 ![Gambar 4.2](diagram/png/g4_2_activity_login.png)
 
 **Gambar 4.2 *Activity Diagram* Login**
-Sumber: diolah penyusun dari `AuthController@login`. Berkas sumber: `diagram/src/g4_2_activity_login.mmd`.
+Sumber: diolah penyusun dari `AuthController@login`. Berkas sumber: `diagram/src/g4_2_activity_login.svg`.
+
+Diagram ini memisahkan tindakan pengguna dan proses sistem. Sistem mencari email pada tabel `admins`, `guru`, lalu `siswa`, kemudian memeriksa tiga kondisi berurutan: akun ditemukan, akun aktif (hanya untuk User dan Peserta), dan password cocok. Kegagalan pada salah satu kondisi menghasilkan pesan kesalahan dan mengembalikan pengguna ke halaman login. Bila ketiga kondisi terpenuhi, sistem menyimpan *session* berisi `id`, `email`, dan `role`, lalu mengarahkan pengguna ke dashboard sesuai perannya.
 
 ![Gambar 4.3](diagram/png/g4_3_activity_registrasi.png)
 
 **Gambar 4.3 *Activity Diagram* Registrasi Peserta (Web dan Android)**
-Sumber: diolah penyusun dari `AuthController@register_`, `RegistrasiApiController`, dan `RegistrasiSiswaService`. Berkas sumber: `diagram/src/g4_3_activity_registrasi.mmd`.
+Sumber: diolah penyusun dari `AuthController@register_`, `RegistrasiApiController`, dan `RegistrasiSiswaService`. Berkas sumber: `diagram/src/g4_3_activity_registrasi.svg`.
+
+Jalur web dan jalur Android digambar dalam satu diagram karena keduanya memakai aturan validasi dan layanan penyimpanan yang sama, yaitu `RegistrasiSiswaService`. Simpul keputusan pertama menunjukkan validasi isian. Bila gagal, calon peserta memperbaiki isian dan mengirim ulang. Simpul keputusan kedua menunjukkan pengaturan `REGISTRATION_EMAIL_VERIFICATION` yang menentukan apakah akun langsung aktif atau menunggu aktivasi melalui email.
 
 ![Gambar 4.4](diagram/png/g4_4_activity_kelola_merge_tes.png)
 
 **Gambar 4.4 *Activity Diagram* Pengelolaan Tes dan Merge Tes**
-Sumber: diolah penyusun dari `UjianGuruController` dan `MergeUjianController`. Berkas sumber: `diagram/src/g4_4_activity_kelola_merge_tes.mmd`.
+Sumber: diolah penyusun dari `UjianGuruController` dan `MergeUjianController`. Berkas sumber: `diagram/src/g4_4_activity_kelola_merge_tes.svg`.
+
+Diagram ini menunjukkan alur bergantian antara User dan sistem. User menyusun part, instruksi, dan contoh soal, dan setiap langkah disimpan ke tabel yang berbeda. Paket *merge tes* disimpan dalam dua langkah: data paket disimpan ke `merge_ujian`, lalu halaman mengirim urutan part ke `POST /api/guru/merge_ujian/relasi_merge_ujian` untuk disimpan ke `relasi_ujian_merge`.
 
 ![Gambar 4.5](diagram/png/g4_5_activity_pelaksanaan_tes.png)
 
 **Gambar 4.5 *Activity Diagram* Pelaksanaan Tes oleh Peserta**
-Sumber: diolah penyusun dari `SiswaController@index`, `UjianSiswaController`, dan `UjianServiceController`. Berkas sumber: `diagram/src/g4_5_activity_pelaksanaan_tes.mmd`.
+Sumber: diolah penyusun dari `SiswaController@index`, `UjianSiswaController`, dan `UjianServiceController`. Berkas sumber: `diagram/src/g4_5_activity_pelaksanaan_tes.svg`.
+
+Diagram ini memuat dua perulangan. Perulangan pertama terjadi di dalam satu part: peserta menjawab soal sampai menekan Next pada soal terakhir atau sampai waktu habis. Perulangan kedua terjadi antar-part: setelah satu part selesai, sistem memeriksa apakah masih ada part yang belum selesai, lalu mengulang dari pemeriksaan instruksi. Waktu berakhir ditetapkan sekali, saat lembar soal pertama kali dibuka, sehingga memuat ulang halaman tidak menambah waktu.
 
 ![Gambar 4.6](diagram/png/g4_6_activity_laporan.png)
 
 **Gambar 4.6 *Activity Diagram* Laporan Hasil Tes**
-Sumber: diolah penyusun dari `LaporanController`, `laporan_ujian_siswa.blade.php`, dan `LaporanApiController`. Berkas sumber: `diagram/src/g4_6_activity_laporan.mmd`.
+Sumber: diolah penyusun dari `LaporanController`, `laporan_ujian_siswa.blade.php`, dan `LaporanApiController`. Berkas sumber: `diagram/src/g4_6_activity_laporan.svg`.
+
+Penilaian tidak dijalankan saat peserta selesai mengerjakan tes, tetapi saat User membuka laporan. Untuk setiap peserta, halaman memanggil `GET /api/laporan/siswa/{id}/semua-nilai`, dan sistem menilai jawaban yang belum dinilai. Setelah tabel tampil, User dapat membuka rincian peserta, mencetak PDF, dan mengunduh Excel. Simpul *merge* menyatukan kembali cabang-cabang tersebut sebelum aktivitas berakhir.
 
 ### 4.2.3 *Sequence Diagram*
 
@@ -330,40 +337,66 @@ Sumber: diolah penyusun dari `LaporanController`, `laporan_ujian_siswa.blade.php
 **Gambar 4.7 *Sequence Diagram* Login**
 Sumber: diolah penyusun dari `AuthController@login`. Berkas sumber: `diagram/src/g4_7_sequence_login.mmd`.
 
+Pesan dari formulir login dikirim ke `AuthController` dengan token CSRF. *Controller* mencari akun pada basis data, lalu fragmen `alt` membagi respons menjadi dua kemungkinan: *session* disimpan dan pengguna dialihkan ke dashboard, atau pengguna dikembalikan ke halaman login dengan pesan kesalahan.
+
 ![Gambar 4.8](diagram/png/g4_8_sequence_registrasi_api.png)
 
 **Gambar 4.8 *Sequence Diagram* Registrasi melalui Aplikasi Android**
 Sumber: diolah penyusun dari `register_screen.dart`, `registration_repository.dart`, dan `RegistrasiApiController`. Berkas sumber: `diagram/src/g4_8_sequence_registrasi_api.mmd`.
 
+Aplikasi Android berkomunikasi dengan server hanya melalui dua *endpoint*, yaitu `GET /api/kelas` dan `POST /api/register`. Fragmen `alt` menunjukkan bahwa kegagalan validasi dikembalikan sebagai HTTP 422, sedangkan registrasi yang berhasil dikembalikan sebagai HTTP 201. Penyimpanan data dilakukan oleh `RegistrasiSiswaService`, yang juga dipakai oleh registrasi web.
+
 ![Gambar 4.9](diagram/png/g4_9_sequence_pelaksanaan_tes.png)
 
 **Gambar 4.9 *Sequence Diagram* Pelaksanaan Tes Pilihan Ganda**
-Sumber: diolah penyusun dari `SiswaController`, `UjianSiswaController`, dan `UjianServiceController`. Berkas sumber: `diagram/src/g4_9_sequence_pelaksanaan_tes.mmd`.
+Sumber: diolah penyusun dari `UjianSiswaController` dan `UjianServiceController`. Berkas sumber: `diagram/src/g4_9_sequence_pelaksanaan_tes.mmd`.
+
+Diagram ini menunjukkan pelaksanaan satu part pilihan ganda. Lembar jawaban dibuat oleh `UjianServiceController` saat soal pertama kali dibuka. Halaman kemudian mengirim waktu mulai, dan server menyimpan waktu berakhir bila nilainya masih kosong. Fragmen `loop` menggambarkan penyimpanan setiap jawaban melalui AJAX, sedangkan fragmen `alt` menggambarkan pengiriman part ketika peserta menekan Next pada soal terakhir atau ketika waktu habis.
 
 ![Gambar 4.10](diagram/png/g4_10_sequence_laporan.png)
 
 **Gambar 4.10 *Sequence Diagram* Penilaian dan Laporan**
 Sumber: diolah penyusun dari `LaporanApiController@semuaNilai`. Berkas sumber: `diagram/src/g4_10_sequence_laporan.mmd`.
 
+Fragmen `loop` menunjukkan bahwa halaman laporan memanggil API satu kali untuk setiap peserta. Di dalam setiap pemanggilan, `LaporanApiController` menilai jawaban per jenis part, menyimpan nilai butir, lalu mencari skor IQ pada tabel norma dan kualifikasinya. Pada diagram juga terlihat bahwa permintaan GET laporan menulis ke basis data (temuan T-12).
+
 ### 4.2.4 *Class Diagram*
 
-Gambar 4.11 menunjukkan model Eloquent utama beserta atributnya. Relasi pada diagram menggambarkan hubungan logis melalui kolom `id` atau `kode`, karena basis data tidak memiliki *foreign key* fisik. Model yang tidak dipakai dalam alur psikotes, seperti materi, tugas, dan bank soal, tidak digambarkan.
+Gambar 4.11 menunjukkan kelas inti yang menjalankan alur registrasi, pelaksanaan tes, dan penilaian, beserta operasinya. Kelas *controller* dan *service* digambarkan dengan operasi publik (+) dan privat (−) sesuai kode. Kelas model digambarkan dengan atribut yang dipakai dalam alur tersebut. Struktur seluruh tabel disajikan pada ERD (Gambar 4.12–4.14) dan Tabel 4.20–4.51.
 
 ![Gambar 4.11](diagram/png/g4_11_class_diagram.png)
 
 **Gambar 4.11 *Class Diagram* Model Utama**
-Sumber: diolah penyusun dari `app/Models`. Berkas sumber: `diagram/src/g4_11_class_diagram.mmd`.
+Sumber: diolah penyusun dari `app/Http/Controllers`, `app/Services`, dan `app/Models`. Berkas sumber: `diagram/src/g4_11_class_diagram.mmd`.
+
+Garis putus-putus berpanah menyatakan ketergantungan (*dependency*), yaitu kelas yang memakai kelas lain. Misalnya, `AuthController` dan `RegistrasiApiController` sama-sama memakai `RegistrasiSiswaService`, sehingga aturan registrasi web dan Android hanya ditulis satu kali. Garis penuh dengan multiplisitas "1" dan "\*" menyatakan asosiasi antarmodel. Operasi `calcTScore` pada `LaporanApiController` adalah operasi yang mencari skor IQ pada `SkorKalender` dan kualifikasinya pada `KlasifikasiIq`.
 
 ## 4.3 Rancangan Basis Data
 
 ### 4.3.1 *Entity Relationship Diagram*
 
-Basis data terdiri atas 55 tabel. ERD pada Gambar 4.12 memuat tabel yang terlibat dalam alur psikotes. Garis putus-putus menandai relasi logis tanpa *foreign key* fisik (temuan T-07).
+Basis data terdiri atas 55 tabel. Tabel yang terlibat dalam alur psikotes digambarkan dalam tiga bagian ERD agar tetap terbaca: pengguna, batch, dan paket tes (Gambar 4.12); butir soal dan lembar jawaban (Gambar 4.13); serta skala kepribadian dan norma IQ (Gambar 4.14). Setiap entitas memuat kunci utama (PK), kolom unik yang menjadi rujukan (UK), dan kolom relasi (FK). Garis putus-putus menandai relasi logis tanpa *foreign key* fisik (temuan T-07), dengan notasi *crow's foot* untuk kardinalitas satu ke banyak.
 
-![Gambar 4.12](diagram/png/g4_12_erd.png)
+![Gambar 4.12](diagram/png/g4_12_erd_pengguna_paket.png)
 
-**Gambar 4.12 *Entity Relationship Diagram* Tabel Utama**
-Sumber: diolah penyusun dari `database/migrations` dan skema basis data uji. Berkas sumber: `diagram/src/g4_12_erd.mmd`.
+**Gambar 4.12 *Entity Relationship Diagram* Bagian 1: Pengguna, Batch, dan Paket Tes**
+Sumber: diolah penyusun dari `database/migrations` dan skema basis data uji. Berkas sumber: `diagram/src/g4_12_erd_pengguna_paket.mmd`.
+
+Bagian 1 berpusat pada entitas KELAS (batch) dan UJIAN (part tes). Seorang peserta (SISWA) tergabung dalam satu batch. Paket tes (MERGE_UJIAN) dibuat untuk satu batch dan berisi beberapa part melalui RELASI_UJIAN_MERGE. Relasi ini memakai kolom `kode`, bukan `id`. WAKTU_UJIAN mencatat waktu dan status selesai setiap part untuk setiap peserta.
+
+![Gambar 4.13](diagram/png/g4_13_erd_soal_jawaban.png)
+
+**Gambar 4.13 *Entity Relationship Diagram* Bagian 2: Butir Soal dan Lembar Jawaban**
+Sumber: diolah penyusun dari `database/migrations` dan skema basis data uji. Berkas sumber: `diagram/src/g4_13_erd_soal_jawaban.mmd`.
+
+Bagian 2 menunjukkan bahwa setiap jenis part memiliki tabel butir sendiri (DETAIL_UJIAN, DETAIL_VISUAL, DETAIL_ESSAY, dan DETAIL_KUISONER) dan tabel lembar jawaban sendiri (PG_SISWA, VISUAL_SISWA, ESSAY_SISWA, dan KUESIONER_SISWA). Setiap baris lembar jawaban merujuk ke satu peserta dan satu butir. Kunci isian disimpan terpisah di JAWABAN_ESSAYS karena satu butir dapat memiliki beberapa kunci bernilai berbeda.
+
+![Gambar 4.14](diagram/png/g4_14_erd_skala_norma.png)
+
+**Gambar 4.14 *Entity Relationship Diagram* Bagian 3: Skala Kepribadian dan Norma IQ**
+Sumber: diolah penyusun dari `database/migrations` dan skema basis data uji. Berkas sumber: `diagram/src/g4_14_erd_skala_norma.mmd`.
+
+Bagian 3 menunjukkan pemetaan butir kuesioner ke *facet* (DETAIL_KUISONER_FACETS), *facet* ke domain (DOMAIN_FACETS), dan butir ke skala (DETAIL_KUISONER_SEKALAS). SKOR_KALENDERS dan KLASIFIKASI_IQS tidak berelasi dengan tabel lain. Keduanya dibaca berdasarkan nilai, yaitu skor mentah dan usia untuk mencari IQ, lalu IQ untuk mencari kualifikasi.
 
 ### 4.3.2 Struktur Tabel
 
@@ -705,17 +738,17 @@ Struktur tabel diambil dari skema basis data uji hasil menjalankan seluruh migra
 
 ### 4.3.3 Rancangan Algoritma Pelaksanaan Tes
 
-Algoritma pelaksanaan tes ditunjukkan pada Gambar 4.13. Hal-hal penting dalam algoritma ini adalah sebagai berikut:
+Algoritma pelaksanaan tes ditunjukkan pada Gambar 4.15. Hal-hal penting dalam algoritma ini adalah sebagai berikut:
 
 1. Part yang dikerjakan selalu part dengan urutan terkecil yang belum selesai. Peserta tidak dapat memilih part.
 2. Lembar jawaban dibuat satu kali. Untuk part pilihan ganda, visual, dan kuesioner, bila `ujian.acak = 1`, urutan soal diacak saat lembar dibuat (fungsi `createOrRetrievePgSiswa`, `createOrRetrieveVisualSiswa`, dan `createOrRetrieveKuesionerSiswa` pada `UjianServiceController` baris 486, 522, dan 563), sehingga urutannya tetap ketika halaman dimuat ulang.
 3. Waktu berakhir dihitung sebagai waktu mulai ditambah durasi part, dan hanya diisi bila masih kosong (`UjianServiceController::startUjian`, baris 403). Karena itu, memuat ulang halaman tidak mengatur ulang waktu (BB-36).
 4. Peramban menghitung mundur setiap detik. Ketika waktu habis, peramban mengirim jawaban secara otomatis.
 
-![Gambar 4.13](diagram/png/g4_13_flowchart_ujian.png)
+![Gambar 4.15](diagram/png/g4_15_flowchart_ujian.png)
 
-**Gambar 4.13 *Flowchart* Alur Pelaksanaan Tes per Part**
-Sumber: diolah penyusun dari `UjianSiswaController` dan `UjianServiceController`. Berkas sumber: `diagram/src/g4_13_flowchart_ujian.mmd`.
+**Gambar 4.15 *Flowchart* Alur Pelaksanaan Tes per Part**
+Sumber: diolah penyusun dari `UjianSiswaController` dan `UjianServiceController`. Berkas sumber: `diagram/src/g4_15_flowchart_ujian.svg`.
 
 **Tabel 4.52 Struktur Part Tes pada Aplikasi**
 
@@ -736,12 +769,12 @@ Sumber: `database/seeders/Part*Seeder.php`.
 
 ### 4.3.4 Rancangan Algoritma Penilaian
 
-Penilaian dijalankan ketika halaman laporan memanggil `GET /api/laporan/siswa/{id}/semua-nilai` (`LaporanApiController::semuaNilai`, baris 60). Nilai per butir yang masih kosong atau bernilai 0 dihitung lalu disimpan. Alurnya ditunjukkan pada Gambar 4.14, dan rumusnya diuraikan di bawah ini. Rumus ditulis sesuai kode. Penyusun tidak menambah atau memperbaiki rumus.
+Penilaian dijalankan ketika halaman laporan memanggil `GET /api/laporan/siswa/{id}/semua-nilai` (`LaporanApiController::semuaNilai`, baris 60). Nilai per butir yang masih kosong atau bernilai 0 dihitung lalu disimpan. Alurnya ditunjukkan pada Gambar 4.16, dan rumusnya diuraikan di bawah ini. Rumus ditulis sesuai kode. Penyusun tidak menambah atau memperbaiki rumus.
 
-![Gambar 4.14](diagram/png/g4_14_flowchart_penilaian.png)
+![Gambar 4.16](diagram/png/g4_16_flowchart_penilaian.png)
 
-**Gambar 4.14 *Flowchart* Algoritma Penilaian**
-Sumber: diolah penyusun dari `LaporanApiController`. Berkas sumber: `diagram/src/g4_14_flowchart_penilaian.mmd`.
+**Gambar 4.16 *Flowchart* Algoritma Penilaian**
+Sumber: diolah penyusun dari `LaporanApiController`. Berkas sumber: `diagram/src/g4_16_flowchart_penilaian.svg`.
 
 **a. Pilihan ganda (Part 1.1, 1.3, 1.4, 2)** — `scorePg`, baris 141.
 
@@ -848,7 +881,7 @@ Laporan menampilkan rata-rata per skala untuk Part 5.2, dan skor mentah serta "T
 
 Sumber: `resources/views/guru/laporan/laporan_ujian_siswa.blade.php`.
 
-**g. Catatan atas algoritma penilaian.** Penelaahan kode dan verifikasi perhitungan menghasilkan 13 temuan (P-01 s.d. P-13). Rinciannya terdapat pada `02_ANALISIS_ALGORITMA_PSIKOTES.md` bagian 6. Temuan yang paling berpengaruh adalah sebagai berikut:
+**g. Catatan atas algoritma penilaian.** Penelaahan kode dan verifikasi perhitungan menghasilkan 13 temuan (P-01 s.d. P-13). Rinciannya disajikan pada Lampiran 5. Temuan yang paling berpengaruh adalah sebagai berikut:
 
 1. **P-12.** Skor mentah 0 menghasilkan IQ 168 karena baris norma berisi `'-'` dianggap bernilai 0 oleh MySQL.
 2. **P-03.** Skala TRT terhitung dua kali, sedangkan TRT1 dan TRT2 tidak terhitung karena kode skalanya tidak cocok.
@@ -864,16 +897,18 @@ Usia dihitung sampai tanggal laporan dibuka, bukan sampai tanggal tes. Akibatnya
 
 ### 4.4.1 Rancangan Arsitektur Sistem
 
-Arsitektur sistem ditunjukkan pada Gambar 4.15. Peramban dan aplikasi Android berkomunikasi dengan satu server Laravel yang terhubung ke satu basis data MySQL. Pada lingkungan produksi, server tersebut diakses melalui situs talenta-muda.id. Aplikasi Android saat ini hanya memakai REST API untuk registrasi. Fitur lainnya masih memakai data contoh di perangkat.
+Arsitektur sistem ditunjukkan pada Gambar 4.17. Peramban dan aplikasi Android berkomunikasi dengan satu server Laravel yang terhubung ke satu basis data MySQL. Pada lingkungan produksi, server tersebut diakses melalui situs talenta-muda.id. Aplikasi Android saat ini hanya memakai REST API untuk registrasi. Fitur lainnya masih memakai data contoh di perangkat.
 
-![Gambar 4.15](diagram/png/g4_15_arsitektur.png)
+![Gambar 4.17](diagram/png/g4_17_arsitektur.png)
 
-**Gambar 4.15 Arsitektur Sistem**
-Sumber: diolah penyusun dari struktur proyek Laravel dan Flutter. Berkas sumber: `diagram/src/g4_15_arsitektur.mmd`.
+**Gambar 4.17 Arsitektur Sistem**
+Sumber: diolah penyusun dari struktur proyek Laravel dan Flutter. Berkas sumber: `diagram/src/g4_17_arsitektur.mmd`.
+
+Arsitektur ini mengikuti pola *client–server*. Seluruh logika bisnis, yaitu hak akses, penyimpanan jawaban, dan penilaian, berada di server Laravel. Klien web memakai dua jalur: halaman dan formulir melalui `routes/web.php` dengan *session* dan CSRF, serta data laporan dalam format JSON melalui `routes/api.php`. Aplikasi Android hanya memakai jalur JSON. Garis putus-putus ke data contoh menandai fitur Android yang belum terhubung ke server.
 
 ### 4.4.2 Rancangan Struktur Tampilan
 
-Rancangan tampilan disusun dari struktur halaman Blade dan layar Flutter. Tabel 4.57 dan Tabel 4.58 memuat komponen utama setiap halaman. **[Bila program studi mewajibkan gambar *wireframe*, tambahkan gambar rancangan per halaman pada subbab ini.]**
+Rancangan tampilan disusun dari struktur halaman Blade dan layar Flutter. Tabel 4.57 dan Tabel 4.58 memuat komponen utama setiap halaman. Tampilan jadi setiap halaman ditunjukkan pada subbab 4.5.
 
 **Tabel 4.57 Rancangan Struktur Halaman Aplikasi Web**
 
@@ -915,148 +950,206 @@ Tangkapan layar berikut diambil dari aplikasi yang dijalankan pada lingkungan uj
 
 ![Halaman Login](screenshots/web/web_01_login.png)
 
-**Gambar 4.16 Tampilan Web — Halaman Login**
+**Gambar 4.18 Tampilan Web — Halaman Login**
 Sumber: aplikasi web pada lingkungan uji, berkas `screenshots/web/web_01_login.png`.
+
+Gambar 4.18 menunjukkan halaman login yang dipakai bersama oleh Admin, User, dan Peserta. Halaman memuat isian email dan password, pilihan *Show Password*, tautan *Lupa Password*, dan tautan ke halaman registrasi. Formulir tidak memuat pilihan peran karena peran ditentukan sistem dari tabel tempat akun ditemukan.
 
 ![Halaman Registrasi Peserta](screenshots/web/web_02_registrasi.png)
 
-**Gambar 4.17 Tampilan Web — Halaman Registrasi Peserta**
+**Gambar 4.19 Tampilan Web — Halaman Registrasi Peserta**
 Sumber: aplikasi web pada lingkungan uji, berkas `screenshots/web/web_02_registrasi.png`.
+
+Gambar 4.19 menunjukkan formulir registrasi peserta dengan isian nama, email, tempat lahir, tanggal lahir, jenis kelamin, password, dan pilihan batch. Pilihan batch hanya memuat batch berstatus aktif (BB-11).
 
 ![Dashboard Admin](screenshots/web/web_03_admin_dashboard.png)
 
-**Gambar 4.18 Tampilan Web — Dashboard Admin**
+**Gambar 4.20 Tampilan Web — Dashboard Admin**
 Sumber: aplikasi web pada lingkungan uji, berkas `screenshots/web/web_03_admin_dashboard.png`.
+
+Gambar 4.20 menunjukkan dashboard Admin yang menampilkan jumlah User, peserta, batch, dan psikotes beserta jumlah yang aktif. Menu samping memuat Master Data (User dan Peserta), Batch, Psikotes, Relasi, Profile, dan Logout.
 
 ![Halaman Data Peserta](screenshots/web/web_04_admin_peserta.png)
 
-**Gambar 4.19 Tampilan Web — Halaman Data Peserta**
+**Gambar 4.21 Tampilan Web — Halaman Data Peserta**
 Sumber: aplikasi web pada lingkungan uji, berkas `screenshots/web/web_04_admin_peserta.png`.
+
+Gambar 4.21 menunjukkan halaman data peserta dengan tombol Tambah, Impor Excel, dan Ekspor Excel, kolom pencarian, serta tombol ubah dan hapus pada setiap baris. Data yang tampil adalah data sintetis.
 
 ![Halaman Data User](screenshots/web/web_05_admin_user.png)
 
-**Gambar 4.20 Tampilan Web — Halaman Data User**
+**Gambar 4.22 Tampilan Web — Halaman Data User**
 Sumber: aplikasi web pada lingkungan uji, berkas `screenshots/web/web_05_admin_user.png`.
+
+Gambar 4.22 menunjukkan halaman data User (penguji) dengan susunan yang sama seperti halaman peserta. Alamat email pada gambar disamarkan untuk melindungi data pribadi.
 
 ![Halaman Batch](screenshots/web/web_06_admin_batch.png)
 
-**Gambar 4.21 Tampilan Web — Halaman Batch**
+**Gambar 4.23 Tampilan Web — Halaman Batch**
 Sumber: aplikasi web pada lingkungan uji, berkas `screenshots/web/web_06_admin_batch.png`.
+
+Gambar 4.23 menunjukkan daftar batch dengan tombol Tambah serta tombol ubah dan hapus pada setiap baris.
 
 ![Halaman Psikotes](screenshots/web/web_07_admin_psikotes.png)
 
-**Gambar 4.22 Tampilan Web — Halaman Psikotes**
+**Gambar 4.24 Tampilan Web — Halaman Psikotes**
 Sumber: aplikasi web pada lingkungan uji, berkas `screenshots/web/web_07_admin_psikotes.png`.
+
+Gambar 4.24 menunjukkan daftar psikotes yang dikelola Admin. Psikotes dipakai untuk mengelompokkan part tes yang disusun User.
 
 ![Halaman Relasi User–Batch–Psikotes](screenshots/web/web_08_admin_relasi.png)
 
-**Gambar 4.23 Tampilan Web — Halaman Relasi User–Batch–Psikotes**
+**Gambar 4.25 Tampilan Web — Halaman Relasi User–Batch–Psikotes**
 Sumber: aplikasi web pada lingkungan uji, berkas `screenshots/web/web_08_admin_relasi.png`.
+
+Gambar 4.25 menunjukkan halaman Relasi User. Tombol pada kolom Opsi membuka pengaturan batch dan psikotes yang dapat dipakai setiap User saat menyusun tes.
 
 ![Dashboard User](screenshots/web/web_09_user_dashboard.png)
 
-**Gambar 4.24 Tampilan Web — Dashboard User**
+**Gambar 4.26 Tampilan Web — Dashboard User**
 Sumber: aplikasi web pada lingkungan uji, berkas `screenshots/web/web_09_user_dashboard.png`.
+
+Gambar 4.26 menunjukkan dashboard User yang menampilkan batch dan psikotes yang ditetapkan Admin untuk User tersebut. Menu User terdiri atas Tes, Merge Tes, Laporan, Profile, dan Logout.
 
 ![Halaman Daftar Tes](screenshots/web/web_10_user_daftar_tes.png)
 
-**Gambar 4.25 Tampilan Web — Halaman Daftar Tes**
+**Gambar 4.27 Tampilan Web — Halaman Daftar Tes**
 Sumber: aplikasi web pada lingkungan uji, berkas `screenshots/web/web_10_user_daftar_tes.png`.
+
+Gambar 4.27 menunjukkan daftar part tes beserta psikotes dan batch-nya, dengan tombol lihat, ubah, dan hapus pada setiap baris.
 
 ![Halaman Detail Tes Pilihan Ganda](screenshots/web/web_11_user_detail_tes_pg.png)
 
-**Gambar 4.26 Tampilan Web — Halaman Detail Tes Pilihan Ganda**
+**Gambar 4.28 Tampilan Web — Halaman Detail Tes Pilihan Ganda**
 Sumber: aplikasi web pada lingkungan uji, berkas `screenshots/web/web_11_user_detail_tes_pg.png`. Butir soal disamarkan.
+
+Gambar 4.28 menunjukkan detail Part 1.1, yaitu batch, psikotes, jumlah soal (13), waktu tes (1 jam 30 menit), tombol untuk membuat contoh soal dan instruksi, serta daftar soal dan kunci jawaban.
 
 ![Halaman Daftar Merge Tes](screenshots/web/web_12_user_merge_tes.png)
 
-**Gambar 4.27 Tampilan Web — Halaman Daftar Merge Tes**
+**Gambar 4.29 Tampilan Web — Halaman Daftar Merge Tes**
 Sumber: aplikasi web pada lingkungan uji, berkas `screenshots/web/web_12_user_merge_tes.png`.
+
+Gambar 4.29 menunjukkan daftar paket *merge tes* beserta batch sasarannya.
 
 ![Jendela Pilih Batch saat Membuat Merge Tes](screenshots/web/web_13_user_buat_merge_tes.png)
 
-**Gambar 4.28 Tampilan Web — Jendela Pilih Batch saat Membuat Merge Tes**
+**Gambar 4.30 Tampilan Web — Jendela Pilih Batch saat Membuat Merge Tes**
 Sumber: aplikasi web pada lingkungan uji, berkas `screenshots/web/web_13_user_buat_merge_tes.png`.
+
+Gambar 4.30 menunjukkan jendela Pilih Kelas yang muncul saat User menambah paket. Setelah batch dipilih, sistem menampilkan daftar part yang dapat dimasukkan ke paket.
 
 ![Halaman Laporan Hasil Tes](screenshots/web/web_14_user_laporan.png)
 
-**Gambar 4.29 Tampilan Web — Halaman Laporan Hasil Tes**
+**Gambar 4.31 Tampilan Web — Halaman Laporan Hasil Tes**
 Sumber: aplikasi web pada lingkungan uji, berkas `screenshots/web/web_14_user_laporan.png`.
+
+Gambar 4.31 menunjukkan halaman laporan dengan pilihan batch, pencarian nama, tombol Download Excel, dan tabel berisi identitas peserta, IQ CFIT (skor mentah), skor IQ, dan norma (kualifikasi). Kolom Usia berisi tanda "-" karena data peserta dari `GET /api/laporan/siswa` tidak memuat usia. Usia tetap dihitung saat skor IQ dicari dan ditampilkan pada jendela Hasil Tes.
 
 ![Kolom Kepribadian pada Laporan Hasil Tes](screenshots/web/web_14b_user_laporan_kolom_kepribadian.png)
 
-**Gambar 4.30 Tampilan Web — Kolom Kepribadian pada Laporan Hasil Tes**
+**Gambar 4.32 Tampilan Web — Kolom Kepribadian pada Laporan Hasil Tes**
 Sumber: aplikasi web pada lingkungan uji, berkas `screenshots/web/web_14b_user_laporan_kolom_kepribadian.png`.
+
+Gambar 4.32 menunjukkan bagian kanan tabel laporan yang memuat skor lima domain dan *facet* Part 5.1.
 
 ![Jendela Hasil Tes](screenshots/web/web_15_user_laporan_hasil_tes.png)
 
-**Gambar 4.31 Tampilan Web — Jendela Hasil Tes**
+**Gambar 4.33 Tampilan Web — Jendela Hasil Tes**
 Sumber: aplikasi web pada lingkungan uji, berkas `screenshots/web/web_15_user_laporan_hasil_tes.png`. Tabel jawaban disamarkan.
+
+Gambar 4.33 menunjukkan jendela Hasil Tes yang berisi identitas peserta, skor IQ dan kualifikasinya, serta tabel jawaban dengan tanda benar dan salah.
 
 ![Grafik Skor Facet per Domain (Part 5.1)](screenshots/web/web_16_user_laporan_grafik_1.png)
 
-**Gambar 4.32 Tampilan Web — Grafik Skor Facet per Domain (Part 5.1)**
+**Gambar 4.34 Tampilan Web — Grafik Skor Facet per Domain (Part 5.1)**
 Sumber: aplikasi web pada lingkungan uji, berkas `screenshots/web/web_16_user_laporan_grafik_1.png`. Tabel skor disamarkan.
+
+Gambar 4.34 menunjukkan grafik garis skor *facet* untuk satu domain Part 5.1. Contoh pada gambar adalah domain *Openness to Experience*.
 
 ![Grafik Radar Skala Part 5.2](screenshots/web/web_16b_user_laporan_grafik_2.png)
 
-**Gambar 4.33 Tampilan Web — Grafik Radar Skala Part 5.2**
+**Gambar 4.35 Tampilan Web — Grafik Radar Skala Part 5.2**
 Sumber: aplikasi web pada lingkungan uji, berkas `screenshots/web/web_16b_user_laporan_grafik_2.png`. Tabel jawaban disamarkan.
+
+Gambar 4.35 menunjukkan grafik batang skor skala dan grafik radar rata-rata skala Part 5.2.
 
 ![Profil Skala Part 5.3 dan Kolom Komentar](screenshots/web/web_16c_user_laporan_grafik_3.png)
 
-**Gambar 4.34 Tampilan Web — Profil Skala Part 5.3 dan Kolom Komentar**
+**Gambar 4.36 Tampilan Web — Profil Skala Part 5.3 dan Kolom Komentar**
 Sumber: aplikasi web pada lingkungan uji, berkas `screenshots/web/web_16c_user_laporan_grafik_3.png`. Grafik profil disamarkan.
+
+Gambar 4.36 menunjukkan profil skala Part 5.3, kolom komentar, dan tombol Print PDF. Isi kolom komentar ikut tercetak pada PDF, tetapi tidak disimpan di basis data.
 
 ![Dashboard Peserta](screenshots/web/web_18_peserta_dashboard.png)
 
-**Gambar 4.35 Tampilan Web — Dashboard Peserta**
+**Gambar 4.37 Tampilan Web — Dashboard Peserta**
 Sumber: aplikasi web pada lingkungan uji, berkas `screenshots/web/web_18_peserta_dashboard.png`.
+
+Gambar 4.37 menunjukkan dashboard Peserta. Paket tes untuk batch peserta tampil pada bagian Notifikasi Ujian.
 
 ![Halaman Instruksi Tes Pilihan Ganda](screenshots/web/web_19_peserta_instruksi_pg.png)
 
-**Gambar 4.36 Tampilan Web — Halaman Instruksi Tes Pilihan Ganda**
+**Gambar 4.38 Tampilan Web — Halaman Instruksi Tes Pilihan Ganda**
 Sumber: aplikasi web pada lingkungan uji, berkas `screenshots/web/web_19_peserta_instruksi_pg.png`. Contoh soal disamarkan.
+
+Gambar 4.38 menunjukkan halaman pembuka paket tes yang tampil sebelum part pertama dimulai.
 
 ![Lembar Soal Pilihan Ganda](screenshots/web/web_20_peserta_soal_pg.png)
 
-**Gambar 4.37 Tampilan Web — Lembar Soal Pilihan Ganda**
+**Gambar 4.39 Tampilan Web — Lembar Soal Pilihan Ganda**
 Sumber: aplikasi web pada lingkungan uji, berkas `screenshots/web/web_20_peserta_soal_pg.png`. Butir soal disamarkan.
+
+Gambar 4.39 menunjukkan lembar soal pilihan ganda bergambar. Peserta memilih satu opsi dan berpindah soal dengan tombol Back dan Next. Posisi soal ditampilkan di antara kedua tombol (1 dari 13).
 
 ![Halaman Instruksi Tes Visual](screenshots/web/web_21_peserta_instruksi_visual.png)
 
-**Gambar 4.38 Tampilan Web — Halaman Instruksi Tes Visual**
+**Gambar 4.40 Tampilan Web — Halaman Instruksi Tes Visual**
 Sumber: aplikasi web pada lingkungan uji, berkas `screenshots/web/web_21_peserta_instruksi_visual.png`. Contoh soal disamarkan.
+
+Gambar 4.40 menunjukkan instruksi Part 1.2, yaitu memilih dua jawaban yang paling sepadan, dengan tombol untuk membuka contoh soal.
 
 ![Lembar Soal Visual](screenshots/web/web_22_peserta_soal_visual.png)
 
-**Gambar 4.39 Tampilan Web — Lembar Soal Visual**
+**Gambar 4.41 Tampilan Web — Lembar Soal Visual**
 Sumber: aplikasi web pada lingkungan uji, berkas `screenshots/web/web_22_peserta_soal_visual.png`. Butir soal disamarkan.
+
+Gambar 4.41 menunjukkan lembar soal visual. Pada setiap soal, peserta memilih dua gambar.
 
 ![Halaman Instruksi Tes Isian](screenshots/web/web_23_peserta_instruksi_essay.png)
 
-**Gambar 4.40 Tampilan Web — Halaman Instruksi Tes Isian**
+**Gambar 4.42 Tampilan Web — Halaman Instruksi Tes Isian**
 Sumber: aplikasi web pada lingkungan uji, berkas `screenshots/web/web_23_peserta_instruksi_essay.png`. Contoh soal disamarkan.
+
+Gambar 4.42 menunjukkan instruksi Part 3 beserta tombol Mulai Ujian.
 
 ![Lembar Soal Isian](screenshots/web/web_24_peserta_soal_essay.png)
 
-**Gambar 4.41 Tampilan Web — Lembar Soal Isian**
+**Gambar 4.43 Tampilan Web — Lembar Soal Isian**
 Sumber: aplikasi web pada lingkungan uji, berkas `screenshots/web/web_24_peserta_soal_essay.png`. Butir soal disamarkan.
+
+Gambar 4.43 menunjukkan lembar soal isian dengan satu kolom jawaban per soal (1 dari 17).
 
 ![Halaman Instruksi Kuesioner](screenshots/web/web_25_peserta_instruksi_kuesioner.png)
 
-**Gambar 4.42 Tampilan Web — Halaman Instruksi Kuesioner**
+**Gambar 4.44 Tampilan Web — Halaman Instruksi Kuesioner**
 Sumber: aplikasi web pada lingkungan uji, berkas `screenshots/web/web_25_peserta_instruksi_kuesioner.png`. Contoh butir disamarkan.
+
+Gambar 4.44 menunjukkan petunjuk Part 5.1, yaitu 240 pernyataan dengan lima pilihan jawaban dari Sangat Tidak Setuju (STS) sampai Sangat Setuju (SS) dan waktu 45 menit.
 
 ![Lembar Kuesioner](screenshots/web/web_26_peserta_soal_kuesioner.png)
 
-**Gambar 4.43 Tampilan Web — Lembar Kuesioner**
+**Gambar 4.45 Tampilan Web — Lembar Kuesioner**
 Sumber: aplikasi web pada lingkungan uji, berkas `screenshots/web/web_26_peserta_soal_kuesioner.png`. Butir pernyataan disamarkan.
+
+Gambar 4.45 menunjukkan lembar kuesioner. Pernyataan ditampilkan dalam tabel, sepuluh pernyataan per halaman (halaman 1 dari 24), dengan lima pilihan jawaban pada setiap baris.
 
 ![Halaman Selesai Tes](screenshots/web/web_27_peserta_selesai.png)
 
-**Gambar 4.44 Tampilan Web — Halaman Selesai Tes**
+**Gambar 4.46 Tampilan Web — Halaman Selesai Tes**
 Sumber: aplikasi web pada lingkungan uji, berkas `screenshots/web/web_27_peserta_selesai.png`.
+
+Gambar 4.46 menunjukkan halaman yang tampil setelah semua part dalam paket selesai, dengan tombol untuk kembali ke dashboard.
 
 
 ### 4.5.2 Tampilan Aplikasi Android
@@ -1065,98 +1158,127 @@ Tangkapan layar berikut dirender dengan Flutter Web pada ukuran layar ponsel 411
 
 ![Layar Splash](screenshots/android/android_01_splash.png)
 
-**Gambar 4.45 Tampilan Android — Layar Splash**
+**Gambar 4.47 Tampilan Android — Layar Splash**
 Sumber: aplikasi Android (dirender Flutter Web 411×731) pada lingkungan uji, berkas `screenshots/android/android_01_splash.png`.
+
+Gambar 4.47 menunjukkan layar pembuka aplikasi PsikoTest sebelum berpindah ke layar masuk (FL-01).
 
 ![Layar Masuk](screenshots/android/android_02_login.png)
 
-**Gambar 4.46 Tampilan Android — Layar Masuk**
+**Gambar 4.48 Tampilan Android — Layar Masuk**
 Sumber: aplikasi Android (dirender Flutter Web 411×731) pada lingkungan uji, berkas `screenshots/android/android_02_login.png`.
+
+Gambar 4.48 menunjukkan layar masuk dengan isian email atau nomor peserta dan password, tombol Masuk, tombol Daftar Akun Baru, dan tautan Hubungi Administrator.
 
 ![Layar Daftar](screenshots/android/android_03_registrasi.png)
 
-**Gambar 4.47 Tampilan Android — Layar Daftar**
+**Gambar 4.49 Tampilan Android — Layar Daftar**
 Sumber: aplikasi Android (dirender Flutter Web 411×731) pada lingkungan uji, berkas `screenshots/android/android_03_registrasi.png`.
+
+Gambar 4.49 menunjukkan formulir Daftar Akun dengan isian yang sama dengan registrasi web.
 
 ![Pemilih Batch dari Server](screenshots/android/android_04_registrasi_pilih_batch.png)
 
-**Gambar 4.48 Tampilan Android — Pemilih Batch dari Server**
+**Gambar 4.50 Tampilan Android — Pemilih Batch dari Server**
 Sumber: aplikasi Android (dirender Flutter Web 411×731) pada lingkungan uji, berkas `screenshots/android/android_04_registrasi_pilih_batch.png`.
+
+Gambar 4.50 menunjukkan pemilih batch yang diisi dari `GET /api/kelas` (FL-02). Batch 1 sampai Batch 6 tampil karena keenamnya berstatus aktif di basis data uji.
 
 ![Formulir Daftar Terisi](screenshots/android/android_05_registrasi_terisi.png)
 
-**Gambar 4.49 Tampilan Android — Formulir Daftar Terisi**
+**Gambar 4.51 Tampilan Android — Formulir Daftar Terisi**
 Sumber: aplikasi Android (dirender Flutter Web 411×731) pada lingkungan uji, berkas `screenshots/android/android_05_registrasi_terisi.png`. Data sintetis.
+
+Gambar 4.51 menunjukkan formulir yang sudah diisi data sintetis sebelum dikirim.
 
 ![Dialog Registrasi Berhasil](screenshots/android/android_06_registrasi_berhasil.png)
 
-**Gambar 4.50 Tampilan Android — Dialog Registrasi Berhasil**
+**Gambar 4.52 Tampilan Android — Dialog Registrasi Berhasil**
 Sumber: aplikasi Android (dirender Flutter Web 411×731) pada lingkungan uji, berkas `screenshots/android/android_06_registrasi_berhasil.png`.
+
+Gambar 4.52 menunjukkan dialog Registrasi Berhasil setelah server mengembalikan HTTP 201 (FL-03).
 
 ![Login Akun Hasil Registrasi Ditolak (FL-04)](screenshots/android/android_07_login_akun_baru_ditolak.png)
 
-**Gambar 4.51 Tampilan Android — Login Akun Hasil Registrasi Ditolak (FL-04)**
+**Gambar 4.53 Tampilan Android — Login Akun Hasil Registrasi Ditolak (FL-04)**
 Sumber: aplikasi Android (dirender Flutter Web 411×731) pada lingkungan uji, berkas `screenshots/android/android_07_login_akun_baru_ditolak.png`.
+
+Gambar 4.53 menunjukkan bahwa akun hasil registrasi ditolak saat login di aplikasi (FL-04), karena login aplikasi masih memeriksa akun contoh di perangkat.
 
 ![Layar Beranda](screenshots/android/android_08_beranda.png)
 
-**Gambar 4.52 Tampilan Android — Layar Beranda**
+**Gambar 4.54 Tampilan Android — Layar Beranda**
 Sumber: aplikasi Android (dirender Flutter Web 411×731) pada lingkungan uji, berkas `screenshots/android/android_08_beranda.png`. Data contoh.
+
+Gambar 4.54 sampai Gambar 4.63 menunjukkan fitur yang masih memakai data contoh. Gambar 4.54 menunjukkan beranda dengan kartu ujian, informasi jadwal, durasi, dan jumlah soal.
 
 ![Layar Petunjuk Ujian](screenshots/android/android_09_petunjuk.png)
 
-**Gambar 4.53 Tampilan Android — Layar Petunjuk Ujian**
+**Gambar 4.55 Tampilan Android — Layar Petunjuk Ujian**
 Sumber: aplikasi Android (dirender Flutter Web 411×731) pada lingkungan uji, berkas `screenshots/android/android_09_petunjuk.png`. Data contoh.
+
+Gambar 4.55 menunjukkan petunjuk ujian. Tombol Mulai Ujian aktif setelah peserta mencentang pernyataan telah membaca petunjuk.
 
 ![Layar Soal](screenshots/android/android_10_soal.png)
 
-**Gambar 4.54 Tampilan Android — Layar Soal**
+**Gambar 4.56 Tampilan Android — Layar Soal**
 Sumber: aplikasi Android (dirender Flutter Web 411×731) pada lingkungan uji, berkas `screenshots/android/android_10_soal.png`. Soal contoh buatan aplikasi.
+
+Gambar 4.56 menunjukkan layar soal dengan sisa waktu, nomor soal, jumlah soal terjawab, dan penanda bahwa jawaban tersimpan.
 
 ![Soal Ditandai Ragu-ragu](screenshots/android/android_11_soal_ragu.png)
 
-**Gambar 4.55 Tampilan Android — Soal Ditandai Ragu-ragu**
+**Gambar 4.57 Tampilan Android — Soal Ditandai Ragu-ragu**
 Sumber: aplikasi Android (dirender Flutter Web 411×731) pada lingkungan uji, berkas `screenshots/android/android_11_soal_ragu.png`. Soal contoh buatan aplikasi.
+
+Gambar 4.57 menunjukkan soal yang ditandai ragu-ragu.
 
 ![Daftar Soal](screenshots/android/android_12_daftar_soal.png)
 
-**Gambar 4.56 Tampilan Android — Daftar Soal**
+**Gambar 4.58 Tampilan Android — Daftar Soal**
 Sumber: aplikasi Android (dirender Flutter Web 411×731) pada lingkungan uji, berkas `screenshots/android/android_12_daftar_soal.png`. Data contoh.
+
+Gambar 4.58 menunjukkan daftar soal dengan status terjawab, ragu-ragu, dan belum dijawab (FL-07).
 
 ![Konfirmasi Selesai Ujian](screenshots/android/android_13_konfirmasi_selesai.png)
 
-**Gambar 4.57 Tampilan Android — Konfirmasi Selesai Ujian**
+**Gambar 4.59 Tampilan Android — Konfirmasi Selesai Ujian**
 Sumber: aplikasi Android (dirender Flutter Web 411×731) pada lingkungan uji, berkas `screenshots/android/android_13_konfirmasi_selesai.png`.
+
+Gambar 4.59 menunjukkan dialog konfirmasi sebelum ujian diselesaikan, beserta ringkasan jumlah soal terjawab, ragu-ragu, dan belum dijawab.
 
 ![Layar Hasil](screenshots/android/android_14_hasil.png)
 
-**Gambar 4.58 Tampilan Android — Layar Hasil**
+**Gambar 4.60 Tampilan Android — Layar Hasil**
 Sumber: aplikasi Android (dirender Flutter Web 411×731) pada lingkungan uji, berkas `screenshots/android/android_14_hasil.png`. Dihitung di perangkat.
+
+Gambar 4.60 menunjukkan layar hasil dengan skor `round(benar / 120 × 100)` yang dihitung di perangkat (FL-08).
 
 ![Layar Detail Hasil](screenshots/android/android_15_detail_hasil.png)
 
-**Gambar 4.59 Tampilan Android — Layar Detail Hasil**
+**Gambar 4.61 Tampilan Android — Layar Detail Hasil**
 Sumber: aplikasi Android (dirender Flutter Web 411×731) pada lingkungan uji, berkas `screenshots/android/android_15_detail_hasil.png`. Dihitung di perangkat.
+
+Gambar 4.61 menunjukkan rincian hasil per kategori soal contoh.
 
 ![Layar Riwayat](screenshots/android/android_16_riwayat.png)
 
-**Gambar 4.60 Tampilan Android — Layar Riwayat**
+**Gambar 4.62 Tampilan Android — Layar Riwayat**
 Sumber: aplikasi Android (dirender Flutter Web 411×731) pada lingkungan uji, berkas `screenshots/android/android_16_riwayat.png`. Data contoh ditambah hasil uji.
+
+Gambar 4.62 menunjukkan riwayat ujian yang memuat hasil uji bersama data contoh (FL-09).
 
 ![Layar Profil](screenshots/android/android_17_profil.png)
 
-**Gambar 4.61 Tampilan Android — Layar Profil**
+**Gambar 4.63 Tampilan Android — Layar Profil**
 Sumber: aplikasi Android (dirender Flutter Web 411×731) pada lingkungan uji, berkas `screenshots/android/android_17_profil.png`. Data contoh.
 
-![Layar Pengaturan](screenshots/android/android_18_pengaturan.png)
-
-**Gambar 4.62 Tampilan Android — Layar Pengaturan**
-Sumber: aplikasi Android (dirender Flutter Web 411×731) pada lingkungan uji, berkas `screenshots/android/android_18_pengaturan.png`. Data contoh.
+Gambar 4.63 menunjukkan layar profil dengan data contoh (FL-10).
 
 
 ## 4.6 Implementasi
 
-Sistem diimplementasikan sesuai arsitektur pada Gambar 4.15 (subbab 4.4.1). Aplikasi web dipasang pada server produksi dengan alamat talenta-muda.id dan dipakai untuk pelaksanaan psikotes pada 1 Juli 2026. *Endpoint* REST API yang tersedia ditunjukkan pada Tabel 4.59.
+Sistem diimplementasikan sesuai arsitektur pada Gambar 4.17 (subbab 4.4.1). Aplikasi web dipasang pada server produksi dengan alamat talenta-muda.id dan dipakai untuk pelaksanaan psikotes pada 1 Juli 2026. *Endpoint* REST API yang tersedia ditunjukkan pada Tabel 4.59.
 
 **Tabel 4.59 *Endpoint* REST API**
 
@@ -1165,7 +1287,7 @@ Sistem diimplementasikan sesuai arsitektur pada Gambar 4.15 (subbab 4.4.1). Apli
 | GET | `/api/kelas` | Daftar batch aktif untuk registrasi | Tanpa autentikasi (sesuai kebutuhan registrasi) |
 | POST | `/api/register` | Registrasi peserta; 201 bila berhasil, 422 bila validasi gagal | Pembatasan 10 permintaan per menit |
 | GET | `/api/laporan/batch` | Daftar batch untuk laporan | Tanpa autentikasi (T-01) |
-| GET | `/api/laporan/siswa` | Daftar peserta per batch | Tanpa autentikasi (T-01) |
+| GET | `/api/laporan/siswa` | Daftar peserta per batch | Tanpa autentikasi; ikut mengirim email, tanggal lahir, dan *hash* password peserta (T-01, PT-01) |
 | GET | `/api/laporan/siswa/{id}/semua-nilai` | Jawaban, kunci, dan skor seorang peserta | Tanpa autentikasi (T-01) |
 | GET | `/api/siswa/ujian/IQCFIT` | Jumlah nilai CFIT | Tanpa autentikasi |
 | POST | `/api/guru/merge_ujian/relasi_merge_ujian` | Menyimpan urutan part dalam paket | Tanpa autentikasi |
@@ -1179,9 +1301,9 @@ Sumber: `routes/api.php`.
 | No | Keterangan | Spesifikasi | Fungsi |
 |---|---|---|---|
 | 1 | Komputer pengembangan dan pengujian | Apple M1 (arm64), RAM 8 GB, macOS 26.2 | Menjalankan server lokal, basis data uji, *build* Flutter, dan skrip pengujian |
-| 2 | Server produksi (situs talenta-muda.id) | **[PERLU DATA: penyedia hosting, CPU, RAM, penyimpanan, sistem operasi]** | Menjalankan aplikasi web, REST API, dan basis data yang dipakai pada pelaksanaan psikotes |
+| 2 | Server produksi (situs talenta-muda.id) | [MEMERLUKAN DATA: penyedia hosting, CPU, RAM, penyimpanan, dan sistem operasi server] | Menjalankan aplikasi web, REST API, dan basis data yang dipakai pada pelaksanaan psikotes |
 | 3 | Komputer klien | Komputer dengan peramban modern (pengujian memakai Google Chrome) | Akses Admin, User, dan Peserta |
-| 4 | Ponsel Android | **[PERLU DATA: perangkat uji]**. Batas minimum versi Android mengikuti bawaan Flutter (`flutter.minSdkVersion`) | Menjalankan aplikasi PsikoTest |
+| 4 | Ponsel Android | Belum diuji pada perangkat fisik. Batas minimum versi Android mengikuti bawaan Flutter (`flutter.minSdkVersion`) | Menjalankan aplikasi PsikoTest |
 
 ### 4.6.2 Implementasi *Software*
 
@@ -1215,11 +1337,45 @@ Sumber: `routes/api.php`.
 | 4 | Peserta | Mengoperasikan peramban atau ponsel Android | Mendaftar dan mengerjakan tes |
 | 5 | Pengembang/pemelihara | PHP/Laravel, MySQL, Flutter/Dart | Memelihara sistem dan memperbaiki temuan |
 
+### 4.6.4 Implementasi Program
+
+Implementasi program dirangkum pada Tabel 4.63 dan diuraikan per bagian sesudahnya. Potongan kode yang penting disajikan pada Lampiran 8.
+
+**Tabel 4.63 Komponen Program Utama**
+
+| No | Bagian | Komponen dan berkas | Fungsi |
+|---|---|---|---|
+| 1 | Struktur aplikasi web | 40 *controller* dan 2 *service controller* di `app/Http/Controllers`, 51 model di `app/Models`, 109 *view* Blade di `resources/views`, 147 rute web dan 7 rute API | Pola MVC Laravel |
+| 2 | Basis data | 57 berkas migrasi di `database/migrations`; *seeder* `Part1_1Seeder` s.d. `Part5_3Seeder`, `SkorKalender`, dan `KlasifikasiIqSeeder` | Struktur tabel, butir soal, tabel norma, dan kualifikasi IQ |
+| 3 | Autentikasi dan hak akses | `AuthController`, *middleware* `IsAdmin`, `IsGuru`, `IsSiswa`, `VerifyCsrfToken` | Login berbasis *session*, pembatasan rute per peran, perlindungan CSRF |
+| 4 | Registrasi | `AuthController@register_`, `RegistrasiApiController`, `RegistrasiSiswaService` | Registrasi web dan API dengan aturan validasi yang sama |
+| 5 | Pengelolaan data | `AdminController`, `SiswaImport`, `SiswaExport`, `GuruImport`, `GuruExport` | Kelola peserta, User, batch, psikotes, dan relasi; impor dan ekspor Excel |
+| 6 | Pengelolaan soal | `UjianGuruController`, `MergeUjianController`, `PgImport` | Penyusunan part, butir, instruksi, contoh soal, dan paket tes |
+| 7 | Pengerjaan tes | `SiswaController`, `UjianSiswaController`, `UjianServiceController`, *view* `merge-ujian-*.blade.php` | Lembar jawaban, waktu berakhir, penyimpanan jawaban, perpindahan part |
+| 8 | Penilaian dan laporan | `LaporanApiController`, `laporan_ujian_siswa.blade.php`, Chart.js, html2pdf.js | Penilaian otomatis, tabel laporan, grafik, PDF, dan Excel |
+| 9 | Aplikasi Android | 72 berkas Dart di `psikotest_app/lib` (`core`, `data`, `features`, `navigation`) dan 8 berkas uji | Layar aplikasi, repositori API registrasi, dan repositori data contoh |
+
+Sumber: struktur repositori pada *commit* a211c62 (13 Desember 2026).
+
+**A. Arsitektur dan basis data.** Aplikasi web mengikuti pola MVC Laravel. Rute menentukan *controller* yang dipanggil, *controller* mengolah data melalui model Eloquent, dan hasilnya ditampilkan melalui *view* Blade. Struktur basis data dibuat dengan migrasi, sedangkan butir soal, tabel norma, dan kualifikasi IQ dimuat dengan *seeder*. Relasi antartabel dijalankan oleh model melalui kolom `id` atau `kode` tanpa *foreign key* fisik (temuan T-07).
+
+**B. Autentikasi dan hak akses.** `AuthController@login` mencari email pada tabel `admins`, `guru`, lalu `siswa`, memeriksa password dengan `Hash::check`, lalu menyimpan `id`, `email`, dan `role` ke *session*. *Middleware* `IsAdmin`, `IsGuru`, dan `IsSiswa` memeriksa nilai `role` pada *session* (1, 2, atau 3) dan mengalihkan pengguna tanpa hak ke halaman awal. Password disimpan dengan *hash* bcrypt, dan formulir dilindungi token CSRF. *Endpoint* registrasi API dibatasi 10 permintaan per menit. Rute yang belum memakai *middleware* tercatat sebagai temuan T-01, T-03, dan T-14.
+
+**C. Pengelolaan soal dan paket tes.** `UjianGuruController` menyimpan part tes beserta butirnya ke tabel yang sesuai dengan jenis part, yaitu `detail_ujian`, `detail_visual`, `detail_essay`, dan `detail_kuisoner`. Butir pilihan ganda dapat diimpor dari Excel dengan kelas `PgImport`. `MergeUjianController` menyimpan paket tes dengan kode acak 30 karakter, dan urutan part disimpan melalui `POST /api/guru/merge_ujian/relasi_merge_ujian`.
+
+**D. Pengerjaan tes.** `SiswaController@index` menyiapkan baris `waktu_ujian` untuk setiap part dalam paket. `UjianServiceController` membuat lembar jawaban satu kali, dengan urutan acak bila `ujian.acak = 1`. Fungsi `startUjian` menetapkan `waktu_berakhir = waktu_mulai + jam + menit` hanya bila nilainya masih kosong. *View* soal menghitung mundur di peramban dan mengirim formulir otomatis saat waktu habis. Jawaban pilihan ganda dan isian disimpan per soal melalui AJAX (`simpan_pg`, `simpan_essay`).
+
+**E. Penilaian otomatis.** `LaporanApiController@semuaNilai` menilai jawaban dengan fungsi `scorePg`, `scoreVisual`, `scoreEssay`, dan `scoreKuisoner`, menghitung skor *facet* dan domain dengan `calcFacet`, menghitung skor skala dengan `calcSekala`, lalu mencari skor IQ dan kualifikasinya dengan `calcTScore`. Rumusnya diuraikan pada subbab 4.3.4.
+
+**F. Laporan hasil.** Halaman `laporan_ujian_siswa.blade.php` mengambil data dari API laporan, menampilkan tabel skor, dan menyusun jendela "Hasil Tes" berisi tabel jawaban serta grafik garis, radar, dan batang dengan Chart.js 4.4.0. PDF dibuat di peramban dengan html2pdf.js 0.9.2. Tombol "Download Excel" membuat berkas Excel di peramban dari tabel HTML. Ekspor data peserta oleh Admin memakai pustaka maatwebsite/excel.
+
+**G. Aplikasi Android.** Aplikasi Flutter disusun per fitur (`auth`, `dashboard`, `exam`, `history`, `profile`, `result`, dan `splash`). Akses data dipisahkan ke kelas repositori. `ApiRegistrationRepository` memanggil `/api/kelas` dan `/api/register` dengan paket `http`, dan alamat server diatur melalui `--dart-define=API_BASE_URL`. Repositori untuk login, ujian, dan riwayat masih memakai data contoh (`DummyAuthRepository` dan sejenisnya), sehingga layar tersebut belum terhubung ke server.
+
 ## 4.7 Tabel Jadwal Implementasi
 
-Tabel 4.63 menyajikan kegiatan pengembangan per bulan. Kegiatan disimpulkan dari bagian kode yang berubah pada riwayat Git, dan jumlah *commit* adalah data nyata dari repositori. Baris bertanda **[rencana]** belum terlaksana dan perlu diisi penyusun.
+Tabel 4.64 menyajikan kegiatan pengembangan per bulan. Kegiatan disimpulkan dari bagian kode yang berubah pada riwayat Git, dan jumlah *commit* adalah data nyata dari repositori.
 
-**Tabel 4.63 Jadwal Implementasi**
+**Tabel 4.64 Jadwal Implementasi**
 
 | No | Bulan | Jumlah *commit* | Bagian kode yang paling banyak berubah | Kegiatan (tahap *Waterfall*) |
 |---|---|---:|---|---|
@@ -1237,21 +1393,21 @@ Tabel 4.63 menyajikan kegiatan pengembangan per bulan. Kegiatan disimpulkan dari
 | 12 | Mei 2026 | 45 | Tampilan Peserta dan User, *controller* | Penyempurnaan tes dan laporan |
 | 13 | Juni 2026 | 7 | Tampilan User (laporan) | Penyempurnaan grafik laporan menjelang pelaksanaan psikotes |
 | 14 | Juli 2026 | 0 | – | Operasi: pelaksanaan psikotes calon peserta pelatihan pada situs talenta-muda.id (1 Juli 2026) |
-| 15 | Desember 2026 | 1 (ditambah perubahan yang belum di-*commit*) | Aplikasi Flutter, registrasi API | Implementasi Android dan REST API; pengujian (7 Desember 2026) |
-| 16 | [rencana] | – | – | Perbaikan temuan pengujian **[PERLU DATA]** |
-| 17 | [rencana] | – | – | Uji penerimaan pengguna dan pemasangan versi perbaikan di situs talenta-muda.id **[PERLU DATA]** |
+| 15 | Desember 2026 | 4 | Aplikasi Flutter, registrasi API, `UjianSiswaController`, tampilan | Implementasi Android dan REST API (5–7 Desember); pengujian (7 Desember); perbaikan simpan jawaban isian dan pengujian ulang (13 Desember) |
 
-Sumber: riwayat Git repositori (175 *commit*, 24 Februari 2025 s.d. 5 Desember 2026). Bulan tanpa *commit* tidak dicantumkan, kecuali Juli 2026 yang memuat pelaksanaan psikotes.
+Sumber: riwayat Git repositori (178 *commit*, 24 Februari 2025 s.d. 13 Desember 2026). Bulan tanpa *commit* tidak dicantumkan, kecuali Juli 2026 yang memuat pelaksanaan psikotes. Dua *commit* pada 7 Desember 2026 juga memuat naskah skripsi.
+
+Perbaikan atas temuan pengujian, uji penerimaan pengguna, dan pemasangan versi perbaikan di situs talenta-muda.id belum dijadwalkan. [MEMERLUKAN DATA: rencana waktu perbaikan dan pemasangan, bila sudah ditetapkan bersama Talenta Muda.]
 
 ## 4.8 Hasil Pengujian
 
-Pengujian dilakukan pada 7 Desember 2026 di lingkungan lokal terisolasi: server Laravel `127.0.0.1:8765` dengan basis data uji baru `talenta_muda_skripsi_uji`, bukan server dan basis data situs talenta-muda.id. Lingkungan terpisah ini dipakai agar pengujian, termasuk kasus negatif yang membuka dan mengubah data, tidak mengenai data peserta pelaksanaan 1 Juli 2026. Data uji bersifat sintetis. Skrip dan log pengujian disimpan di folder `bukti_pengujian/` (Lampiran 4).
+Pengujian utama dilakukan pada 7 Desember 2026 di lingkungan lokal terisolasi: server Laravel `127.0.0.1:8765` dengan basis data uji baru `talenta_muda_skripsi_uji`, bukan server dan basis data situs talenta-muda.id. Lingkungan terpisah ini dipakai agar pengujian, termasuk kasus negatif yang membuka dan mengubah data, tidak mengenai data peserta pelaksanaan 1 Juli 2026. Data uji bersifat sintetis. Skrip dan log pengujian disimpan di folder `bukti_pengujian/` (Lampiran 7). Pada 13 Desember 2026, setelah ada perubahan kode, pengujian *black box* dan verifikasi perhitungan dijalankan ulang dengan skrip yang sama pada basis data uji baru (subbab 4.8.5).
 
 ### 4.8.1 Pengujian *Black Box* Aplikasi Web dan REST API
 
 Pengujian dijalankan dengan skrip `bukti_pengujian/skrip/blackbox.py`, yang mengirim permintaan HTTP dan memeriksa respons serta isi basis data. Kasus uji dikelompokkan menjadi: A autentikasi dan hak akses, B registrasi web dan API, C fungsi Admin, D fungsi User, E pelaksanaan tes, dan F keamanan serta validasi data.
 
-**Tabel 4.64 Hasil Pengujian *Black Box* Aplikasi Web dan REST API**
+**Tabel 4.65 Hasil Pengujian *Black Box* Aplikasi Web dan REST API**
 
 | No | Fitur | Aktivitas pengujian | Hasil yang diharapkan | Hasil pengujian | Status |
 |---|---|---|---|---|---|
@@ -1311,7 +1467,7 @@ Sumber: `bukti_pengujian/hasil_blackbox.json` dan `log_blackbox.txt`. Pada BB-39
 
 Pengujian dijalankan pada *build* web dari salinan proyek Flutter, di Chrome dengan ukuran layar 411×731, dan terhubung ke server uji. Langkahnya dijalankan dengan skrip `bukti_pengujian/skrip/flutter_shot.mjs`.
 
-**Tabel 4.65 Hasil Pengujian Fungsional Aplikasi Android**
+**Tabel 4.66 Hasil Pengujian Fungsional Aplikasi Android**
 
 | No | Fitur | Aktivitas pengujian | Hasil yang diharapkan | Hasil pengujian | Status |
 |---|---|---|---|---|---|
@@ -1324,9 +1480,11 @@ Pengujian dijalankan pada *build* web dari salinan proyek Flutter, di Chrome den
 | FL-07 | Ujian | Menjawab, menandai ragu-ragu, membuka daftar soal | Status soal tercatat | Terjawab 3, Ragu-ragu 1, Belum 117 | Sesuai |
 | FL-08 | Ujian | Menekan "Selesaikan" dan mengonfirmasi | Hasil tampil dengan skor `round(benar/120 × 100)` | Skor 1/100 (1 benar, 2 salah, 117 tidak dijawab) | Sesuai |
 | FL-09 | Hasil dan riwayat | Membuka detail hasil dan riwayat | Ujian baru tercatat di riwayat | Entri baru "Skor 1 / 100" tampil bersama data contoh | Sesuai |
-| FL-10 | Profil dan pengaturan | Membuka profil dan pengaturan | Layar tampil | Layar tampil dengan data contoh | Sesuai |
+| FL-10 | Profil | Membuka layar profil | Layar tampil | Layar profil tampil dengan data contoh | Sesuai |
 
-Sumber: `bukti_pengujian/log_tangkapan_layar/_log_flutter_*.json` dan tangkapan layar Gambar 4.45 s.d. 4.62.
+Sumber: `bukti_pengujian/log_tangkapan_layar/_log_flutter_*.json` dan tangkapan layar Gambar 4.47 s.d. 4.63.
+
+Pada laporan pengujian 7 Desember 2026, FL-10 juga mencakup layar pengaturan. Pemeriksaan ulang menunjukkan bahwa tangkapan layar setelah menekan Pengaturan Aplikasi (`android_18_pengaturan.png`) identik dengan layar riwayat (`android_16_riwayat.png`). Artinya, layar pengaturan tidak terbukti tampil, sehingga layar tersebut dikeluarkan dari FL-10 dan dicatat sebagai belum diuji.
 
 FL-05 sampai FL-10 menguji antarmuka yang masih memakai data contoh. Hasil "Sesuai" pada kasus-kasus ini berarti antarmuka bekerja sesuai rancangannya, **bukan** bahwa fitur tersebut sudah terhubung ke server.
 
@@ -1334,7 +1492,7 @@ FL-05 sampai FL-10 menguji antarmuka yang masih memakai data contoh. Hasil "Sesu
 
 Uji otomatis dijalankan dengan perintah `flutter test --no-pub`. Hasilnya, 29 dari 29 tes lulus.
 
-**Tabel 4.66 Hasil Uji Otomatis Flutter**
+**Tabel 4.67 Hasil Uji Otomatis Flutter**
 
 | No | Berkas uji | Jumlah tes | Cakupan | Hasil |
 |---|---|---:|---|---|
@@ -1353,7 +1511,7 @@ Sumber: `bukti_pengujian/log_flutter_test.txt` dan `hasil_flutter_test.jsonl`.
 
 Rumus pada subbab 4.3.4 diimplementasikan ulang secara independen dengan skrip `bukti_pengujian/skrip/verify_scoring.py`. Skrip ini menghitung skor langsung dari jawaban mentah di basis data, lalu hasilnya dibandingkan dengan keluaran API aplikasi untuk 14 peserta sintetis (`SAMPEL-001` s.d. `SAMPEL-014`). Usia dihitung sampai 7 Desember 2026.
 
-**Tabel 4.67 Hasil Verifikasi Perhitungan Skor**
+**Tabel 4.68 Hasil Verifikasi Perhitungan Skor**
 
 | No | Peserta | Usia | Skor mentah CFIT (independen / aplikasi) | IQ (independen / aplikasi) | Kualifikasi (independen / aplikasi) | Part 3, Part 4, domain, skala | Status |
 |---|---|---|---|---|---|---|---|
@@ -1372,13 +1530,32 @@ Rumus pada subbab 4.3.4 diimplementasikan ulang secara independen dengan skrip `
 | VR-13 | SAMPEL-013 | 24,83 | 0 / 0 | **38 / 168** | **MENTALLY DEFECTIVE / VERY SUPERIOR** | Sama | **Tidak Sesuai** |
 | VR-14 | SAMPEL-014 | 22,17 | 5 / 5 | 48 / 48 | MENTALLY DEFECTIVE / MENTALLY DEFECTIVE | Sama | Sesuai |
 
-Sumber: `bukti_pengujian/hasil_verifikasi_rumus.json` dan `log_verifikasi.txt`. Rincian skor Part 3, Part 4, domain, dan skala per peserta ada pada `02_ANALISIS_ALGORITMA_PSIKOTES.md` bagian 5.
+Sumber: `bukti_pengujian/hasil_verifikasi_rumus.json` dan `log_verifikasi.txt`. Rincian skor Part 3, Part 4, domain, dan skala per peserta disajikan pada Lampiran 6.
 
 Angka IQ pada tabel ini berasal dari data sintetis dan **tidak bermakna psikologis**. "Sesuai" berarti aplikasi konsisten dengan rumus yang didokumentasikan, bukan bahwa rumusnya benar secara psikometrik.
 
-### 4.8.5 Rekapitulasi dan Pembahasan Hasil Pengujian
+### 4.8.5 Pengujian Ulang setelah Perubahan Kode
 
-**Tabel 4.68 Rekapitulasi Hasil Pengujian**
+Pada 13 Desember 2026 dilakukan perubahan kode (*commit* a211c62). Fungsi `simpan_essay` dan `ragu_essay` diubah agar hanya memperbarui jawaban milik peserta yang login dan mencocokkan baris berdasarkan `detail_ujian_id`. Alamat penyimpanan jawaban pada halaman soal isian mandiri juga diperbaiki, dan ringkasan jumlah data pada dashboard Admin ditata ulang. Untuk memastikan hasil pengujian masih berlaku pada kode terkini, pengujian *black box* dan verifikasi perhitungan dijalankan ulang dengan skrip yang sama. Pengujian ulang memakai basis data uji baru (`talenta_muda_skripsi_regresi`) yang disiapkan dengan migrasi dan *seeder* yang sama. Sebelum pengujian, dipastikan bahwa server uji membaca basis data lokal, bukan basis data situs talenta-muda.id. Hasilnya ditunjukkan pada Tabel 4.69.
+
+**Tabel 4.69 Hasil Pengujian Ulang 13 Desember 2026**
+
+| No | Pengujian | 7 Desember 2026 | 13 Desember 2026 (*commit* a211c62) | Keterangan |
+|---|---|---|---|---|
+| 1 | *Black box* aplikasi web dan REST API (43 kasus) | 37 sesuai, 6 tidak sesuai | 37 sesuai, 6 tidak sesuai | Status setiap kasus sama. Kasus yang tidak sesuai tetap BB-24, BB-30, BB-39, BB-40, BB-42, dan BB-43 |
+| 2 | Verifikasi perhitungan dengan data *seeder* apa adanya | 13 dari 14 sesuai | 14 dari 14 sesuai | Pada data 13 Desember, tidak ada peserta sintetis dengan skor mentah 0 (SAMPEL-013 memperoleh skor mentah 1) |
+| 3 | Verifikasi perhitungan dengan nilai batas skor mentah 0 | – | 13 dari 14 sesuai | Jawaban CFIT SAMPEL-013 dibuat salah semua. Aplikasi memberi IQ 168, sedangkan perhitungan independen memberi 38 (P-12) |
+| 4 | Pemeriksaan tambahan PT-01: `GET /api/laporan/siswa` tanpa login | – | HTTP 200; respons memuat kolom `email`, `tanggal_lahir`, dan `password` (*hash* bcrypt) | Memperluas temuan T-01. Model `Siswa` tidak menyembunyikan kolom tersebut (`$hidden`) |
+
+Sumber: `bukti_pengujian/regresi_20261213/` (`hasil_blackbox_regresi.json`, `log_blackbox_regresi.txt`, `hasil_verifikasi_regresi.json`, `log_verifikasi_regresi.txt`, `cek_api_laporan_siswa.txt`). Nilai *hash* dan data peserta tidak dicatat dalam berkas bukti.
+
+Baris kedua dan ketiga menunjukkan bahwa data sintetis tidak selalu memuat kasus batas. Karena itu, skor mentah 0 diuji secara eksplisit dengan teknik analisis nilai batas (Myers dkk., 2011). Hasilnya, temuan P-12 masih ada pada kode terkini. Perubahan fungsi `simpan_essay` tidak tercakup oleh 43 kasus *black box* yang ada, karena BB-39 menguji fungsi `simpan_pg`, yang tidak berubah. Kode aplikasi Flutter tidak berubah sejak 7 Desember 2026, sehingga uji fungsional dan uji otomatis Flutter tidak diulang.
+
+Baris keempat berasal dari pemeriksaan tambahan yang dilakukan setelah penyusun mendapati bahwa kolom Usia pada laporan selalu kosong (Gambar 4.31). Penelusuran respons `GET /api/laporan/siswa` menunjukkan bahwa *endpoint* ini mengembalikan seluruh kolom tabel `siswa`, termasuk *hash* password, kepada siapa pun tanpa login. *Hash* bcrypt tidak dapat dibalik secara langsung, tetapi tetap memungkinkan penebakan password secara luring, sehingga temuan ini memperberat T-01.
+
+### 4.8.6 Rekapitulasi Hasil Pengujian
+
+**Tabel 4.70 Rekapitulasi Hasil Pengujian**
 
 | No | Jenis pengujian | Jumlah kasus | Sesuai | Tidak sesuai |
 |---|---|---:|---:|---:|
@@ -1387,7 +1564,9 @@ Angka IQ pada tabel ini berasal dari data sintetis dan **tidak bermakna psikolog
 | 3 | Uji otomatis Flutter | 29 | 29 | 0 |
 | 4 | Verifikasi perhitungan skor | 14 | 13 | 1 |
 
-Pembahasan hasil pengujian:
+Sumber: Tabel 4.65 s.d. Tabel 4.68. Pengujian ulang pada 13 Desember 2026 menghasilkan status yang sama (Tabel 4.69).
+
+Hasil pengujian dapat diringkas sebagai berikut:
 
 1. **Fungsi utama berjalan.** Login, pembatasan menu berdasarkan peran, registrasi web dan API, pengelolaan data, penyusunan paket, pelaksanaan tes berwaktu, penyimpanan jawaban, dan laporan berjalan sesuai harapan (BB-01 s.d. BB-23, BB-25 s.d. BB-29, BB-31 s.d. BB-38, BB-41).
 2. **Pengendalian akses belum lengkap.** Ketiga kasus keamanan yang gagal (BB-24, BB-39, BB-40) termasuk kategori *Broken Access Control* (OWASP Foundation, 2021). Kasus ini tidak akan terdeteksi bila pengujian hanya memakai kasus positif.
@@ -1395,4 +1574,70 @@ Pembahasan hasil pengujian:
 4. **Reset tes gagal** (BB-30) karena kolom yang tidak boleh kosong diisi `null`.
 5. **Perhitungan skor konsisten dengan rumus,** kecuali untuk skor mentah 0 (VR-13, P-12). Konsistensi ini tidak menjawab apakah rumusnya sesuai pedoman instrumen. Hal tersebut memerlukan peninjauan psikolog (P-01 s.d. P-05, P-13).
 6. **Aplikasi Android** sudah terhubung ke server untuk registrasi (FL-02, FL-03), tetapi akun hasil registrasi belum dapat dipakai login di aplikasi (FL-04).
-7. **Batasan pengujian.** Belum ada pengujian pada perangkat Android fisik, uji beban, uji penetrasi menyeluruh, maupun uji penerimaan pengguna. Beberapa fungsi pengelolaan juga belum diuji, misalnya ubah dan hapus data, penyusunan butir soal baru, dan pengaturan email. Rute yang tercatat pada temuan T-14 juga belum diuji. Pengujian tidak dijalankan langsung pada situs talenta-muda.id, sehingga kesamaan versi kode di situs dengan versi yang diuji perlu dipastikan.
+
+### 4.8.7 Pembahasan
+
+**A. Kesesuaian hasil implementasi dengan kebutuhan sistem**
+
+Tabel 4.71 membandingkan *final draft* kebutuhan (Tabel 3.7 dan Tabel 3.8) dengan bukti implementasi dan hasil pengujian.
+
+**Tabel 4.71 Kesesuaian Hasil Implementasi dengan Kebutuhan**
+
+| No | Kebutuhan (*final draft*) | Bukti | Status |
+|---|---|---|---|
+| 1 | Login dan logout untuk tiga peran | BB-01 s.d. BB-10 | Terpenuhi |
+| 2 | Registrasi peserta melalui web dan Android | BB-11 s.d. BB-18, FL-02, FL-03 | Terpenuhi, tetapi batch belum divalidasi (BB-42) |
+| 3 | Pengelolaan peserta, User, batch, psikotes, dan relasi | BB-19 s.d. BB-25, Gambar 4.20–4.25 | Terpenuhi sebagian: status batch dapat diubah tanpa login (BB-24) dan daftar peserta gagal bila ada batch tidak valid (BB-43) |
+| 4 | Penyusunan tes per part, instruksi, contoh soal, dan paket tes | BB-26, BB-27, Gambar 4.27–4.30 | Terpenuhi; penyusunan butir baru belum diuji dengan kasus *black box* |
+| 5 | Pelaksanaan tes berwaktu, penyimpanan jawaban, dan pengiriman otomatis | BB-32 s.d. BB-38, Gambar 4.37–4.46 | Terpenuhi; waktu mulai masih dari jam perangkat (T-08) |
+| 6 | Penilaian otomatis | VR-01 s.d. VR-14, Tabel 4.69 | Terpenuhi kecuali skor mentah 0 (P-12); aturan penilaian perlu peninjauan psikolog |
+| 7 | Laporan hasil, grafik, PDF, dan Excel | BB-28, BB-29, BB-31, Gambar 4.31–4.36 | Terpenuhi |
+| 8 | Reset tes peserta | BB-30 | Belum terpenuhi (HTTP 500) |
+| 9 | Catatan dan rekomendasi psikolog | – | Belum diimplementasikan (usulan) |
+| 10 | Akses data hanya untuk pihak berwenang | BB-24, BB-39, BB-40, PT-01 | Belum terpenuhi |
+| 11 | *Hash* password, CSRF, regenerasi *session* | BB-12, BB-41, T-10 | Sebagian; *session* belum diregenerasi |
+| 12 | Integritas data | BB-42, BB-43, T-07 | Belum terpenuhi |
+| 13 | Waktu tes ditentukan server | T-08 | Belum terpenuhi |
+| 14 | Skor sesuai pedoman instrumen | P-01 s.d. P-13 | Perlu peninjauan psikolog |
+| 15 | Bahasa antarmuka konsisten | BB-13, T-11 | Sebagian |
+| 16 | Dokumentasi rancangan | Subbab 4.2 s.d. 4.4 | Terpenuhi |
+
+Sumber: Tabel 3.7, Tabel 3.8, dan hasil pengujian subbab 4.8.1 s.d. 4.8.5.
+
+Dari sembilan kebutuhan fungsional, enam terpenuhi (empat di antaranya dengan catatan), satu terpenuhi sebagian, satu belum terpenuhi, dan satu masih berupa usulan. Dari tujuh kebutuhan nonfungsional, satu terpenuhi, dua terpenuhi sebagian, tiga belum terpenuhi, dan satu memerlukan peninjauan psikolog. Pola ini menunjukkan bahwa fungsi pelaksanaan psikotes sudah tersedia, sedangkan kekurangan utamanya ada pada aspek keamanan dan kendali, sesuai pengelompokan aspek tes berbasis komputer oleh International Test Commission (2006).
+
+**B. Kelebihan sistem**
+
+Berdasarkan hasil implementasi dan pengujian, kelebihan sistem adalah sebagai berikut:
+
+1. **Penilaian otomatis yang konsisten.** Skor mentah, skor IQ berdasarkan norma usia, kualifikasi, serta skor *facet*, domain, dan skala dihitung oleh sistem dan sama dengan perhitungan independen untuk semua peserta sintetis, kecuali kasus skor mentah 0. Pekerjaan yang pada cara tertulis memerlukan sekitar 15 sampai 20 menit per peserta tidak lagi dikerjakan manual.
+2. **Waktu setiap part terkendali.** Waktu berakhir ditetapkan sekali dan tidak berubah saat halaman dimuat ulang (BB-35, BB-36), dan jawaban dikirim otomatis saat waktu habis.
+3. **Satu sumber data untuk web dan Android.** Registrasi web dan Android memakai layanan yang sama dan tersimpan di basis data yang sama (BB-12, BB-15, FL-03).
+4. **Laporan lengkap bagi penguji.** Laporan menyajikan tabel skor, grafik, PDF, dan Excel dari satu halaman.
+5. **Rancangan dan pengujian dapat ditelusuri dan diulang.** Diagram, rumus penilaian, dan kasus uji dirujuk ke kode, dan skrip pengujian terbukti dapat dijalankan ulang pada kode yang berubah (subbab 4.8.5).
+
+**C. Keterbatasan sistem**
+
+1. Pengendalian akses belum lengkap pada API laporan, yang juga mengirim *hash* password peserta (PT-01), pada penyimpanan jawaban pilihan ganda, dan pada pengubah status batch (T-01 s.d. T-03), serta pada beberapa rute lain yang belum diuji (T-14).
+2. Validasi batch dan integritas referensial belum dijaga (T-05 s.d. T-07).
+3. Waktu mulai tes masih diambil dari jam perangkat peserta (T-08).
+4. Skor mentah 0 dipetakan ke IQ yang salah (P-12), dan sebagian aturan penilaian serta asal tabel norma belum terdokumentasi (P-01 s.d. P-11, P-13).
+5. Penilaian dijalankan saat laporan dibuka, dan usia dihitung sampai tanggal laporan dibuka, bukan sampai tanggal tes (subbab 4.3.4).
+6. Catatan dan rekomendasi psikolog belum tersimpan di sistem.
+7. Aplikasi Android baru terhubung ke server pada fitur registrasi (T-13).
+
+**D. Kendala selama pengembangan dan penelitian**
+
+1. **Data produksi tidak dapat dipakai untuk pengujian.** Basis data situs talenta-muda.id memuat data peserta pelaksanaan 1 Juli 2026, sedangkan beberapa kasus uji mengubah data. Karena itu, pengujian dijalankan pada lingkungan lokal dengan data sintetis.
+2. **Rancangan tidak terdokumentasi sejak awal.** Diagram dan rancangan basis data dalam bab ini disusun ulang dari kode sumber dan riwayat Git, yang menunjukkan pengembangan bertahap per kelompok fitur.
+3. **Dokumen sumber instrumen tidak tersedia.** Identitas instrumen, asal tabel norma, dan pedoman skoring tidak tercantum di kode maupun dokumen proyek, sehingga ketepatan norma tidak dapat dinilai (BAB II subbab 2.2.4).
+4. **Perangkat Android fisik tidak dipakai.** Pengujian aplikasi Android dijalankan pada *build* web Flutter dengan ukuran layar ponsel.
+5. **Data sintetis tidak selalu memuat kasus batas.** Pada pengujian ulang, kasus skor mentah 0 harus dibuat secara eksplisit (subbab 4.8.5).
+
+**E. Hubungan hasil penelitian dengan tujuan penelitian**
+
+Tujuan pertama, yaitu menganalisis proses yang berjalan dan masalahnya, dijawab pada BAB III melalui perbandingan psikotes tertulis dengan aplikasi web serta daftar masalah pada subbab 3.3. Tujuan kedua, yaitu merancang dan membangun sistem web dan Android, dijawab pada subbab 4.1 sampai 4.7. Pada subbab tersebut, aplikasi web dan REST API terbangun lengkap, sedangkan aplikasi Android baru terhubung pada fitur registrasi. Tujuan ketiga, yaitu mengetahui hasil pengujian dan kesesuaian perhitungan, dijawab pada subbab 4.8, termasuk kasus yang tidak sesuai harapan dan batasan pengujiannya.
+
+**F. Batasan pengujian**
+
+Belum ada pengujian pada perangkat Android fisik, uji beban, uji penetrasi menyeluruh, maupun uji penerimaan pengguna. Beberapa fungsi pengelolaan juga belum diuji, misalnya ubah dan hapus data, penyusunan butir soal baru, dan pengaturan email. Rute yang tercatat pada temuan T-14 juga belum diuji. Pengujian tidak dijalankan langsung pada situs talenta-muda.id, sehingga kesamaan versi kode di situs dengan versi yang diuji perlu dipastikan.

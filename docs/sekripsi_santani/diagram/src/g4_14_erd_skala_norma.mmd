@@ -1,0 +1,43 @@
+erDiagram
+    direction LR
+    DETAIL_KUISONER ||..o{ DETAIL_KUISONER_FACETS : ""
+    FACETS ||..o{ DETAIL_KUISONER_FACETS : ""
+    DOMAINS ||..o{ DOMAIN_FACETS : ""
+    FACETS ||..o{ DOMAIN_FACETS : ""
+    DETAIL_KUISONER ||..o{ DETAIL_KUISONER_SEKALAS : ""
+    SEKALAS ||..o{ DETAIL_KUISONER_SEKALAS : ""
+    DETAIL_KUISONER {
+        bigint id PK
+        varchar kode FK
+        bigint jenis_jawaban_kuesioner_id FK
+    }
+    DETAIL_KUISONER_FACETS {
+        bigint id PK
+        bigint detail_kuisoner_id FK
+        varchar kode_facet FK
+    }
+    FACETS {
+        varchar code PK
+    }
+    DOMAINS {
+        bigint id PK
+    }
+    DOMAIN_FACETS {
+        bigint id PK
+        bigint domain_id FK
+        varchar kode_facet FK
+    }
+    DETAIL_KUISONER_SEKALAS {
+        bigint id PK
+        bigint detail_kuisoner_id FK
+        varchar kode_sekala FK
+    }
+    SEKALAS {
+        varchar kode PK
+    }
+    SKOR_KALENDERS {
+        bigint id PK
+    }
+    KLASIFIKASI_IQS {
+        bigint id PK
+    }

@@ -1,16 +1,5 @@
 # DAFTAR PUSTAKA
 
-Gaya penulisan: APA edisi ke-7, urut abjad nama penulis pertama.
-
-Keterangan pemeriksaan (bagian ini dihapus sebelum naskah dicetak):
-
-- Artikel jurnal penelitian terdahulu diperiksa pada laman resmi jurnal (judul, penulis, volume, nomor, halaman, DOI). Isinya dibaca **sebatas abstrak**. Sebelum sidang, unduh dan baca naskah lengkapnya.
-- Buku teks dan manual alat tes ditulis berdasarkan data terbitan yang umum dikenal dan **tidak dibaca ulang** dalam penyusunan naskah ini. Nomor halaman belum dicantumkan. Bila pembimbing meminta nomor halaman, cocokkan dengan buku fisik/elektronik yang dipakai.
-- Entri bertanda **[perlu dicek]** memiliki data yang belum dapat dipastikan. Keterangan masalahnya tertulis di bawah entri tersebut.
-- Pernyataan di naskah yang belum memiliki sumber ditandai **[kebutuhan referensi]**.
-
----
-
 American Educational Research Association, American Psychological Association, & National Council on Measurement in Education. (2014). *Standards for educational and psychological testing*. American Educational Research Association.
 
 Anastasi, A., & Urbina, S. (1997). *Psychological testing* (7th ed.). Prentice Hall.
@@ -19,8 +8,7 @@ Andriansyah, M. T., & Apriyanto, B. (2022). Implementasi sistem aplikasi psikote
 
 Butcher, J. N., Dahlstrom, W. G., Graham, J. R., Tellegen, A., & Kaemmer, B. (1989). *Minnesota Multiphasic Personality Inventory-2 (MMPI-2): Manual for administration and scoring*. University of Minnesota Press.
 
-Butcher, J. N., Graham, J. R., Williams, C. L., & Ben-Porath, Y. S. (1990). *Development and use of the MMPI-2 content scales*. University of Minnesota Press. **[perlu dicek]**
-> Atribusi skala isi TRT kepada Butcher dkk. (1990) ditemukan pada artikel lain yang mengutipnya. Judul dan penerbit belum dicocokkan dengan katalog penerbit.
+Butcher, J. N., Graham, J. R., Williams, C. L., & Ben-Porath, Y. S. (1990). *Development and use of the MMPI-2 content scales*. University of Minnesota Press.
 
 Cattell, R. B. (1940). A culture-free intelligence test. I. *Journal of Educational Psychology, 31*(3), 161–179. https://doi.org/10.1037/h0059043
 
@@ -34,8 +22,7 @@ Fielding, R. T. (2000). *Architectural styles and the design of network-based so
 
 Flutter. (n.d.). *Flutter documentation*. Diakses 7 Desember 2026, dari https://docs.flutter.dev
 
-Hanif, F., & Sumbawati, M. S. (2019). Rancang bangun sistem ujian online berbasis website dengan framework Laravel untuk siswa kelas XI SMK Negeri 2 Kota Mojokerto. *IT-Edu: Jurnal Information Technology and Education, 3*(3). https://doi.org/10.26740/it-edu.v3i3.27059 **[perlu dicek]**
-> Laman jurnal mencantumkan terbitan "2018" pada judul nomor, tetapi "Published 25-02-2019" dan sitasi (2019). Rentang halaman tidak tercantum.
+Hanif, F., & Sumbawati, M. S. (2019). Rancang bangun sistem ujian online berbasis website dengan framework Laravel untuk siswa kelas XI SMK Negeri 2 Kota Mojokerto. *IT-Edu: Jurnal Information Technology and Education, 3*(2), 98–106. https://ejournal.unesa.ac.id/index.php/it-edu/article/view/27059
 
 Himpunan Psikologi Indonesia. (2010). *Kode etik psikologi Indonesia*. Pengurus Pusat Himpunan Psikologi Indonesia.
 
@@ -43,11 +30,9 @@ International Organization for Standardization. (1985). *Information processing 
 
 International Organization for Standardization & International Electrotechnical Commission. (2011). *Systems and software engineering — Systems and software Quality Requirements and Evaluation (SQuaRE) — System and software quality models* (ISO/IEC 25010:2011). ISO.
 
-International Test Commission. (2006). International guidelines on computer-based and internet-delivered testing. *International Journal of Testing, 6*(2), 143–171. **[perlu dicek]**
-> Sumber sekunder menyebut halaman 143–172. DOI belum dipastikan. Cocokkan dengan laman Taylor & Francis.
+International Test Commission. (2006). International guidelines on computer-based and internet-delivered testing. *International Journal of Testing, 6*(2), 143–171. https://doi.org/10.1207/s15327574ijt0602_4
 
-Jogiyanto, H. M. (2005). *Analisis dan desain sistem informasi: Pendekatan terstruktur teori dan praktik aplikasi bisnis*. Andi. **[perlu dicek]**
-> Nomor edisi dan kota terbit perlu disesuaikan dengan buku yang dipakai.
+Jogiyanto, H. M. (2005). *Analisis & desain sistem informasi: Pendekatan terstruktur teori dan praktik aplikasi bisnis*. Andi.
 
 Kendall, K. E., & Kendall, J. E. (2019). *Systems analysis and design* (10th ed.). Pearson.
 
@@ -57,14 +42,13 @@ Laravel. (n.d.). *Laravel 10.x documentation*. Diakses 7 Desember 2026, dari htt
 
 Laudon, K. C., & Laudon, J. P. (2020). *Management information systems: Managing the digital firm* (16th ed.). Pearson.
 
-Lauterbach, D., Garcia, M., & Gloster, A. (2002). Psychometric properties and predictive validity of the Mt Scale of the MMPI-2. *Assessment, 9*(4), 390–400.
+Lauterbach, D., Garcia, M., & Gloster, A. (2002). Psychometric properties and predictive validity of the Mt Scale of the MMPI-2. *Assessment, 9*(4), 390–400. https://doi.org/10.1177/1073191102238197
 
 Likert, R. (1932). A technique for the measurement of attitudes. *Archives of Psychology, 22*(140), 1–55.
 
 Moshagen, M., Hilbig, B. E., & Zettler, I. (2018). The dark core of personality. *Psychological Review, 125*(5), 656–688. https://doi.org/10.1037/rev0000111
 
-Moshagen, M., Zettler, I., & Hilbig, B. E. (2020). Measuring the dark core of personality. *Psychological Assessment, 32*(2), 182–196. https://doi.org/10.1037/pas0000778 **[perlu dicek]**
-> Judul, penulis, jurnal, dan DOI sudah dipastikan. Isi naskah (12 sifat gelap, 184 butir awal, D70/D35/D16, Tabel 1) dibaca dari versi pranaskah di darkfactor.org/measuringD.pdf. Artikel terbit daring pada 2019. Volume, nomor, dan halaman cetak belum dipastikan.
+Moshagen, M., Zettler, I., & Hilbig, B. E. (2020). Measuring the dark core of personality. *Psychological Assessment, 32*(2), 182–196. https://doi.org/10.1037/pas0000778
 
 Mulyono, P., & Purnomo, S. (2024). Manajemen psikotes berbasis Android. *Switch: Jurnal Sains dan Teknologi Informasi, 2*(5), 33–39. https://doi.org/10.62951/switch.v2i5.181
 
@@ -90,20 +74,8 @@ Royce, W. W. (1970). Managing the development of large software systems. *Procee
 
 Sommerville, I. (2016). *Software engineering* (10th ed.). Pearson.
 
-Sugyanto, A., Dewantara, A. D., & Pabe, R. R. (2022). Implementasi aplikasi psikotes berbasis Android pada Lembaga Psikologi Terapan Widya Prasethya. *KOLONI, 1*(4), 859–868. https://doi.org/10.31004/koloni.v1i4.234 **[perlu dicek]**
-> Laman artikel hanya menyebut nama jurnal "KOLONI". Bila jurnal memiliki nama lengkap, tambahkan sesuai laman jurnal.
+Sugyanto, A., Dewantara, A. D., & Pabe, R. R. (2022). Implementasi aplikasi psikotes berbasis Android pada Lembaga Psikologi Terapan Widya Prasethya. *KOLONI, 1*(4), 859–868. https://koloni.or.id/index.php/koloni/article/view/234
 
 Wechsler, D. (2008). *Wechsler Adult Intelligence Scale—Fourth Edition (WAIS-IV)*. Pearson.
 
 Zefanya, K. P., Zakaria, H., Amsyah, R. R., & Shuja, A. (2025). Sistem perancangan informasi psikotes dan IQ berbasis web menggunakan Laravel dengan metode MVC untuk SMP PGRI 35 Serpong. *JRIIN: Jurnal Riset Informatika dan Inovasi, 3*(3), 589–597. https://www.jurnalmahasiswa.com/index.php/jriin/article/view/2557
-
----
-
-## Pernyataan yang masih memerlukan referensi
-
-| Lokasi | Pernyataan | Keterangan |
-|---|---|---|
-| BAB III 3.5 | Teknik elisitasi kebutuhan tiga tahap dengan klasifikasi MDI (*Mandatory, Desirable, Inessential*) dan TOE (*Technical, Operational, Economic*) | Sudah ditangani di BAB II 2.1.6: tahapan dirujuk ke empat kegiatan elisitasi Sommerville (2016) dan penilaian TOE ke tiga aspek kelayakan Kendall dan Kendall (2019). Kategori MDI disebut sebagai kriteria penelitian ini, bukan teori dari sumber tertentu. Bila program studi memakai buku metodologi tertentu untuk MDI, tambahkan sitasinya |
-| BAB II 2.2.4, BAB IV 4.3.4 | Tabel norma CFIT dan kategori kualifikasi IQ yang dipakai aplikasi (asal, tahun, populasi) | Tidak dapat dirujuk karena tidak ada dokumen sumbernya. BAB II 2.2.4 menyatakannya sebagai batasan penelitian. Istilah "Mentally Defective" sudah tidak lazim dipakai |
-
-Pernyataan yang sudah memperoleh sumber terverifikasi pada 8 Desember 2026: nama dan jumlah butir 12 skala Part 5.2 (Moshagen dkk., 2020, Tabel 1) dan skala komponen TRT1/TRT2 MMPI-2 (Pearson, 2019).
