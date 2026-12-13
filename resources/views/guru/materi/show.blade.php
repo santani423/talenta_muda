@@ -8,7 +8,6 @@
     }
 </style>
     <!--  BEGIN CONTENT AREA  -->
-<meta name="csrf-token" content="{{ csrf_token() }}">
 <div id="content" class="main-content">
     <div class="layout-px-spacing">
         <div class="row layout-top-spacing">

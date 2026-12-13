@@ -8,7 +8,6 @@
     }
 </style>
     <!--  BEGIN CONTENT AREA  -->
-<meta name="csrf-token" content="{{ csrf_token() }}">
 <div id="content" class="main-content">
     <div class="layout-px-spacing">
         <div class="row layout-top-spacing">
@@ -135,7 +134,7 @@
                             </tr>
                         </table>
                         {{-- cek apakah ada catatan guru --}}
-                        {!! ($tugas_siswa->catatan_guru === null) ? '<p>Tidak ada</p>' : '<p>'. $tugas_siswa->catatan_guru .'</p>' !!}
+                        <p>{!! $tugas_siswa->catatan_guru === null ? 'Tidak ada' : nl2br(e($tugas_siswa->catatan_guru)) !!}</p>
                         <hr>
                         <p style="">
                             {{ $tugas_siswa->teks }}
@@ -295,7 +294,7 @@
         $('.file-content').html(html);
 
     });
-    $(".hapus-file").on("click",function(){const a=$(this);var t=$(this).data("src");swal({title:"yakin di hapus?",text:"file tidak bisa dikembalikan!",type:"warning",showCancelButton:!0,cancelButtonText:"tidak",confirmButtonText:"ya, hapus",padding:"2em"}).then(function(e){e.value&&$.ajax({headers:{"X-CSRF-TOKEN":"{{ csrf_token() }}"},data:{src:t},type:"post",url:"{{ url('/summernote/delete_file') }}",cache:!1,success:function(e){a.remove(),location.reload()}})})});var oneUpload=new FileUploadWithPreview("fileSiswa");
+    $(".hapus-file").on("click",function(){const a=$(this);var t=$(this).data("src");swal({title:"yakin di hapus?",text:"file tidak bisa dikembalikan!",type:"warning",showCancelButton:!0,cancelButtonText:"tidak",confirmButtonText:"ya, hapus",padding:"2em"}).then(function(e){e.value&&$.ajax({headers:{"X-CSRF-TOKEN":"{{ csrf_token() }}"},data:{src:t},type:"post",url:"{{ url('/summernote/delete_file') }}",cache:!1,success:function(e){a.remove(),location.reload()}})})});if(document.querySelector('[data-upload-id="fileSiswa"]')){var oneUpload=new FileUploadWithPreview("fileSiswa");}
 </script>
 
 

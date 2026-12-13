@@ -1,8 +1,6 @@
 # BAB II
 # LANDASAN TEORI
 
-> Catatan penyusunan (hapus sebelum dicetak): sitasi buku teks belum diberi nomor halaman karena buku tidak dibaca ulang dalam penyusunan naskah ini. Bila program studi mewajibkan nomor halaman, cocokkan setiap parafrase dengan buku yang dipakai. Pernyataan bertanda **[kebutuhan referensi]** belum memiliki sumber yang terverifikasi.
-
 ## 2.1 Teori-Teori Dasar atau Umum
 
 ### 2.1.1 Konsep Sistem
@@ -35,16 +33,21 @@ SDLC dan model *Waterfall* telah diuraikan pada BAB I subbab 1.6.3. Model *Water
 
 Sommerville (2016) membagi kebutuhan perangkat lunak menjadi dua jenis. Kebutuhan fungsional menyatakan layanan yang harus disediakan sistem dan reaksi sistem terhadap masukan tertentu. Kebutuhan nonfungsional menyatakan batasan pada layanan atau fungsi sistem, misalnya keandalan, keamanan, waktu respons, dan standar yang harus dipenuhi. Karakteristik kebutuhan nonfungsional dapat merujuk pada model kualitas ISO/IEC 25010, yang memuat kesesuaian fungsional, efisiensi kinerja, kompatibilitas, kebergunaan, keandalan, keamanan, kemudahan pemeliharaan, dan portabilitas (International Organization for Standardization & International Electrotechnical Commission, 2011).
 
-Elisitasi adalah kegiatan menggali kebutuhan dari *stakeholder* (Sommerville, 2016). Dalam skripsi sistem informasi, elisitasi sering disusun dalam tiga tahap. Tahap I mendaftar semua kebutuhan. Tahap II mengklasifikasikannya dengan metode MDI (*Mandatory, Desirable, Inessential*). Tahap III menilainya dengan metode TOE (*Technical, Operational, Economic*) pada skala *High, Middle, Low*. Hasilnya dirangkum dalam *final draft* elisitasi. **[kebutuhan referensi: sumber primer teknik elisitasi tiga tahap dengan MDI dan TOE]**
+Elisitasi adalah kegiatan menggali kebutuhan dari *stakeholder*. Sommerville (2016) menguraikan proses elisitasi dan analisis kebutuhan dalam empat kegiatan, yaitu penemuan kebutuhan, klasifikasi dan pengorganisasian kebutuhan, penentuan prioritas dan negosiasi kebutuhan, serta pendokumentasian kebutuhan. Dalam penelitian ini, keempat kegiatan tersebut dijalankan dalam tiga tahap elisitasi dan satu *final draft* sebagai berikut:
+
+1. **Tahap I** mendaftar semua kebutuhan yang ditemukan dari observasi, wawancara, dan studi dokumentasi. Tahap ini merupakan kegiatan penemuan kebutuhan.
+2. **Tahap II** mengklasifikasikan setiap kebutuhan ke dalam tiga kategori, yaitu *Mandatory* (M), *Desirable* (D), dan *Inessential* (I). Kriteria setiap kategori diuraikan pada BAB III subbab 3.5.2.
+3. **Tahap III** menilai kebutuhan berkategori M dan D dari sisi teknis (*Technical*), operasional (*Operational*), dan ekonomis (*Economic*) dengan skala *High*, *Middle*, dan *Low*. Ketiga sisi penilaian ini merujuk pada tiga aspek kelayakan sistem menurut Kendall dan Kendall (2019), yaitu kelayakan teknis, kelayakan ekonomis, dan kelayakan operasional. Hasil penilaian dipakai untuk menentukan prioritas kebutuhan.
+4. ***Final draft*** memuat kebutuhan yang disepakati untuk dipenuhi sistem. Tahap ini merupakan kegiatan pendokumentasian kebutuhan.
 
 ### 2.1.7 *Unified Modeling Language* (UML)
 
 UML adalah bahasa pemodelan visual yang dipakai untuk menspesifikasikan, memvisualisasikan, membangun, dan mendokumentasikan artefak sistem perangkat lunak (Object Management Group, 2017). Rosa dan Shalahuddin (2018) mengelompokkan diagram UML menjadi diagram struktur dan diagram perilaku. Penelitian ini memakai empat diagram berikut.
 
-1. **Use case diagram** menggambarkan fungsi yang disediakan sistem bagi aktor. Aktor adalah pengguna atau sistem lain yang berinteraksi dengan sistem (Object Management Group, 2017).
-2. **Activity diagram** menggambarkan aliran aktivitas dalam suatu proses, termasuk percabangan keputusan dan pembagian tanggung jawab antaraktor (Object Management Group, 2017; Rosa & Shalahuddin, 2018).
-3. **Sequence diagram** menggambarkan interaksi antarobjek dalam urutan waktu, berupa pesan yang dikirim antara objek yang terlibat (Object Management Group, 2017).
-4. **Class diagram** menggambarkan struktur sistem dalam bentuk kelas, atribut, operasi, dan hubungan antarkelas (Object Management Group, 2017).
+1. ***Use case diagram*** menggambarkan fungsi yang disediakan sistem bagi aktor. Aktor adalah pengguna atau sistem lain yang berinteraksi dengan sistem (Object Management Group, 2017).
+2. ***Activity diagram*** menggambarkan aliran aktivitas dalam suatu proses, termasuk percabangan keputusan dan pembagian tanggung jawab antaraktor (Object Management Group, 2017; Rosa & Shalahuddin, 2018).
+3. ***Sequence diagram*** menggambarkan interaksi antarobjek dalam urutan waktu, berupa pesan yang dikirim antara objek yang terlibat (Object Management Group, 2017).
+4. ***Class diagram*** menggambarkan struktur sistem dalam bentuk kelas, atribut, operasi, dan hubungan antarkelas (Object Management Group, 2017).
 
 Simbol yang dipakai pada setiap diagram dicantumkan pada Daftar Simbol.
 
@@ -56,7 +59,7 @@ Simbol yang dipakai pada setiap diagram dicantumkan pada Daftar Simbol.
 
 Basis data adalah kumpulan data yang saling berhubungan dan disimpan secara terorganisasi agar dapat diakses dan dikelola dengan efisien (Laudon & Laudon, 2020). Chen (1976) memperkenalkan model entitas-relasi, yang memodelkan data sebagai entitas, atribut, dan relasi antarentitas. Model ini digambarkan dengan *Entity Relationship Diagram* (ERD).
 
-Pada basis data relasional, hubungan antartabel dapat dijaga oleh *foreign key constraint*. Dengan batasan ini, sistem basis data menolak data anak yang merujuk ke data induk yang tidak ada (Oracle Corporation, n.d.-a). Bila batasan ini tidak dibuat, hubungan hanya bersifat logis dan konsistensi data harus dijaga oleh aplikasi. Hal ini relevan dengan temuan pada BAB IV subbab 4.8.
+Pada basis data relasional, hubungan antartabel dapat dijaga oleh *foreign key constraint*. Dengan batasan ini, sistem basis data menolak data anak yang merujuk ke data induk yang tidak ada (Oracle Corporation, n.d.-a). Bila batasan ini tidak dibuat, hubungan hanya bersifat logis dan konsistensi data harus dijaga oleh aplikasi. Hal ini relevan dengan temuan T-07 pada penelitian ini (BAB III subbab 3.3).
 
 ### 2.1.10 Pengujian Perangkat Lunak dan *Black Box Testing*
 
@@ -93,13 +96,15 @@ Aplikasi dalam penelitian ini mengubah skor mentah CFIT menjadi skor IQ dengan t
 
 Cattell (1940) mengembangkan tes kecerdasan yang berupaya mengurangi pengaruh bahasa dan latar belakang budaya dengan memakai butir bergambar nonverbal. Tes ini kemudian dikenal sebagai *Culture Fair Intelligence Test* dan tersedia dalam beberapa skala menurut tingkat usia dan kemampuan (Cattell & Cattell, 1973). Skala 3 terdiri atas empat subtes: *Series* (melanjutkan deret gambar), *Classifications* (menemukan gambar yang berbeda), *Matrices* (melengkapi matriks), dan *Conditions* (menemukan gambar yang memenuhi syarat yang sama dengan contoh).
 
-Part 1.1 sampai Part 1.4 dalam aplikasi berisi 13, 14, 13, dan 10 butir bergambar. Part 1.2 meminta dua jawaban. Struktur ini sesuai dengan susunan subtes CFIT Skala 3. Namun, kode sumber tidak menyebut nama instrumen. Asal tabel norma dan batas kualifikasi IQ yang dipakai aplikasi juga belum diketahui. **[kebutuhan referensi: tabel norma CFIT dan kategori kualifikasi IQ yang dipakai pemilik instrumen]**
+Part 1.1 sampai Part 1.4 dalam aplikasi berisi 13, 14, 13, dan 10 butir bergambar. Part 1.2 meminta dua jawaban. Struktur ini sesuai dengan susunan subtes CFIT Skala 3, walaupun kode sumber tidak menyebut nama instrumennya. Aplikasi menjumlahkan skor keempat part menjadi skor mentah, lalu mengubahnya menjadi skor IQ dengan tabel norma per kelompok usia yang tersimpan di basis data.
+
+Kode sumber dan dokumen aplikasi tidak mencantumkan asal tabel norma maupun batas kualifikasi IQ yang dipakai. Karena itu, penelitian ini tidak menilai ketepatan norma tersebut terhadap pedoman instrumen. Pengujian hanya memeriksa apakah aplikasi menerapkan tabel yang tersimpan secara benar (BAB IV subbab 4.8.4). Penetapan norma yang sah tetap menjadi wewenang pemilik instrumen dan psikolog (Himpunan Psikologi Indonesia, 2010).
 
 ### 2.2.5 Subtes Skala Kecerdasan Wechsler
 
 *Wechsler Adult Intelligence Scale–Fourth Edition* (WAIS-IV) memuat, antara lain, subtes *Similarities* (mencari kesamaan konsep), *Arithmetic* (soal hitungan lisan), dan *Matrix Reasoning* (melengkapi pola matriks) (Wechsler, 2008). Pada subtes *Similarities*, jawaban dinilai 2, 1, atau 0 menurut ketepatan konsepnya.
 
-Kolom laporan aplikasi memakai label SIM, ARTH, dan MR, dan Part 4 memakai kunci bernilai 2/1/0. Kemiripan ini menunjukkan bahwa Part 2–4 kemungkinan meniru subtes tersebut. Dugaan ini **perlu diverifikasi** dengan pemilik soal, termasuk izin penggunaannya, karena WAIS-IV adalah instrumen berlisensi.
+Kolom laporan aplikasi memakai label SIM, ARTH, dan MR, dan Part 4 memakai kunci bernilai 2, 1, atau 0. Kemiripan ini menunjukkan bahwa Part 2 sampai Part 4 kemungkinan disusun dengan meniru subtes tersebut. Kode sumber tidak menyebut nama instrumennya, sehingga asal butir tidak dapat dipastikan dalam penelitian ini. Karena WAIS-IV adalah instrumen berlisensi, asal butir dan izin penggunaannya perlu dipastikan kepada pemilik soal (lihat saran pada BAB V).
 
 ### 2.2.6 Model Lima Faktor dan NEO PI-R
 
@@ -121,9 +126,33 @@ NEO PI-R adalah instrumen berlisensi. Izin penggunaan butirnya dalam aplikasi pe
 
 ### 2.2.7 *Dark Factor of Personality*
 
-Moshagen dkk. (2018) mengajukan konsep *Dark Factor of Personality* (D), yaitu kecenderungan umum untuk mengutamakan keuntungan diri sendiri dengan mengabaikan, menerima, atau bahkan menimbulkan kerugian bagi orang lain, disertai keyakinan yang membenarkan perilaku tersebut. Dalam empat studi dengan lebih dari 2.500 partisipan, mereka menunjukkan bahwa sifat-sifat gelap seperti egoisme, *Machiavellianism*, *moral disengagement*, narsisme, *psychological entitlement*, psikopati, sadisme, *self-interest*, dan *spitefulness* berbagi inti yang sama. Moshagen dkk. (2020) kemudian menyusun perangkat butir untuk mengukur D secara langsung dengan panjang 70, 35, dan 16 butir. Ketiganya memiliki konsistensi internal yang tinggi dan mengukur satu faktor.
+Moshagen dkk. (2018) mengajukan konsep *Dark Factor of Personality* (D), yaitu kecenderungan umum untuk mengutamakan keuntungan diri sendiri dengan mengabaikan, menerima, atau bahkan menimbulkan kerugian bagi orang lain, disertai keyakinan yang membenarkan perilaku tersebut. Dalam empat studi dengan lebih dari 2.500 partisipan, mereka menunjukkan bahwa sifat-sifat gelap seperti egoisme, *Machiavellianism*, *moral disengagement*, narsisme, *psychological entitlement*, psikopati, sadisme, *self-interest*, dan *spitefulness* berbagi inti yang sama.
 
-Part 5.2 aplikasi berisi 70 butir yang dibagi ke 12 skala. Delapan nama skala sesuai dengan sifat-sifat yang dibahas Moshagen dkk. (2018). Empat lainnya, yaitu *Crudelia*, *Frustalia*, *Greed*, dan *Self-Centeredness*, belum ditemukan pada sumber yang diperiksa. **[kebutuhan referensi: asal empat nama skala tersebut]** Perbedaan penting lain: Moshagen dkk. (2020) merancang perangkat 70 butir untuk menghasilkan **satu** skor D, sedangkan aplikasi melaporkan skor rata-rata per skala.
+Moshagen dkk. (2020) kemudian menyusun perangkat butir untuk mengukur D secara langsung dengan panjang 70, 35, dan 16 butir (D70, D35, dan D16). Butirnya dipilih dari 184 butir yang berasal dari alat ukur 12 sifat gelap. Delapan sifat diambil dari Moshagen dkk. (2018), yaitu semua sifat di atas kecuali *self-interest*. Empat sifat lainnya adalah *Amoralism-Crudelia*, *Amoralism-Frustralia*, *Greed*, dan *Self-Centeredness*. *Crudelia* dan *Frustralia* adalah dua komponen konsep amoralitas dari Knežević (2003, dalam Moshagen dkk., 2020): *Crudelia* adalah amoralitas yang melibatkan kekejaman, sedangkan *Frustralia* adalah amoralitas yang disebabkan oleh frustrasi. Butir dipilih berdasarkan kemampuannya mengukur D, dan ketiga perangkat butir terbukti memiliki konsistensi internal yang tinggi serta mengukur satu faktor (Moshagen dkk., 2020).
+
+Part 5.2 aplikasi berisi 70 butir dengan lima pilihan jawaban yang dibagi ke 12 skala. Nama skala dan jumlah butir setiap skala sama dengan rincian D70 pada Moshagen dkk. (2020), seperti ditunjukkan pada Tabel 2.2.
+
+**Tabel 2.2 Sebaran Butir Part 5.2 Dibandingkan dengan D70**
+
+| Skala di aplikasi | Sifat gelap pada D70 | Jumlah butir di aplikasi | Jumlah butir pada D70 |
+|---|---|---|---|
+| Crudelia | *Amoralism-Crudelia* | 7 | 7 |
+| Frustalia | *Amoralism-Frustralia* | 6 | 6 |
+| Egoism | *Egoism* | 5 | 5 |
+| Greed | *Greed* | 4 | 4 |
+| Machiavellianism | *Machiavellianism* | 7 | 7 |
+| Moral Disengagement | *Moral Disengagement* | 5 | 5 |
+| Narcissism | *Narcissism* | 6 | 6 |
+| Psychological Entitlement | *Psychological Entitlement* | 5 | 5 |
+| Psychopathy | *Psychopathy* | 7 | 7 |
+| Sadism | *Sadism* | 8 | 8 |
+| Self Centeredness | *Self-Centeredness* | 4 | 4 |
+| Spitefulness | *Spitefulness* | 6 | 6 |
+| **Jumlah** | | **70** | **70** |
+
+Sumber: `database/seeders/Part5_2Seeder.php`; Moshagen dkk. (2020, Tabel 1). Nama skala di aplikasi ditulis sesuai basis data.
+
+Kesamaan tersebut menunjukkan bahwa Part 5.2 disusun mengikuti D70. Perbedaannya ada pada cara pelaporan. Moshagen dkk. (2020) merancang D70 untuk menghasilkan **satu** skor D, sedangkan aplikasi melaporkan skor rata-rata per skala yang masing-masing hanya terdiri atas 4 sampai 8 butir. Selain itu, arah butir (positif atau negatif) yang tersimpan di basis data belum dipakai dalam perhitungan skor (temuan P-01, BAB IV subbab 4.3.4).
 
 ### 2.2.8 Skala pada MMPI-2
 
@@ -131,7 +160,7 @@ Part 5.2 aplikasi berisi 70 butir yang dibagi ke 12 skala. Delapan nama skala se
 
 1. **L** (*Lie*), skala validitas untuk mendeteksi kecenderungan menampilkan diri secara berlebihan baik (Butcher dkk., 1989).
 2. **Mt** (*College Maladjustment*), skala tambahan berisi 41 butir pada MMPI-2 untuk mengidentifikasi mahasiswa dengan masalah penyesuaian (Lauterbach dkk., 2002). Aplikasi memuat 40 butir untuk skala ini.
-3. **TRT** (*Negative Treatment Indicators*), skala isi tentang sikap negatif terhadap penanganan (Butcher dkk., 1990), dengan komponen TRT1 (*Low Motivation*) dan TRT2 (*Inability to Disclose*). **[kebutuhan referensi: manual skala komponen isi MMPI-2]**
+3. **TRT** (*Negative Treatment Indicators*), skala isi tentang sikap negatif terhadap penanganan (Butcher dkk., 1990). Skala ini memiliki dua skala komponen isi, yaitu TRT1 (*Low Motivation*) dan TRT2 (*Inability to Disclose*) (Pearson, 2019).
 
 Skor skala MMPI-2 ditafsirkan dalam bentuk skor T terhadap norma (Butcher dkk., 1989). MMPI-2 juga merupakan instrumen berlisensi.
 
@@ -161,9 +190,9 @@ MySQL adalah sistem manajemen basis data relasional. Bila sebuah nilai string di
 
 ### 2.2.14 Keamanan Aplikasi Web
 
-OWASP Top 10:2021 adalah daftar sepuluh kategori risiko keamanan aplikasi web yang paling kritis (OWASP Foundation, 2021). Kategori yang terkait dengan temuan penelitian ini ditunjukkan pada Tabel 2.2.
+OWASP Top 10:2021 adalah daftar sepuluh kategori risiko keamanan aplikasi web yang paling kritis (OWASP Foundation, 2021). Kategori yang terkait dengan temuan penelitian ini ditunjukkan pada Tabel 2.3.
 
-**Tabel 2.2 Kategori OWASP Top 10:2021 yang Terkait dengan Penelitian**
+**Tabel 2.3 Kategori OWASP Top 10:2021 yang Terkait dengan Penelitian**
 
 | Kategori | Pengertian singkat | Temuan terkait |
 |---|---|---|
@@ -171,11 +200,11 @@ OWASP Top 10:2021 adalah daftar sepuluh kategori risiko keamanan aplikasi web ya
 | A04:2021 *Insecure Design* | Kelemahan yang berasal dari rancangan, bukan dari kesalahan implementasi | T-05, T-08, T-15 |
 | A07:2021 *Identification and Authentication Failures* | Kelemahan autentikasi dan pengelolaan *session*, termasuk *session fixation* | T-10 |
 
-Sumber: OWASP Foundation (2021); pemetaan temuan oleh penyusun. Temuan T-04, T-06, dan T-12 merupakan cacat fungsional dan tidak dipetakan ke kategori keamanan.
+Sumber: OWASP Foundation (2021); pemetaan temuan oleh penyusun. Uraian temuan terdapat pada BAB III subbab 3.3 dan BAB IV subbab 4.8. Temuan T-04, T-06, T-07, T-11, T-12, dan T-13 merupakan cacat fungsional atau fitur yang belum selesai sehingga tidak dipetakan ke kategori keamanan.
 
 ### 2.2.15 Penelitian Terdahulu
 
-Penelitian terdahulu berikut diperiksa pada laman jurnal masing-masing. Uraian di bawah disusun dari abstrak.
+Penelitian terdahulu berikut ditelusuri melalui laman jurnal masing-masing, dan uraiannya disusun berdasarkan abstrak artikel.
 
 1. **Andriansyah dan Apriyanto (2022)** membangun aplikasi psikotes daring berbasis web untuk pembuatan SIM di PT Patih Samudra Perkasa dengan PHP dan MySQL serta model *Waterfall*. Sebelumnya, tes dilakukan dengan formulir daring umum. Abstraknya menyatakan harapan bahwa aplikasi mempermudah pelaksanaan tes, mempercepat penyampaian hasil, dan mencegah kecurangan, tetapi tidak melaporkan hasil pengujian.
 2. **Zefanya dkk. (2025)** merancang sistem psikotes dan tes IQ berbasis web dengan Laravel dan arsitektur MVC untuk SMP PGRI 35 Serpong dengan model *Waterfall*. Abstraknya menyatakan bahwa sistem membuat asesmen psikologi lebih efektif dan efisien, tanpa data pengujian.
@@ -186,23 +215,23 @@ Penelitian terdahulu berikut diperiksa pada laman jurnal masing-masing. Uraian d
 
 ### 2.2.16 Landasan Variabel Penelitian
 
-Penelitian ini tidak menguji hipotesis statistik. Aspek yang diamati dan indikatornya ditunjukkan pada Tabel 2.3.
+Penelitian ini tidak menguji hipotesis statistik. Aspek yang diamati dan indikatornya ditunjukkan pada Tabel 2.4.
 
-**Tabel 2.3 Aspek yang Diamati dan Indikatornya**
+**Tabel 2.4 Aspek yang Diamati dan Indikatornya**
 
 | No | Aspek | Indikator | Teknik |
 |---|---|---|---|
 | 1 | Proses psikotes yang berjalan | Alur kegiatan, pihak yang terlibat, dan masalah | Observasi, wawancara, studi dokumentasi |
-| 2 | Kebutuhan pengguna | Daftar kebutuhan fungsional dan nonfungsional beserta prioritasnya | Elisitasi Tahap I–III |
+| 2 | Kebutuhan pengguna | Daftar kebutuhan fungsional dan nonfungsional beserta prioritasnya | Elisitasi Tahap I–III (Sommerville, 2016; Kendall & Kendall, 2019) |
 | 3 | Kesesuaian fungsional | Jumlah kasus uji yang hasilnya sesuai dan tidak sesuai harapan, termasuk kasus negatif | *Black box testing* (Myers dkk., 2011) |
 | 4 | Ketepatan perhitungan | Kesamaan skor aplikasi dengan skor hasil perhitungan independen dari data mentah | Verifikasi perhitungan dengan data sintetis |
 | 5 | Kesesuaian dengan teori instrumen | Kesesuaian struktur dan rumus dengan sumber instrumen | Studi pustaka; hal yang belum sesuai dicatat sebagai temuan |
 
 ## 2.3 *Literature Review*
 
-Ringkasan penelitian terdahulu dan relevansinya dengan penelitian ini disajikan pada Tabel 2.4.
+Ringkasan penelitian terdahulu dan relevansinya dengan penelitian ini disajikan pada Tabel 2.5.
 
-**Tabel 2.4 *Literature Review***
+**Tabel 2.5 *Literature Review***
 
 | No | Penulis (tahun) | Judul | Metode dan teknologi | Temuan (menurut abstrak) | Relevansi dengan penelitian ini |
 |---|---|---|---|---|---|

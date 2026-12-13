@@ -2,7 +2,6 @@
 @section('content')
     @include('template.navbar.guru')
 
-    <meta name="csrf-token" content="{{ csrf_token() }}">
     <div id="content" class="main-content">
         <div class="layout-px-spacing">
             @if ($kelas->status == 'aktif')

@@ -11,7 +11,6 @@
             display: none;
         }
     </style>
-    <meta name="csrf-token" content="{{ csrf_token() }}">
     <div id="content" class="main-content">
         <div class="layout-px-spacing">
             <div class="row layout-top-spacing">
@@ -62,7 +61,7 @@
                                     <div class="text-danger">{{ $message }}</div>
                                 @enderror
                                 <textarea class="form-control summernote" name="teks" id="teks" cols="30" rows="5" wrap="hard">
-                                   {!! old('teks') !!}
+                                   {{ old('teks') }}
                                 </textarea>
                             </div>
                             <div class="form-group">

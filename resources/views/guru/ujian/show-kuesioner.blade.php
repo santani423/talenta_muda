@@ -10,7 +10,6 @@
         }
     </style>
 
-    <meta name="csrf-token" content="{{ csrf_token() }}">
     <!--  BEGIN CONTENT AREA  -->
     <div id="content" class="main-content">
         <div class="layout-px-spacing">
@@ -71,8 +70,7 @@
                                                                                     <div class="row">
                                                                                         @foreach ($ku['detail_jawaban_kuisoner'] as $djk)
                                                                                             <div class="col-md-2 mr-2">
-                                                                                                @if($djk['kode'] == $ku['kode'])  {{$ku['kode']}}   @endif
-                                                                                                </div>
+                                                                                                @if ($djk['kode'] == $ku['kode']) {{ $ku['kode'] }} @endif
                                                                                             </div>
                                                                                         @endforeach
                                                                                     </div>

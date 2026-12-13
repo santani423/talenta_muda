@@ -5,6 +5,7 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, shrink-to-fit=no">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title> Talenta Muda | {{ $title }}</title>
     <link rel="icon" type="image/x-icon" href="{{ url('/assets/img') }}/cbt-malela.png" />
     <link href="{{ url('/assets/cbt-malela') }}/assets/css/loader.css" rel="stylesheet" type="text/css" />
@@ -74,11 +75,11 @@
        
 
         <!-- Content -->
-        @yield('content');
+        @yield('content')
         
     </div>
     <!-- END MAIN CONTAINER -->
-    @yield('script');
+    @yield('script')
     <script>
         $(".logout").on("click",function(t){t.preventDefault();var n=$(this).attr("href");swal({title:"yakin logout?",text:"anda harus login ulang untuk masuk ke aplikasi!",type:"warning",showCancelButton:!0,cancelButtonText:"tidak",confirmButtonText:"ya, logout",padding:"2em"}).then(function(t){t.value&&(document.location.href=n)}),$("#swal2-container").css("z-index","9999")}),feather.replace();
     </script>

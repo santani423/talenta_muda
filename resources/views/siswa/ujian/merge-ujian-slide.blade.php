@@ -1,7 +1,6 @@
 @extends('template.mainUjian')
 @section('content')
 
-    <meta name="csrf-token" content="{{ csrf_token() }}">
     <!--  BEGIN CONTENT AREA  -->
     <div class="row layout-top-spacing">
         <div class="col-12 layout-spacing"> <!-- Ubah menjadi col-12 agar card mengambil seluruh lebar layar -->

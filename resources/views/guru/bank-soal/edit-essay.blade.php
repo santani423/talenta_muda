@@ -2,7 +2,6 @@
 @section('content')
     @include('template.navbar.guru')
 
-    <meta name="csrf-token" content="{{ csrf_token() }}">
     <!--  BEGIN CONTENT AREA  -->
     <div id="content" class="main-content">
         <a href="javascript:void(0);" class="btn btn-primary tambah-essay" style="position: fixed; right: -10px; top: 50%; z-index: 9999;">Tambah Soal</a>

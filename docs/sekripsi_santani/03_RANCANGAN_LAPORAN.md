@@ -63,7 +63,7 @@ Mengikuti pola referensi (tiga pertanyaan, butir terakhir tentang pengujian):
 
 **Manfaat:**
 
-- Bagi instansi: gambaran kondisi sistem, daftar temuan yang perlu diperbaiki sebelum dipakai lebih luas, dan dokumentasi rancangan.
+- Bagi instansi: gambaran kondisi sistem, daftar temuan yang perlu diperbaiki sebelum pelaksanaan psikotes berikutnya, dan dokumentasi rancangan.
 - Bagi penyusun: penerapan rekayasa perangkat lunak pada sistem nyata.
 - Bagi akademik: contoh pendokumentasian algoritma penilaian tes yang dapat ditelusuri ke kode, beserta pengujian negatif.
 
@@ -90,7 +90,7 @@ Penelitian terapan dengan pendekatan rekayasa perangkat lunak. Data dianalisis s
 
 | Metode | Status | Sumber data |
 |---|---|---|
-| Observasi | **Belum ada data**. Tempat penyusun mencatat hasil observasi disediakan di BAB III dan Lampiran | Proses psikotes di instansi |
+| Observasi | **Sudah dilakukan** pada pelaksanaan psikotes 1 Juli 2026 melalui situs talenta-muda.id. Rincian (jumlah peserta, pembagian peran, pengawasan, kendala) masih perlu dituliskan di BAB III 3.2 dan 3.3 | Proses psikotes di instansi |
 | Wawancara | **Belum ada data**. Templat pertanyaan disediakan di Lampiran | Pengelola/psikolog instansi |
 | Studi dokumentasi | **Sudah dilakukan** | Kode sumber, migrasi, *seeder*, riwayat Git, `docs/metode-penilaian-psikotes.md` |
 | Studi pustaka | **Sudah dilakukan** | Buku, jurnal, dan dokumentasi resmi pada `DAFTAR_PUSTAKA.md` |
@@ -118,9 +118,10 @@ Catatan kejujuran metodologis: riwayat Git (175 *commit*, Februari 2025 s.d. Des
 ## 9. Asumsi yang perlu dikonfirmasi penyusun atau pembimbing
 
 1. **Objek penelitian.** Sudah dikonfirmasi penyusun: instansi objek penelitian adalah Talenta Muda, sama dengan nama sistem. Jenis instansi tidak dicantumkan. Sasaran peserta adalah calon peserta pelatihan Talenta Muda.
-2. **Sistem yang berjalan (BAB III).** Naskah menganggap sistem yang berjalan adalah **aplikasi web Talenta Muda versi saat ini**, karena hanya sistem itu yang dapat dibuktikan dari kode dan uji. Bila instansi sebenarnya masih menjalankan psikotes dengan kertas, BAB III 3.2 perlu ditulis ulang dari hasil observasi, dan aplikasi web dipindahkan ke BAB IV sebagai sistem usulan.
+2. **Sistem yang berjalan (BAB III).** Sudah dikonfirmasi penyusun: aplikasi web Talenta Muda dipasang pada situs talenta-muda.id dan dipakai untuk pelaksanaan psikotes pada 1 Juli 2026. Karena itu, BAB III 3.2 tetap memakai aplikasi web sebagai sistem yang berjalan. Cara tertulis sebelum ada aplikasi diuraikan di BAB I 1.1 sebagai latar belakang.
 3. **Metode pengembangan.** *Waterfall* dipilih untuk mengikuti referensi. Lihat catatan bagian 7.3.
 4. **Instrumen tes.** Dugaan nama instrumen (CFIT, NEO PI-R, D70, skala MMPI-2) berasal dari struktur data, bukan dari dokumen resmi. Konfirmasi dengan pemilik soal/psikolog, termasuk izin penggunaan.
-5. **Data penelitian.** Semua data uji bersifat sintetis. Bila skripsi memerlukan data peserta nyata, diperlukan izin instansi dan persetujuan peserta, serta anonimisasi.
+5. **Data penelitian.** Semua data uji bersifat sintetis. Data peserta pelaksanaan 1 Juli 2026 di situs talenta-muda.id tidak dipakai dalam pengujian. Bila skripsi memerlukan data peserta nyata, diperlukan izin instansi dan persetujuan peserta, serta anonimisasi.
 6. **Status fitur Android.** Naskah menyatakan login dan ujian Android masih dalam pengembangan. Bila fitur tersebut dihubungkan ke API sebelum sidang, BAB IV 4.5, 4.8 dan BAB V perlu diperbarui dan diuji ulang.
 7. **Temuan keamanan.** Naskah melaporkan temuan apa adanya dan menempatkan perbaikan sebagai saran. Bila perbaikan dilakukan sebelum sidang, pengujian *black box* perlu dijalankan ulang dengan skrip yang sama (`bukti_pengujian/skrip/blackbox.py`).
+8. **Versi yang terpasang di talenta-muda.id.** Audit dan pengujian memakai kode cabang `main` per 7 Desember 2026 pada salinan lokal, bukan pada situs. Pastikan versi di situs sama dengan versi yang diuji, terutama untuk temuan T-01 s.d. T-03, karena situs tersebut menyimpan data peserta yang sebenarnya.

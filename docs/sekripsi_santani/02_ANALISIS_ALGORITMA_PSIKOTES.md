@@ -25,8 +25,8 @@ Kode dan *seeder* tidak menyebut nama instrumen resmi. Dugaan asal di bawah ini 
 | 3 | 17 soal cerita hitungan, jawaban angka, `nilai_tambahan` 5 | Diduga subtes Aritmetika (label "ARTH") | Belum dibandingkan | **Perlu diverifikasi** |
 | 4 | 18 butir persamaan konsep, kunci berskor 2/1/0 | Diduga subtes *Similarities* skala Wechsler (label "SIM") (Wechsler, 2008) | Pola skor 2/1/0 cocok dengan cara penilaian subtes persamaan | **Perlu diverifikasi** |
 | 5.1 | 240 butir Likert 5 pilihan, 5 domain × 6 *facet* × 8 butir. Nama *facet* sama dengan NEO PI-R | *Revised NEO Personality Inventory* (Costa & McCrae, 1992) | Jumlah butir, struktur domain/*facet*, dan skor 0–4 cocok | Dasar teori jelas. Izin penggunaan butir perlu dipastikan karena instrumen ini berlisensi |
-| 5.2 | 70 butir Likert 5 pilihan, 12 skala (CRUD, EGO, FRUST, GRD, MACH, MD, NARC, PE, PSY, SAD, SC, SPITE) | *Dark Factor of Personality* D70 (Moshagen dkk., 2018; Moshagen dkk., 2020) | Jumlah 70 butir cocok dengan D70. Sebagian nama skala (EGO, MACH, MD, NARC, PE, PSY, SAD, SPITE) sesuai dengan sifat gelap yang dibahas Moshagen dkk. (2018) | Nama skala CRUD, FRUST, GRD, SC dan pembagian butir ke 12 skala **perlu diverifikasi**. Moshagen dkk. (2020) merancang D70 sebagai pengukur **satu faktor D**, sedangkan aplikasi melaporkan rata-rata per skala |
-| 5.3 | 81 butir Benar/Salah: L 15, Mt 40, TRT 10, TRT1 11, TRT2 5 | Skala pada MMPI-2 (Butcher dkk., 1989): skala validitas L, skala tambahan Mt (*College Maladjustment*; Lauterbach dkk., 2002), skala isi TRT (*Negative Treatment Indicators*) dengan komponen TRT1 (*Low Motivation*) dan TRT2 (*Inability to Disclose*) | Label skala cocok. Mt pada MMPI-2 berisi 41 butir (Lauterbach dkk., 2002), sedangkan di aplikasi 40 | Rincian TRT1/TRT2 **perlu diverifikasi** pada manual resmi. Instrumen ini berlisensi |
+| 5.2 | 70 butir Likert 5 pilihan, 12 skala (CRUD, EGO, FRUST, GRD, MACH, MD, NARC, PE, PSY, SAD, SC, SPITE) | *Dark Factor of Personality* D70 (Moshagen dkk., 2018; Moshagen dkk., 2020) | Nama 12 skala dan jumlah butir setiap skala sama dengan D70 (Moshagen dkk., 2020, Tabel 1). CRUD dan FRUST adalah *Amoralism-Crudelia* dan *Amoralism-Frustralia* (di aplikasi ditulis "Frustalia") | Sudah terverifikasi. Moshagen dkk. (2020) merancang D70 sebagai pengukur **satu faktor D**, sedangkan aplikasi melaporkan rata-rata per skala |
+| 5.3 | 81 butir Benar/Salah: L 15, Mt 40, TRT 10, TRT1 11, TRT2 5 | Skala pada MMPI-2 (Butcher dkk., 1989): skala validitas L, skala tambahan Mt (*College Maladjustment*; Lauterbach dkk., 2002), skala isi TRT (*Negative Treatment Indicators*) dengan komponen TRT1 (*Low Motivation*) dan TRT2 (*Inability to Disclose*) | Label skala cocok. Mt pada MMPI-2 berisi 41 butir (Lauterbach dkk., 2002), sedangkan di aplikasi 40 | TRT1 dan TRT2 tercantum sebagai *content component scales* MMPI-2 (Pearson, 2019). Jumlah butirnya belum dibandingkan dengan manual resmi. Instrumen ini berlisensi |
 
 Implikasi etis. Alat tes psikologi yang terstandar hanya boleh dipakai dan ditafsirkan oleh tenaga yang berwenang, dan kerahasiaan materinya wajib dijaga (Himpunan Psikologi Indonesia, 2010; American Educational Research Association dkk., 2014). Penyajian tes lewat komputer dan internet juga perlu memperhatikan kesetaraan dengan versi kertas serta keamanan materi (International Test Commission, 2006). Skripsi ini membahas **sistem informasinya**, bukan validitas psikometrik instrumen.
 
@@ -258,7 +258,7 @@ P-01 s.d. P-11 sebelumnya sudah didokumentasikan di `docs/metode-penilaian-psiko
 
 | Kode | Temuan | Bukti | Perlu verifikasi literatur/psikolog? |
 |---|---|---|---|
-| P-01 | Arah butir Part 5.2 ditulis `positif`/`negatif`, sedangkan kode hanya mengenali `pos`. Semua 70 butir dinilai sebagai butir non-`pos` | Data `detail_kuisoner.item` (54 `positif`, 16 `negatif`) | Ya: arah penilaian D70 |
+| P-01 | Arah butir Part 5.2 ditulis `positif`/`negatif`, sedangkan kode hanya mengenali `pos`. Semua 70 butir dinilai sebagai butir non-`pos` | Data `detail_kuisoner.item` (54 `positif`, 16 `negatif`, dari `Part5_2Seeder`). Berkas `UpdatePart5_2Seeder` memuat 35 `negatif`, sama dengan jumlah butir berarah negatif D70 (Moshagen dkk., 2020, Tabel 1), tetapi tidak dipanggil oleh `DatabaseSeeder` | Ya: arah penilaian D70 |
 | P-02 | Arah Likert skala (SS = 1 untuk `pos`) berlawanan dengan arah *facet* (SS = 4 untuk `pos`) | `calcSekala` vs `calcFacet` | Ya |
 | P-03 | Skala TRT terhitung dua kali (dua baris `sekalas` berkode TRT). Butir TRT1/TRT2 tidak terhitung karena kodenya `TRT/TRT1` dan `TRT/TRT2` | VR-01: TRT 20 butir, TRT1/TRT2 tidak ada | Tidak (kesalahan data) |
 | P-04 | "T-Score" Part 5.3 hanyalah persentase jawaban sesuai kunci, bukan T-score ternormakan (rata-rata 50, SD 10) | `laporan_ujian_siswa.blade.php` baris 663 | Ya: norma MMPI-2 |
@@ -280,7 +280,7 @@ P-01 s.d. P-11 sebelumnya sudah didokumentasikan di `docs/metode-penilaian-psiko
 2. Tabel norma CFIT (asal, tahun, populasi) dan batas kualifikasi IQ yang dipakai.
 3. Batas waktu standar setiap subtes CFIT dibandingkan dengan 90 menit per part di *seeder*.
 4. Pedoman skoring Part 3 dan Part 4 (kunci, nilai 2/1/0, `nilai_tambahan` 5).
-5. Struktur D70 (satu skor D) dibandingkan dengan pelaporan per 12 skala, serta asal nama skala CRUD, FRUST, GRD, SC.
+5. Struktur D70 (satu skor D) dibandingkan dengan pelaporan per 12 skala. Nama dan jumlah butir 12 skala sudah sesuai dengan Moshagen dkk. (2020).
 6. Arah penilaian butir Part 5.1 dan 5.2.
 7. Komposisi butir L, Mt, TRT, TRT1, TRT2 dan norma T-score MMPI-2.
 8. Kewenangan penafsiran hasil: kolom CATATAN dan REKOMENDASI diisi oleh psikolog, bukan oleh sistem.

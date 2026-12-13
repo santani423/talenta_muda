@@ -1,8 +1,6 @@
 # BAB I
 # PENDAHULUAN
 
-> Catatan penyusunan (hapus sebelum dicetak): teks dalam kurung siku, misalnya **[PERLU DATA: narasumber, jabatan, tanggal]** pada Tabel 1.2, wajib diganti dengan data sebenarnya. Angka pada subbab 1.1 dan 1.2 (40 sampai 60 peserta per periode, 15 sampai 20 menit koreksi per peserta, dan rekap dua sampai tiga hari kerja) adalah perkiraan. Cocokkan dengan keterangan pengelola Talenta Muda sebelum naskah diserahkan.
-
 ## 1.1 Latar Belakang
 
 Tes psikologi dipakai untuk mengukur kemampuan dan karakteristik seseorang secara objektif melalui prosedur yang dibakukan. Menurut Anastasi dan Urbina (1997), tes psikologi pada dasarnya adalah pengukuran yang objektif dan terstandar terhadap sampel perilaku. Agar hasilnya dapat dibandingkan antarpeserta, pelaksanaan, penskoran, dan pelaporannya harus mengikuti prosedur yang sama (American Educational Research Association dkk., 2014). Di Indonesia, penggunaan alat tes psikologi juga diatur oleh kode etik profesi, termasuk kewajiban menjaga kerahasiaan materi tes dan data peserta (Himpunan Psikologi Indonesia, 2010).
@@ -15,9 +13,9 @@ Talenta Muda menyelenggarakan psikotes bagi calon peserta pelatihan Talenta Muda
 
 Setiap periode seleksi diikuti sekitar 40 sampai 60 calon peserta. Koreksi dan penghitungan skor memerlukan sekitar 15 sampai 20 menit untuk setiap peserta, sehingga rekap hasil satu periode baru selesai dalam dua sampai tiga hari kerja setelah tes. Pengelola menyampaikan beberapa kendala. Pertama, lamanya koreksi dan rekap membuat pengumuman hasil seleksi tertunda. Kedua, sering terjadi kesalahan saat menjumlahkan skor, menghitung usia, dan membaca tabel norma, sehingga hasil harus diperiksa ulang. Ketiga, buku soal dan lembar jawaban harus dicetak untuk setiap periode dan disimpan secara fisik. Keempat, calon peserta harus datang ke lokasi untuk mendaftar dan mengikuti tes.
 
-Untuk mendukung kegiatan tersebut, penyusun mengembangkan aplikasi web psikotes bernama "Talenta Muda" dengan *framework* Laravel sejak Februari 2025. Aplikasi ini menyediakan pengelolaan peserta dan batch, penyusunan tes per bagian (*part*), penggabungan part menjadi paket tes, pelaksanaan tes berwaktu, penilaian otomatis, dan laporan hasil. Aplikasi memuat sepuluh part tes: empat part bergambar yang strukturnya menyerupai *Culture Fair Intelligence Test* Skala 3 (Cattell, 1940; Cattell & Cattell, 1973), dua part isian, satu part pilihan ganda bergambar, dan tiga kuesioner kepribadian. Skor IQ dihitung dari tabel norma berdasarkan usia peserta. Pada tahap berikutnya, ditambahkan REST API dan aplikasi Android "PsikoTest" berbasis Flutter agar peserta dapat mendaftar melalui ponsel.
+Untuk mendukung kegiatan tersebut, penyusun mengembangkan aplikasi web psikotes bernama "Talenta Muda" dengan *framework* Laravel sejak Februari 2025. Aplikasi ini menyediakan pengelolaan peserta dan batch, penyusunan tes per bagian (*part*), penggabungan part menjadi paket tes, pelaksanaan tes berwaktu, penilaian otomatis, dan laporan hasil. Aplikasi memuat sepuluh part tes: empat part bergambar yang strukturnya menyerupai *Culture Fair Intelligence Test* Skala 3 (Cattell, 1940; Cattell & Cattell, 1973), dua part isian, satu part pilihan ganda bergambar, dan tiga kuesioner kepribadian. Skor IQ dihitung dari tabel norma berdasarkan usia peserta. Aplikasi web ini dipasang pada situs talenta-muda.id dan dipakai untuk melaksanakan psikotes calon peserta pelatihan Talenta Muda pada 1 Juli 2026. Setelah pelaksanaan tersebut, ditambahkan REST API registrasi dan aplikasi Android "PsikoTest" berbasis Flutter agar peserta dapat mendaftar melalui ponsel.
 
-Audit kode sumber dan pengujian pada lingkungan lokal yang dilakukan dalam penelitian ini menunjukkan bahwa fungsi utama aplikasi web sudah berjalan. Namun, ditemukan beberapa masalah. Data nilai dan kunci jawaban dapat diakses melalui API tanpa login, seorang peserta dapat mengubah jawaban peserta lain, dan status batch dapat diubah tanpa login. Pada perhitungan skor, peserta dengan skor mentah 0 memperoleh IQ 168 dengan kualifikasi "VERY SUPERIOR", padahal seharusnya 38. Sebagian aturan penilaian juga belum memiliki dasar teori yang terdokumentasi. Selain itu, aplikasi Android baru terhubung ke server pada fitur registrasi, sedangkan login dan ujian masih memakai data contoh. Rancangan sistem (diagram UML, rancangan basis data, dan algoritma penilaian) juga belum terdokumentasi, sehingga pemeliharaan dan perbaikan sulit dilakukan secara terarah.
+Audit kode sumber dan pengujian pada salinan aplikasi di lingkungan lokal yang dilakukan dalam penelitian ini menunjukkan bahwa fungsi utama aplikasi web sudah berjalan. Namun, ditemukan beberapa masalah. Data nilai dan kunci jawaban dapat diakses melalui API tanpa login, seorang peserta dapat mengubah jawaban peserta lain, dan status batch dapat diubah tanpa login. Pada perhitungan skor, peserta dengan skor mentah 0 memperoleh IQ 168 dengan kualifikasi "VERY SUPERIOR", padahal seharusnya 38. Sebagian aturan penilaian juga belum memiliki dasar teori yang terdokumentasi. Selain itu, aplikasi Android baru terhubung ke server pada fitur registrasi, sedangkan login dan ujian masih memakai data contoh. Rancangan sistem (diagram UML, rancangan basis data, dan algoritma penilaian) juga belum terdokumentasi, sehingga pemeliharaan dan perbaikan sulit dilakukan secara terarah. Karena aplikasi web sudah dipakai untuk psikotes pada situs talenta-muda.id, temuan tersebut perlu ditindaklanjuti sebelum pelaksanaan psikotes berikutnya.
 
 Penelitian terdahulu menunjukkan bahwa aplikasi psikotes dan ujian daring sudah banyak dikembangkan, baik berbasis web (Andriansyah & Apriyanto, 2022; Zefanya dkk., 2025) maupun Android (Mulyono & Purnomo, 2024; Sugyanto dkk., 2022). Abstrak penelitian-penelitian tersebut belum melaporkan pengujian terhadap kebenaran perhitungan skor maupun pengujian akses tidak sah. Penelitian ini mengisi celah tersebut dengan mendokumentasikan algoritma penilaian sampai ke baris kode, memverifikasi hasilnya dengan perhitungan independen, dan menyertakan kasus uji negatif dalam pengujian *black box*.
 
@@ -49,15 +47,15 @@ Ruang lingkup penelitian dirangkum pada Tabel 1.1.
 
 | No | Aspek | Batasan |
 |---|---|---|
-| 1 | Objek | Proses psikotes pada Talenta Muda |
+| 1 | Objek | Proses psikotes pada Talenta Muda yang dilaksanakan melalui situs talenta-muda.id |
 | 2 | Pengguna | Admin, User (penguji/pengelola tes), dan Peserta |
 | 3 | Aplikasi web | Login, registrasi, pengelolaan peserta, user, batch, dan psikotes; penyusunan tes per part (pilihan ganda bergambar, visual dua jawaban, isian, kuesioner); penyusunan paket *merge tes*; pelaksanaan tes berwaktu; penilaian otomatis; laporan hasil (tabel, grafik, PDF, Excel) |
 | 4 | REST API | Daftar batch aktif, registrasi peserta, dan data laporan nilai |
 | 5 | Aplikasi Android | Registrasi peserta yang terhubung ke server. Login, ujian, hasil, riwayat, dan profil masih berupa purwarupa dengan data contoh dan dibahas sebagai fitur dalam pengembangan |
 | 6 | Instrumen tes | Sepuluh part yang dimuat dalam aplikasi. Penelitian ini tidak menguji validitas dan reliabilitas psikometrik instrumen, dan tidak menafsirkan hasil tes |
 | 7 | Teknologi | Laravel 10 (PHP 8.1 ke atas), MySQL, Blade dan jQuery, Flutter dan Dart |
-| 8 | Pengujian | *Black box* aplikasi web dan API, verifikasi perhitungan skor dengan data sintetis, uji otomatis Flutter, dan uji fungsional aplikasi Flutter pada peramban |
-| 9 | Di luar cakupan | Uji pada perangkat Android fisik, uji beban, uji penetrasi menyeluruh, uji penerimaan pengguna, serta perbaikan kode atas temuan pengujian |
+| 8 | Pengujian | *Black box* aplikasi web dan API, verifikasi perhitungan skor dengan data sintetis, uji otomatis Flutter, dan uji fungsional aplikasi Flutter pada peramban. Semua pengujian dijalankan pada salinan aplikasi di lingkungan lokal |
+| 9 | Di luar cakupan | Pengujian langsung pada situs talenta-muda.id, uji pada perangkat Android fisik, uji beban, uji penetrasi menyeluruh, uji penerimaan pengguna, serta perbaikan kode atas temuan pengujian |
 
 ## 1.5 Tujuan dan Manfaat Penelitian
 
@@ -69,7 +67,7 @@ Ruang lingkup penelitian dirangkum pada Tabel 1.1.
 
 ### 1.5.2 Manfaat Penelitian
 
-1. **Bagi Talenta Muda:** memperoleh sistem yang mendukung pelaksanaan dan pelaporan psikotes, daftar temuan yang perlu diperbaiki sebelum sistem dipakai lebih luas, serta dokumentasi rancangan untuk pemeliharaan.
+1. **Bagi Talenta Muda:** memperoleh sistem yang mendukung pelaksanaan dan pelaporan psikotes, daftar temuan yang perlu diperbaiki sebelum pelaksanaan psikotes berikutnya, serta dokumentasi rancangan untuk pemeliharaan.
 2. **Bagi penyusun:** menerapkan ilmu analisis, perancangan, implementasi, dan pengujian perangkat lunak pada sistem nyata.
 3. **Bagi akademik:** menjadi rujukan penelitian sejenis, khususnya dalam mendokumentasikan algoritma penilaian tes yang dapat ditelusuri ke kode dan dalam menyusun kasus uji negatif.
 
@@ -87,8 +85,8 @@ Metode pengumpulan data dirangkum pada Tabel 1.2.
 
 | No | Metode | Pelaksanaan | Data yang diperoleh |
 |---|---|---|---|
-| 1 | Observasi | **[PERLU DATA: tanggal, tempat, kegiatan yang diamati]** | Alur pelaksanaan psikotes di Talenta Muda |
-| 2 | Wawancara | **[PERLU DATA: narasumber, jabatan, tanggal]**. Daftar pertanyaan ada di Lampiran 2 | Kebutuhan pengguna dan masalah yang dihadapi |
+| 1 | Observasi | Mengamati pelaksanaan psikotes calon peserta pelatihan Talenta Muda pada 1 Juli 2026 melalui situs talenta-muda.id | Alur pelaksanaan psikotes dengan aplikasi web di Talenta Muda |
+| 2 | Wawancara | Mewawancarai Egi Suni, Koordinator Program Talenta Muda. Daftar pertanyaan ada di Lampiran 2 | Kebutuhan pengguna dan masalah yang dihadapi |
 | 3 | Studi dokumentasi | Menelaah kode sumber aplikasi web dan Android, berkas migrasi dan *seeder* basis data, riwayat Git (175 *commit*, 24 Februari 2025 s.d. 5 Desember 2026), serta dokumen metode penilaian yang sudah ada | Fitur, struktur data, algoritma penilaian, dan riwayat pengembangan |
 | 4 | Studi pustaka | Menelaah buku, artikel jurnal, dan dokumentasi resmi teknologi | Landasan teori dan penelitian terdahulu |
 
@@ -104,7 +102,7 @@ Model *Waterfall* pertama kali diuraikan oleh Royce (1970) sebagai rangkaian tah
 
 1. **Analisis dan definisi kebutuhan.** Layanan, batasan, dan tujuan sistem ditetapkan bersama pengguna. Pada penelitian ini, tahap ini menghasilkan analisis sistem berjalan dan elisitasi kebutuhan (BAB III).
 2. **Desain sistem dan perangkat lunak.** Arsitektur sistem dan rancangan perangkat lunak disusun. Pada penelitian ini, tahap ini menghasilkan diagram UML, rancangan basis data, dan rancangan algoritma penilaian (BAB IV 4.1–4.4).
-3. **Implementasi dan pengujian unit.** Rancangan diwujudkan menjadi program. Pada penelitian ini, tahap ini menghasilkan aplikasi web Laravel, REST API, dan aplikasi Flutter beserta uji otomatisnya (BAB IV 4.5–4.6).
+3. **Implementasi dan pengujian unit.** Rancangan diwujudkan menjadi program. Pada penelitian ini, tahap ini menghasilkan aplikasi web Laravel, REST API, dan aplikasi Flutter beserta uji otomatisnya (BAB IV 4.5, 4.6, dan 4.8.3).
 4. **Integrasi dan pengujian sistem.** Unit-unit digabungkan dan diuji sebagai satu sistem. Pada penelitian ini, tahap ini berupa pengujian *black box*, verifikasi perhitungan skor, dan uji fungsional aplikasi Android (BAB IV 4.8).
 5. **Operasi dan pemeliharaan.** Sistem dipakai dan diperbaiki. Pada penelitian ini, tahap ini berupa usulan perbaikan atas temuan pengujian (BAB V).
 

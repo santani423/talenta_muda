@@ -27,7 +27,6 @@
             display: block !important; /* Hanya muncul ketika class .show ditambahkan */
         }
     </style>
-    <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <!-- TIMER -->
     <div class="d-flex timer-fixed hidden" id="countdown-timer">

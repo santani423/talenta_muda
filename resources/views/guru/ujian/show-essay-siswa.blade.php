@@ -10,7 +10,6 @@
         }
     </style>
 
-    <meta name="csrf-token" content="{{ csrf_token() }}">
     <!--  BEGIN CONTENT AREA  -->
     <div id="content" class="main-content">
         <div class="layout-px-spacing">

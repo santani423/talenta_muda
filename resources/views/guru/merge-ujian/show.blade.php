@@ -2,7 +2,6 @@
 @section('content')
     @include('template.navbar.guru')
 
-    <meta name="csrf-token" content="{{ csrf_token() }}">
     <!-- Include html2pdf library -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
     <!--  BEGIN CONTENT AREA  -->
@@ -95,12 +94,12 @@
                                 </tr>
                             </table>
                             <div class="table-responsive mt-3" style="overflow-x: scroll;">
-                                <table id="datatable-table" class="table text-center text-nowrap">
+                                <table id="datatable-peserta" class="table text-center text-nowrap">
                                     <thead>
                                         <tr>
                                             <th>No</th>
                                             <th>Nama</th>
-                                            <th>Naddma</th>
+                                            <th>Tempat Lahir</th>
                                             <th>Opsi</th>
                                         </tr>
                                     </thead>
@@ -123,11 +122,11 @@
                                                     <button type="button" class="btn btn-primary" data-toggle="modal"
                                                         data-target="#exampleModal"
                                                         onclick="printPDF(
-                                                        '{{ $bs->id_siswa_pg ?? ($bs->id_siswa_visual ?? ($bs->id_siswa_essay ?? ($bs->id_siswa_kuesioner ?? ''))) }}',
-                                                        '{{ $bs->nama_siswa_pg ?? 'Nama siswa tidak tersedia' }}',
-                                                        '{{ $bs->tempat_lahir_pg ?? 'Tempat lahir siswa tidak tersedia' }}',
-                                                        '{{ $bs->tanggal_lahir_pg ?? 'Tanggal Lahir siswa tidak tersedia' }}',
-                                                        '{{ $bs->gender_pg ?? 'Tanggal Lahir siswa tidak tersedia' }}')">
+                                                        @js($bs->id_siswa_pg ?? $bs->id_siswa_visual ?? $bs->id_siswa_essay ?? $bs->id_siswa_kuesioner ?? ''),
+                                                        @js($bs->nama_siswa_pg ?? 'Nama siswa tidak tersedia'),
+                                                        @js($bs->tempat_lahir_pg ?? 'Tempat lahir siswa tidak tersedia'),
+                                                        @js($bs->tanggal_lahir_pg ?? 'Tanggal lahir siswa tidak tersedia'),
+                                                        @js($bs->gender_pg ?? 'Jenis kelamin siswa tidak tersedia'))">
                                                         Nilai
                                                     </button>
                                                 </td>
@@ -158,23 +157,20 @@
                         <div id="pdf-content-review"></div>
 
                         <div class="form-group mt-4">
-                            <textarea class="form-control" cols="30" rows="10"></textarea>
+                            <textarea id="komentar-nilai" class="form-control" cols="30" rows="10"></textarea>
                         </div>
-                        <div class="modal-footer">
-                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                            <button type="button" class="btn btn-primary" onclick="printNilaiSiswa()">Print</button>
-                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-primary" onclick="printNilaiSiswa()">Print</button>
                     </div>
                 </div>
             </div>
-
-
-            <div class="layout-px-spacing">
-                @include('template.footer')
-            </div>
-            @include('template.footer')
         </div>
-        <!--  END CONTENT AREA  -->
+
+        @include('template.footer')
+    </div>
+    <!--  END CONTENT AREA  -->
 
         <script>
             let itemPrint = '';
@@ -571,7 +567,7 @@
 
             function printNilaiSiswa() {
                 // Ambil komentar dari textarea
-                var komentar = document.querySelector('.form-control').value;
+                var komentar = document.getElementById('komentar-nilai').value;
                 const element = document.createElement('div');
                 element.innerHTML = itemPrint;
                  element.style.padding = '20px';

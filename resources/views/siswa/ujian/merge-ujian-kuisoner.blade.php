@@ -25,7 +25,6 @@
         }
     </style>
 
-    <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <!-- Fixed Countdown Timer -->
     <div id="fixed-timer">

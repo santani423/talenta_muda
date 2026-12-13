@@ -26,7 +26,6 @@
         }
     </style>
 
-    <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <!-- Fixed Countdown Timer -->
     <div id="fixed-timer">
@@ -138,10 +137,7 @@
         // SISTEM LOGIKA TIMER
         // ==========================================
         function startTimer(endDate, display) {
-            const endDateUTCString = endDate; 
-            console.log('1. Waktu Berakhir:', endDateUTCString);
-
-            const targetTime = new Date(endDateUTCString).getTime();
+            const targetTime = new Date(endDate).getTime();
             let currentTime = new Date().getTime();
             let timeLeft = targetTime - currentTime;
             
@@ -261,11 +257,11 @@
 
             if (idEssay) {
                 $.ajax({
-                    url: '{{ url("/siswa/ujian_essay/saveAnswer") }}',
+                    url: '{{ url("/siswa/simpan_essay") }}',
                     method: 'POST',
                     data: {
                         _token: $('meta[name="csrf-token"]').attr('content'),
-                        answer: answer,
+                        jawaban: answer,
                         id_essay: idEssay
                     },
                     success: function (response) {

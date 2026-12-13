@@ -858,13 +858,13 @@ Sumber: `resources/views/guru/laporan/laporan_ujian_siswa.blade.php`.
 6. **P-13.** Satu nilai kunci Part 3 berbeda dengan hasil perhitungan dari data soal.
 7. **P-07.** Kolom MR berisi duplikat skor mentah CFIT, dan kolom ARTH berisi Part 1.3, bukan Part 3.
 
-Usia dihitung sampai tanggal laporan dibuka, bukan sampai tanggal tes. Akibatnya, skor IQ dapat berubah bila laporan dibuka setelah peserta berpindah kelompok usia.
+Usia dihitung sampai tanggal laporan dibuka, bukan sampai tanggal tes. Akibatnya, skor IQ dapat berubah bila laporan dibuka setelah peserta berpindah kelompok usia. Misalnya, laporan psikotes 1 Juli 2026 yang dibuka pada Desember 2026 menghitung usia peserta sampai Desember 2026, bukan sampai hari tes.
 
 ## 4.4 Rancangan *Prototype*
 
 ### 4.4.1 Rancangan Arsitektur Sistem
 
-Arsitektur sistem ditunjukkan pada Gambar 4.15. Peramban dan aplikasi Android berkomunikasi dengan satu server Laravel yang terhubung ke satu basis data MySQL. Aplikasi Android saat ini hanya memakai REST API untuk registrasi. Fitur lainnya masih memakai data contoh di perangkat.
+Arsitektur sistem ditunjukkan pada Gambar 4.15. Peramban dan aplikasi Android berkomunikasi dengan satu server Laravel yang terhubung ke satu basis data MySQL. Pada lingkungan produksi, server tersebut diakses melalui situs talenta-muda.id. Aplikasi Android saat ini hanya memakai REST API untuk registrasi. Fitur lainnya masih memakai data contoh di perangkat.
 
 ![Gambar 4.15](diagram/png/g4_15_arsitektur.png)
 
@@ -909,7 +909,7 @@ Rancangan tampilan disusun dari struktur halaman Blade dan layar Flutter. Tabel 
 
 ## 4.5 Tampilan yang Diusulkan
 
-Tangkapan layar berikut diambil dari aplikasi yang dijalankan pada lingkungan uji lokal (basis data uji dengan data sintetis) pada 7 Desember 2026.
+Tangkapan layar berikut diambil dari aplikasi yang dijalankan pada lingkungan uji lokal (basis data uji dengan data sintetis) pada 7 Desember 2026, bukan dari situs talenta-muda.id, agar data peserta yang sebenarnya tidak tampil.
 
 ### 4.5.1 Tampilan Aplikasi Web
 
@@ -1156,7 +1156,7 @@ Sumber: aplikasi Android (dirender Flutter Web 411×731) pada lingkungan uji, be
 
 ## 4.6 Implementasi
 
-Sistem diimplementasikan sesuai arsitektur pada Gambar 4.15 (subbab 4.4.1). *Endpoint* REST API yang tersedia ditunjukkan pada Tabel 4.59.
+Sistem diimplementasikan sesuai arsitektur pada Gambar 4.15 (subbab 4.4.1). Aplikasi web dipasang pada server produksi dengan alamat talenta-muda.id dan dipakai untuk pelaksanaan psikotes pada 1 Juli 2026. *Endpoint* REST API yang tersedia ditunjukkan pada Tabel 4.59.
 
 **Tabel 4.59 *Endpoint* REST API**
 
@@ -1179,7 +1179,7 @@ Sumber: `routes/api.php`.
 | No | Keterangan | Spesifikasi | Fungsi |
 |---|---|---|---|
 | 1 | Komputer pengembangan dan pengujian | Apple M1 (arm64), RAM 8 GB, macOS 26.2 | Menjalankan server lokal, basis data uji, *build* Flutter, dan skrip pengujian |
-| 2 | Server produksi | **[PERLU DATA: penyedia hosting, CPU, RAM, penyimpanan, sistem operasi]** | Menjalankan aplikasi web, REST API, dan basis data |
+| 2 | Server produksi (situs talenta-muda.id) | **[PERLU DATA: penyedia hosting, CPU, RAM, penyimpanan, sistem operasi]** | Menjalankan aplikasi web, REST API, dan basis data yang dipakai pada pelaksanaan psikotes |
 | 3 | Komputer klien | Komputer dengan peramban modern (pengujian memakai Google Chrome) | Akses Admin, User, dan Peserta |
 | 4 | Ponsel Android | **[PERLU DATA: perangkat uji]**. Batas minimum versi Android mengikuti bawaan Flutter (`flutter.minSdkVersion`) | Menjalankan aplikasi PsikoTest |
 
@@ -1235,16 +1235,17 @@ Tabel 4.63 menyajikan kegiatan pengembangan per bulan. Kegiatan disimpulkan dari
 | 10 | November 2025 | 14 | Tampilan Peserta, *controller*, konfigurasi | Perbaikan alur tes |
 | 11 | Maret 2026 | 2 | Tampilan Peserta | Perbaikan kecil |
 | 12 | Mei 2026 | 45 | Tampilan Peserta dan User, *controller* | Penyempurnaan tes dan laporan |
-| 13 | Juni 2026 | 7 | Dokumentasi | Dokumentasi |
-| 14 | Desember 2026 | 1 (ditambah perubahan yang belum di-*commit*) | Aplikasi Flutter, registrasi API | Implementasi Android dan REST API; pengujian (7 Desember 2026) |
-| 15 | [rencana] | – | – | Perbaikan temuan pengujian **[PERLU DATA]** |
-| 16 | [rencana] | – | – | Uji penerimaan pengguna dan implementasi di instansi **[PERLU DATA]** |
+| 13 | Juni 2026 | 7 | Tampilan User (laporan) | Penyempurnaan grafik laporan menjelang pelaksanaan psikotes |
+| 14 | Juli 2026 | 0 | – | Operasi: pelaksanaan psikotes calon peserta pelatihan pada situs talenta-muda.id (1 Juli 2026) |
+| 15 | Desember 2026 | 1 (ditambah perubahan yang belum di-*commit*) | Aplikasi Flutter, registrasi API | Implementasi Android dan REST API; pengujian (7 Desember 2026) |
+| 16 | [rencana] | – | – | Perbaikan temuan pengujian **[PERLU DATA]** |
+| 17 | [rencana] | – | – | Uji penerimaan pengguna dan pemasangan versi perbaikan di situs talenta-muda.id **[PERLU DATA]** |
 
-Sumber: riwayat Git repositori (175 *commit*, 24 Februari 2025 s.d. 5 Desember 2026). Bulan tanpa *commit* tidak dicantumkan.
+Sumber: riwayat Git repositori (175 *commit*, 24 Februari 2025 s.d. 5 Desember 2026). Bulan tanpa *commit* tidak dicantumkan, kecuali Juli 2026 yang memuat pelaksanaan psikotes.
 
 ## 4.8 Hasil Pengujian
 
-Pengujian dilakukan pada 7 Desember 2026 di lingkungan lokal terisolasi: server Laravel `127.0.0.1:8765` dengan basis data uji baru `talenta_muda_skripsi_uji`, bukan basis data hosting. Data uji bersifat sintetis. Skrip dan log pengujian disimpan di folder `bukti_pengujian/` (Lampiran 4).
+Pengujian dilakukan pada 7 Desember 2026 di lingkungan lokal terisolasi: server Laravel `127.0.0.1:8765` dengan basis data uji baru `talenta_muda_skripsi_uji`, bukan server dan basis data situs talenta-muda.id. Lingkungan terpisah ini dipakai agar pengujian, termasuk kasus negatif yang membuka dan mengubah data, tidak mengenai data peserta pelaksanaan 1 Juli 2026. Data uji bersifat sintetis. Skrip dan log pengujian disimpan di folder `bukti_pengujian/` (Lampiran 4).
 
 ### 4.8.1 Pengujian *Black Box* Aplikasi Web dan REST API
 
@@ -1394,4 +1395,4 @@ Pembahasan hasil pengujian:
 4. **Reset tes gagal** (BB-30) karena kolom yang tidak boleh kosong diisi `null`.
 5. **Perhitungan skor konsisten dengan rumus,** kecuali untuk skor mentah 0 (VR-13, P-12). Konsistensi ini tidak menjawab apakah rumusnya sesuai pedoman instrumen. Hal tersebut memerlukan peninjauan psikolog (P-01 s.d. P-05, P-13).
 6. **Aplikasi Android** sudah terhubung ke server untuk registrasi (FL-02, FL-03), tetapi akun hasil registrasi belum dapat dipakai login di aplikasi (FL-04).
-7. **Batasan pengujian.** Belum ada pengujian pada perangkat Android fisik, uji beban, uji penetrasi menyeluruh, maupun uji penerimaan pengguna. Beberapa fungsi pengelolaan juga belum diuji, misalnya ubah dan hapus data, penyusunan butir soal baru, dan pengaturan email. Rute yang tercatat pada temuan T-14 juga belum diuji.
+7. **Batasan pengujian.** Belum ada pengujian pada perangkat Android fisik, uji beban, uji penetrasi menyeluruh, maupun uji penerimaan pengguna. Beberapa fungsi pengelolaan juga belum diuji, misalnya ubah dan hapus data, penyusunan butir soal baru, dan pengaturan email. Rute yang tercatat pada temuan T-14 juga belum diuji. Pengujian tidak dijalankan langsung pada situs talenta-muda.id, sehingga kesamaan versi kode di situs dengan versi yang diuji perlu dipastikan.

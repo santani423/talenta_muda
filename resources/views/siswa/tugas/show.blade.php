@@ -8,7 +8,6 @@
     }
 </style>
     <!--  BEGIN CONTENT AREA  -->
-<meta name="csrf-token" content="{{ csrf_token() }}">
 <div id="content" class="main-content">
     <div class="layout-px-spacing">
         <div class="row layout-top-spacing">
@@ -133,7 +132,7 @@
                                         {{-- cek apakah tugasnya sudah dikerjakan --}}
                                         @if ($tugas_siswa->date_send === null)
 
-                                            <p>Tugas Belum Dikerjakan. Segera dikerjakan sebelum <?= $tugas->due_date; ?></p>
+                                            <p>Tugas Belum Dikerjakan. Segera dikerjakan sebelum {{ $tugas->due_date }}</p>
                                             <a href="{{ url('/siswa/tugas/kerjakan/' . $tugas_siswa->id) }}" class="btn btn-primary btn-kerjakan">Kerjakan</a>
                                         
                                         @else
@@ -155,7 +154,7 @@
                                             </table>
 
                                             {{-- cek apakah ada catatan guru --}}
-                                            {!! ($tugas_siswa->catatan_guru === null) ? '<p>Tidak ada</p>' : '<p>'. $tugas_siswa->catatan_guru .'</p>' !!}
+                                            <p>{!! $tugas_siswa->catatan_guru === null ? 'Tidak ada' : nl2br(e($tugas_siswa->catatan_guru)) !!}</p>
 
                                             {{-- cek apakah ada nilai, jika belum dinilia jawaban masih bisa di edit --}}
                                             @if ($tugas_siswa->nilai === null)
@@ -307,11 +306,11 @@
                             @endforeach
                         </div>
                     @endif
+                </div>
                 <div class="modal-footer">
                     <button type="reset" value="reset" class="btn" data-dismiss="modal"><i class="flaticon-cancel-12"></i> Close</button>
                 </div>
             </div>
-
         </div>
     </div>
 @endif
@@ -391,7 +390,7 @@
 
     });
 
-    $("#chat_tugas").click(function(){var a=$("textarea[name=chat]").val(),e=$("input[name=kode]").val();$.ajax({headers:{"X-CSRF-TOKEN":"{{ csrf_token() }}"},type:"POST",data:{chat:a,kode:e,_token:"{{ csrf_token() }}"},async:!0,url:"{{ url('/chat/simpan') }}/{{ $tugas->kode }}",success:function(a){$("textarea[name=chat]").val("")}})}),setInterval(()=>{var a=$("input[name=kode]").val();$.ajax({headers:{"X-CSRF-TOKEN":"{{ csrf_token() }}"},type:"POST",data:{kode:a,_token:"{{ csrf_token() }}"},url:"{{ url('/chat/ambil') }}/{{ $tugas->kode }}",success:function(a){$(".inner-chat-tugas").html(a)}})},5e3);var oneUpload=new FileUploadWithPreview("fileSiswa");
+    $("#chat_tugas").click(function(){var a=$("textarea[name=chat]").val(),e=$("input[name=kode]").val();$.ajax({headers:{"X-CSRF-TOKEN":"{{ csrf_token() }}"},type:"POST",data:{chat:a,kode:e,_token:"{{ csrf_token() }}"},async:!0,url:"{{ url('/chat/simpan') }}/{{ $tugas->kode }}",success:function(a){$("textarea[name=chat]").val("")}})}),setInterval(()=>{var a=$("input[name=kode]").val();$.ajax({headers:{"X-CSRF-TOKEN":"{{ csrf_token() }}"},type:"POST",data:{kode:a,_token:"{{ csrf_token() }}"},url:"{{ url('/chat/ambil') }}/{{ $tugas->kode }}",success:function(a){$(".inner-chat-tugas").html(a)}})},5e3);if(document.querySelector('[data-upload-id="fileSiswa"]')){var oneUpload=new FileUploadWithPreview("fileSiswa");}
 </script>
 
 

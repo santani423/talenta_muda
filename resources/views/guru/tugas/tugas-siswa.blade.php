@@ -8,7 +8,6 @@
     }
 </style>
     <!--  BEGIN CONTENT AREA  -->
-<meta name="csrf-token" content="{{ csrf_token() }}">
 <div id="content" class="main-content">
     <div class="layout-px-spacing">
         <div class="row layout-top-spacing">
@@ -40,7 +39,7 @@
                             </tr>
                         </table>
                         {{-- cek apakah ada catatan guru --}}
-                        {!! ($tugas_siswa->catatan_guru === null) ? '<p>Tidak ada</p>' : '<p>'. $tugas_siswa->catatan_guru .'</p>' !!}
+                        <p>{!! $tugas_siswa->catatan_guru === null ? 'Tidak ada' : nl2br(e($tugas_siswa->catatan_guru)) !!}</p>
                         <hr>
                         <p style="">
                             {{ $tugas_siswa->teks }}

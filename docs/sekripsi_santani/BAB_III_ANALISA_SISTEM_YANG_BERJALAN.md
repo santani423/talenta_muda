@@ -3,7 +3,7 @@
 
 > Catatan penyusunan (hapus sebelum dicetak):
 > 1. Subbab 3.1 wajib diisi dengan data resmi instansi. Jangan mengisi dengan perkiraan.
-> 2. Subbab 3.2 menganggap **aplikasi web Talenta Muda versi saat ini** sebagai sistem yang berjalan, karena hanya sistem ini yang dapat dibuktikan dari kode dan pengujian. Bila hasil observasi menunjukkan bahwa instansi masih melaksanakan psikotes dengan kertas, tulis ulang subbab 3.2 berdasarkan observasi, lalu pindahkan uraian aplikasi web ke BAB IV (lihat `03_RANCANGAN_LAPORAN.md` bagian 9).
+> 2. Subbab 3.2 memakai **aplikasi web Talenta Muda** sebagai sistem yang berjalan. Penyusun sudah mengonfirmasi bahwa aplikasi ini dipakai pada pelaksanaan psikotes 1 Juli 2026 melalui situs talenta-muda.id. Cara tertulis sebelum ada aplikasi diuraikan di BAB I subbab 1.1. Lengkapi rincian pelaksanaan 1 Juli 2026 dari catatan observasi (lihat `03_RANCANGAN_LAPORAN.md` bagian 9).
 > 3. Tabel elisitasi pada subbab 3.5 berisi **draf usulan penyusun** yang disusun dari analisis kode dan temuan pengujian. Draf ini belum merupakan hasil kesepakatan dengan *stakeholder*. Setelah sesi elisitasi dilakukan, ganti isinya dengan hasil kesepakatan dan lengkapi tanda tangannya.
 
 ## 3.1 Gambaran Umum Talenta Muda
@@ -38,7 +38,9 @@ Tabel 3.1 diisi sesuai struktur organisasi. Kolom "Peran dalam sistem" menunjukk
 
 ## 3.2 Tata Laksana Sistem yang Berjalan
 
-Psikotes pada Talenta Muda dijalankan dengan aplikasi web psikotes yang dikembangkan penyusun. Uraian berikut disusun dari audit kode sumber dan pengujian pada lingkungan lokal pada 7 Desember 2026. **[PERLU DATA OBSERVASI: konfirmasi bahwa alur di bawah sama dengan pelaksanaan di instansi, termasuk siapa yang menjalankan setiap peran.]**
+Psikotes pada Talenta Muda dijalankan dengan aplikasi web psikotes yang dikembangkan penyusun dan dipasang pada situs talenta-muda.id. Aplikasi ini dipakai pada pelaksanaan psikotes calon peserta pelatihan Talenta Muda pada 1 Juli 2026. Pada pelaksanaan tersebut, peserta mengerjakan tes melalui peramban, karena fitur ujian pada aplikasi Android belum terhubung ke server.
+
+Prosedur berikut disusun dari audit kode sumber dan pengujian pada salinan aplikasi di lingkungan lokal pada 7 Desember 2026. **[PERLU DATA OBSERVASI: cocokkan alur di bawah dengan pelaksanaan 1 Juli 2026, termasuk jumlah peserta, siapa yang menjalankan peran Admin dan User, dan cara pengawasan.]**
 
 ### 3.2.1 *Activity Diagram* Sistem yang Berjalan
 
@@ -91,7 +93,7 @@ Sumber: diolah penyusun dari kode sumber aplikasi web. Berkas sumber: `diagram/s
 
 Berdasarkan analisis tata laksana dan hasil pengujian (rincian pada BAB IV subbab 4.8), masalah yang dihadapi adalah sebagai berikut:
 
-1. **[PERLU DATA OBSERVASI/WAWANCARA]** Masalah yang disampaikan pengelola dan peserta, misalnya waktu rekap, kendala akses, atau kebutuhan laporan.
+1. **[PERLU DATA OBSERVASI/WAWANCARA]** Masalah yang muncul pada pelaksanaan 1 Juli 2026 atau yang disampaikan pengelola dan peserta, misalnya kendala akses ke situs, waktu rekap, atau kebutuhan laporan.
 2. **Data nilai dapat diakses tanpa login.** *Endpoint* `/api/laporan/siswa/{id}/semua-nilai` mengembalikan identitas, jawaban, kunci jawaban, dan skor IQ peserta kepada siapa pun yang mengetahui alamatnya (T-01, BB-40). Pembacaan kode menunjukkan beberapa rute lain dengan pola serupa, misalnya rute nilai per part dan rute unggah gambar soal. Rute-rute ini belum diuji (T-14).
 3. **Peserta dapat mengubah jawaban peserta lain.** Fungsi simpan jawaban tidak memeriksa pemilik jawaban (T-02, BB-39).
 4. **Status batch dapat diubah tanpa login,** karena rute pengubah status tidak memakai *middleware* admin (T-03, BB-24).
@@ -104,7 +106,7 @@ Berdasarkan analisis tata laksana dan hasil pengujian (rincian pada BAB IV subba
 11. **Pesan validasi tidak konsisten.** Registrasi web menampilkan pesan berbahasa Inggris, sedangkan API berbahasa Indonesia (T-11).
 12. **Email aktivasi memuat password asli** bila verifikasi email diaktifkan. Temuan ini dibaca dari kode dan belum diuji (T-15).
 
-**Kesimpulan masalah.** Sistem yang berjalan sudah mendukung seluruh alur psikotes dari penyiapan data sampai laporan. Masalah utamanya ada pada tiga hal: pengendalian akses dan validasi data, ketepatan sebagian aturan penilaian, dan keterhubungan aplikasi Android dengan server.
+**Kesimpulan masalah.** Sistem yang berjalan sudah mendukung seluruh alur psikotes dari penyiapan data sampai laporan dan sudah dipakai pada pelaksanaan 1 Juli 2026. Masalah utamanya ada pada tiga hal: pengendalian akses dan validasi data, ketepatan sebagian aturan penilaian, dan keterhubungan aplikasi Android dengan server.
 
 ## 3.4 Alternatif Pemecahan Masalah
 

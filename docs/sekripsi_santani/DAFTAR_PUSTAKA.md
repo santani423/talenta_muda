@@ -64,7 +64,7 @@ Likert, R. (1932). A technique for the measurement of attitudes. *Archives of Ps
 Moshagen, M., Hilbig, B. E., & Zettler, I. (2018). The dark core of personality. *Psychological Review, 125*(5), 656–688. https://doi.org/10.1037/rev0000111
 
 Moshagen, M., Zettler, I., & Hilbig, B. E. (2020). Measuring the dark core of personality. *Psychological Assessment, 32*(2), 182–196. https://doi.org/10.1037/pas0000778 **[perlu dicek]**
-> Judul, penulis, jurnal, dan DOI sudah dipastikan. Artikel terbit daring pada 2019. Volume, nomor, dan halaman cetak belum dipastikan.
+> Judul, penulis, jurnal, dan DOI sudah dipastikan. Isi naskah (12 sifat gelap, 184 butir awal, D70/D35/D16, Tabel 1) dibaca dari versi pranaskah di darkfactor.org/measuringD.pdf. Artikel terbit daring pada 2019. Volume, nomor, dan halaman cetak belum dipastikan.
 
 Mulyono, P., & Purnomo, S. (2024). Manajemen psikotes berbasis Android. *Switch: Jurnal Sains dan Teknologi Informasi, 2*(5), 33–39. https://doi.org/10.62951/switch.v2i5.181
 
@@ -79,6 +79,8 @@ Oracle Corporation. (n.d.-a). *MySQL 8.4 reference manual: FOREIGN KEY constrain
 Oracle Corporation. (n.d.-b). *MySQL 8.4 reference manual: Type conversion in expression evaluation*. Diakses 7 Desember 2026, dari https://dev.mysql.com/doc/refman/8.4/en/type-conversion.html
 
 OWASP Foundation. (2021). *OWASP Top 10:2021*. https://owasp.org/Top10/
+
+Pearson. (2019). *MMPI®-2 scales*. Diakses 8 Desember 2026, dari https://www.pearsonclinical.ca/content/dam/school/global/clinical/us/assets/mmpi-2/mmpi-2-scales.pdf
 
 Pressman, R. S., & Maxim, B. R. (2020). *Software engineering: A practitioner's approach* (9th ed.). McGraw-Hill Education.
 
@@ -101,8 +103,7 @@ Zefanya, K. P., Zakaria, H., Amsyah, R. R., & Shuja, A. (2025). Sistem perancang
 
 | Lokasi | Pernyataan | Keterangan |
 |---|---|---|
-| BAB II 2.1.6, BAB III 3.5 | Teknik elisitasi kebutuhan tiga tahap dengan klasifikasi MDI (*Mandatory, Desirable, Inessential*) dan TOE (*Technical, Operational, Economic*) | Teknik ini lazim dipakai di skripsi sistem informasi di Indonesia, tetapi sumber primernya belum ditemukan. Cari buku metodologi yang dipakai program studi |
-| BAB II 2.2.4 | Tabel norma CFIT yang dipakai aplikasi (asal, tahun, populasi) | Perlu dokumen resmi dari pemilik instrumen |
-| BAB II 2.2.4 | Kategori kualifikasi IQ yang dipakai aplikasi | Perlu sumber resmi. Istilah "Mentally Defective" sudah tidak lazim dipakai |
-| BAB II 2.2.7 | Nama skala CRUD, FRUST, GRD, SC dalam Part 5.2 | Belum ditemukan pada Moshagen dkk. (2018, 2020) |
-| BAB II 2.2.8 | Komposisi komponen TRT1 dan TRT2 MMPI-2 | Perlu manual resmi MMPI-2 *content component scales* |
+| BAB III 3.5 | Teknik elisitasi kebutuhan tiga tahap dengan klasifikasi MDI (*Mandatory, Desirable, Inessential*) dan TOE (*Technical, Operational, Economic*) | Sudah ditangani di BAB II 2.1.6: tahapan dirujuk ke empat kegiatan elisitasi Sommerville (2016) dan penilaian TOE ke tiga aspek kelayakan Kendall dan Kendall (2019). Kategori MDI disebut sebagai kriteria penelitian ini, bukan teori dari sumber tertentu. Bila program studi memakai buku metodologi tertentu untuk MDI, tambahkan sitasinya |
+| BAB II 2.2.4, BAB IV 4.3.4 | Tabel norma CFIT dan kategori kualifikasi IQ yang dipakai aplikasi (asal, tahun, populasi) | Tidak dapat dirujuk karena tidak ada dokumen sumbernya. BAB II 2.2.4 menyatakannya sebagai batasan penelitian. Istilah "Mentally Defective" sudah tidak lazim dipakai |
+
+Pernyataan yang sudah memperoleh sumber terverifikasi pada 8 Desember 2026: nama dan jumlah butir 12 skala Part 5.2 (Moshagen dkk., 2020, Tabel 1) dan skala komponen TRT1/TRT2 MMPI-2 (Pearson, 2019).

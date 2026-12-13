@@ -18,22 +18,14 @@
                         <div class="widget-content">
                             <div class="w-content" style="padding: 0;">
                                 <div class="">
-                                    <p class="task-left">{{ $guru->count() }}</p>
                                     @php
-                                        $aktif = $guru->count();
-                                        $tidak_aktif = 0;
+                                        $guruTidakAktif = $guru->where('is_active', 0)->count();
                                     @endphp
-
-                                    @foreach ($guru as $g)
-                                        @if ($g->is_active == 0)
-                                            @php
-                                                $tidak_aktif++;
-                                                $aktif--;
-                                            @endphp
-                                        @endif
-                                    @endforeach
-                                    <p class="task-completed"><span>{{ $aktif }} User</span> Aktif</p>
-                                    {!! ($tidak_aktif != 0) ? '<p class="task-hight-priority"><span>'. $tidak_aktif .' Guru</span> Tidak Aktif</p>' :  ''; !!}
+                                    <p class="task-left">{{ $guru->count() }}</p>
+                                    <p class="task-completed"><span>{{ $guru->count() - $guruTidakAktif }} User</span> Aktif</p>
+                                    @if ($guruTidakAktif > 0)
+                                        <p class="task-hight-priority"><span>{{ $guruTidakAktif }} User</span> Tidak Aktif</p>
+                                    @endif
                                 </div>
                             </div>
                         </div>
@@ -54,22 +46,14 @@
                         <div class="widget-content">
                             <div class="w-content" style="padding: 0;">
                                 <div class="">
-                                    <p class="task-left">{{ $siswa->count() }}</p>
                                     @php
-                                        $aktif = $siswa->count();
-                                        $tidak_aktif = 0;
+                                        $siswaTidakAktif = $siswa->where('is_active', 0)->count();
                                     @endphp
-
-                                    @foreach ($siswa as $s)
-                                        @if ($s->is_active == 0)
-                                            @php
-                                                $tidak_aktif++;
-                                                $aktif--;
-                                            @endphp
-                                        @endif
-                                    @endforeach
-                                    <p class="task-completed"><span>{{ $aktif }} Peserta</span> Aktif</p>
-                                    {!! ($tidak_aktif != 0) ? '<p class="task-hight-priority"><span>'. $tidak_aktif .' Peserta</span> Tidak Aktif</p>' :  ''; !!}
+                                    <p class="task-left">{{ $siswa->count() }}</p>
+                                    <p class="task-completed"><span>{{ $siswa->count() - $siswaTidakAktif }} Peserta</span> Aktif</p>
+                                    @if ($siswaTidakAktif > 0)
+                                        <p class="task-hight-priority"><span>{{ $siswaTidakAktif }} Peserta</span> Tidak Aktif</p>
+                                    @endif
                                 </div>
                             </div>
                         </div>
@@ -88,8 +72,14 @@
                         <div class="widget-content">
                             <div class="w-content" style="padding: 0;">
                                 <div class="">
+                                    @php
+                                        $kelasNonaktif = $kelas->where('status', 'nonaktif')->count();
+                                    @endphp
                                     <p class="task-left">{{ $kelas->count() }}</p>
-                                    <p class="task-completed"><span>{{ $kelas->count() }} Batch</span> Aktif</p>
+                                    <p class="task-completed"><span>{{ $kelas->count() - $kelasNonaktif }} Batch</span> Aktif</p>
+                                    @if ($kelasNonaktif > 0)
+                                        <p class="task-hight-priority"><span>{{ $kelasNonaktif }} Batch</span> Nonaktif</p>
+                                    @endif
                                 </div>
                             </div>
                         </div>
@@ -111,7 +101,7 @@
                             <div class="w-content" style="padding: 0;">
                                 <div class="">
                                     <p class="task-left">{{ $mapel->count() }}</p>
-                                    <p class="task-completed">{{ $mapel->count() }} Psikotes</span> Aktif</p>
+                                    <p class="task-completed"><span>{{ $mapel->count() }} Psikotes</span> Aktif</p>
                                 </div>
                             </div>
                         </div>

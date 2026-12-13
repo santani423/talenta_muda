@@ -57,5 +57,4 @@
     </div>
     <!--  END CONTENT AREA  -->
     {!! session('pesan') !!}
-    @include('error.ew-t-p-s')
 @endsection

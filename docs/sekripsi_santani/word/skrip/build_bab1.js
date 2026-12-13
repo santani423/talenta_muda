@@ -1,5 +1,6 @@
 // Membuat BAB I dalam format Word dari BAB_I_PENDAHULUAN.md.
-// Pemakaian: node build_bab1.js <markdown> <gambar_waterfall.png> <output.docx>
+// Pemakaian: node build_bab1.js <markdown> <gambar_waterfall.png> <output.docx> [--final]
+// --final: catatan penyusunan (baris "> ") tidak dimuat sebagai komentar Word.
 const fs = require("fs");
 const {
   Document, Packer, Paragraph, TextRun, ImageRun, Table, TableRow, TableCell,
@@ -8,7 +9,8 @@ const {
   CommentRangeStart, CommentRangeEnd, CommentReference,
 } = require("docx");
 
-const [mdPath, imgPath, outPath] = process.argv.slice(2);
+const [mdPath, imgPath, outPath, ...flags] = process.argv.slice(2);
+const FINAL = flags.includes("--final");
 const md = fs.readFileSync(mdPath, "utf8").split("\n");
 
 const FONT = "Times New Roman";
@@ -142,7 +144,9 @@ while (i < md.length) {
     i += t2 ? 2 : 1;
     // catatan penyusunan sesudah judul dijadikan komentar pada judul
     let j = i; while (md[j].trim() === "") j++;
-    if (md[j].startsWith("> ")) {
+    if (md[j].startsWith("> ") && FINAL) {
+      i = j + 1;
+    } else if (md[j].startsWith("> ")) {
       pendingChapterNote = addComment(md[j].slice(2).replace(/^Catatan penyusunan[^:]*:\s*/, ""));
       i = j + 1;
     }
@@ -165,6 +169,7 @@ while (i < md.length) {
 
   // Catatan penyusunan lain -> komentar pada paragraf sebelumnya (keterangan gambar)
   if (line.startsWith("> ")) {
+    if (FINAL) { i++; continue; }
     const id = addComment(line.slice(2).replace(/^Catatan penyusunan[^:]*:\s*/, ""));
     const prev = children[children.length - 1];
     if (!prev.__commentTarget) throw new Error("Catatan penyusunan di posisi tak terduga, baris " + (i + 1));
@@ -259,7 +264,7 @@ const pageNum = (align) => [new Paragraph({
 })];
 
 const doc = new Document({
-  creator: "[NAMA LENGKAP PENYUSUN]",
+  creator: "Santani",
   title: "BAB I PENDAHULUAN",
   comments: { children: comments },
   styles: {

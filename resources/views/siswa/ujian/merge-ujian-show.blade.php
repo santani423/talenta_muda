@@ -22,7 +22,6 @@
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
         }
     </style>
-    <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <!-- BEGIN CONTENT AREA -->
     <div class="layout-px-spacing">
@@ -295,11 +294,11 @@
 
                 if (textareaId) { 
                     $.ajax({
-                        url: '{{ url('/siswa/ujian_essay/saveAnswer') }}',
+                        url: '{{ url('/siswa/simpan_essay') }}',
                         method: 'POST',
                         data: {
                             _token: $('meta[name="csrf-token"]').attr('content'),
-                            answer: answer,
+                            jawaban: answer,
                             id_essay: textareaId
                         },
                         success: function(response) {

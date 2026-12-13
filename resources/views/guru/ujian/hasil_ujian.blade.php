@@ -197,11 +197,11 @@
 
                                                             <tr class="text-center">
                                                                 <!-- Check if the key exists and is not null -->
-                                                                <td>{{ isset($s['jumlah_dijawab']) ? $s['jumlah_dijawab'] : '0' }}
+                                                                <td>{{ $s['jumlah_dijawab'] ?? 0 }}
                                                                 </td>
-                                                                <td>{{ isset($s['jumlah_tidak_dijawab']) ? $s['jumlah_tidak_dijawab'] : '0' }}
+                                                                <td>{{ $s['jumlah_tidak_dijawab'] ?? 0 }}
                                                                 </td>
-                                                                <td>{{ isset($s['total_nilai']) ? $s['total_nilai'] : '0' }}
+                                                                <td>{{ $s['total_nilai'] ?? 0 }}
                                                                 </td>
 
                                                                 
@@ -293,7 +293,6 @@
     </div>
     <!--  END CONTENT AREA  -->
     {!! session('pesan') !!}
-    @include('error.ew-t-p')
     <script>
         $('.reset-ujian').on('click', function(e) {
             var href = $(this).attr('href');

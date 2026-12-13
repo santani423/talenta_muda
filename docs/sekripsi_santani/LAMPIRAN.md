@@ -49,7 +49,7 @@ Lembar elisitasi Tahap I, Tahap II, Tahap III, dan *final draft* terdapat pada B
 
 ## Lampiran 4. Bukti Pengujian
 
-Semua bukti pengujian tersimpan di folder `bukti_pengujian/`. Pengujian dijalankan pada 7 Desember 2026 dengan server lokal `127.0.0.1:8765` dan basis data uji `talenta_muda_skripsi_uji`. Basis data hosting pada berkas `.env` tidak dipakai.
+Semua bukti pengujian tersimpan di folder `bukti_pengujian/`. Pengujian dijalankan pada 7 Desember 2026 dengan server lokal `127.0.0.1:8765` dan basis data uji `talenta_muda_skripsi_uji`. Server dan basis data situs talenta-muda.id tidak dipakai, sehingga data peserta pelaksanaan 1 Juli 2026 tidak tersentuh.
 
 | No | Berkas | Isi |
 |---|---|---|

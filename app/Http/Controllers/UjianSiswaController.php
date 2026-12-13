@@ -971,14 +971,14 @@ class UjianSiswaController extends Controller
             ->update(['ragu' => $request->ragu]);
         echo 'checked ragu';
     }
+    // Catatan: view ujian esai mengirim id_essay = ID soal (detail_essay.id), bukan ID baris essay_siswa.
+    // Update selalu dibatasi ke peserta yang sedang login agar tidak menimpa jawaban peserta lain.
     public function simpan_essay(Request $request)
     {
-        $id_detail_ujian = $request->idDetail;
-        $id_essay = $request->id_essay;
-        $jawaban = $request->jawaban;
         try {
-            EssaySiswa::where('id', $id_essay)
-                ->update(['jawaban' => $jawaban]);
+            EssaySiswa::where('siswa_id', session()->get('id'))
+                ->where('detail_ujian_id', $request->id_essay)
+                ->update(['jawaban' => $request->jawaban]);
             echo 'jawaban dikirim';
         } catch (\Exception $exeption) {
             echo $exeption->getMessage();
@@ -986,7 +986,8 @@ class UjianSiswaController extends Controller
     }
     public function ragu_essay(Request $request)
     {
-        EssaySiswa::where('id', $request->id_essay)
+        EssaySiswa::where('siswa_id', session()->get('id'))
+            ->where('detail_ujian_id', $request->id_essay)
             ->update(['ragu' => $request->ragu]);
 
         echo 'checked ragu';

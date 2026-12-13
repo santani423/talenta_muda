@@ -80,9 +80,10 @@
 | Tabel 1.2 | Metode Pengumpulan Data | [hlm] |
 | Tabel 1.3 | Sistematika Penulisan | [hlm] |
 | Tabel 2.1 | Domain dan *Facet* pada Basis Data Aplikasi | [hlm] |
-| Tabel 2.2 | Kategori OWASP Top 10:2021 yang Terkait dengan Penelitian | [hlm] |
-| Tabel 2.3 | Aspek yang Diamati dan Indikatornya | [hlm] |
-| Tabel 2.4 | *Literature Review* | [hlm] |
+| Tabel 2.2 | Sebaran Butir Part 5.2 Dibandingkan dengan D70 | [hlm] |
+| Tabel 2.3 | Kategori OWASP Top 10:2021 yang Terkait dengan Penelitian | [hlm] |
+| Tabel 2.4 | Aspek yang Diamati dan Indikatornya | [hlm] |
+| Tabel 2.5 | *Literature Review* | [hlm] |
 | Tabel 3.1 | Wewenang dan Tanggung Jawab | [hlm] |
 | Tabel 3.2 | Elisitasi Tahap I — Kebutuhan Fungsional (Draf Usulan Penyusun) | [hlm] |
 | Tabel 3.3 | Elisitasi Tahap I — Kebutuhan Nonfungsional (Draf Usulan Penyusun) | [hlm] |

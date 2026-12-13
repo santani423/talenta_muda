@@ -2,7 +2,6 @@
 @section('content')
     @include('template.navbar.guru')
 
-    <meta name="csrf-token" content="{{ csrf_token() }}">
     <!--  BEGIN CONTENT AREA  -->
     <div id="content" class="main-content">
 
@@ -76,10 +75,8 @@
                 </div>
             </div>
         </form>
+        @include('template.footer')
     </div>
-    @include('template.footer')
-    </div>
-
     <!--  END CONTENT AREA  -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.18/summernote-bs4.min.css" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.18/summernote-bs4.min.js"></script>

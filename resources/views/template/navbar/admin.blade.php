@@ -51,8 +51,8 @@
                     </li>
                 </ul>
             </li>
-            <li class="menu {{ ($menu['menu'] == 'kelas') ? 'active' : ''; }}">
-                <a href="{{ url("/admin/kelas") }}" aria-expanded="{{ ($menu['expanded'] == 'kelas') ? 'true' : 'false'; }}" class="dropdown-toggle">
+            <li class="menu {{ in_array($menu['menu'], ['kelas', 'batch']) ? 'active' : '' }}">
+                <a href="{{ url("/admin/kelas") }}" aria-expanded="{{ in_array($menu['expanded'], ['kelas', 'batch']) ? 'true' : 'false' }}" class="dropdown-toggle">
                     <div class="">
                         <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="css-i6dzq1">
                             <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
