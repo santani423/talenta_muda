@@ -51,6 +51,8 @@ class DatabaseSeeder extends Seeder
             // WaktuUjianSeeder::class,   
             // Peserta sampel + hasil ujian beragam (hanya untuk demo/pengujian):
             // HasilUjianSampelSeeder::class,
+            // 100 peserta Batch 1 bernama tetap; 30 di antaranya sudah ujian.
+            PesertaSeeder::class,
         ]);
     }
 }

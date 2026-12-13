@@ -10,6 +10,8 @@ import html
 import os
 import sys
 
+import utils.transport
+import utils.session
 FONT = "Times New Roman, Times, serif"
 FS = 16          # ukuran huruf
 LH = 19          # tinggi baris teks

@@ -27,14 +27,14 @@ use Illuminate\Support\Facades\Schema;
  */
 class HasilUjianSampelSeeder extends Seeder
 {
-    private const KODE_MERGE_UJIAN = 'merge_ujian_1';
+    protected const KODE_MERGE_UJIAN = 'merge_ujian_1';
 
     private const PREFIX_NIS = 'SAMPEL-';
 
     private const SEED = 2026;
 
     /** Tabel jawaban/waktu yang diisi untuk setiap peserta sampel. */
-    private const TABEL_JAWABAN = ['pg_siswa', 'visual_siswa', 'essay_siswa', 'kuesioner_siswa', 'waktu_ujian'];
+    protected const TABEL_JAWABAN = ['pg_siswa', 'visual_siswa', 'essay_siswa', 'kuesioner_siswa', 'waktu_ujian'];
 
     /**
      * Profil hasil ujian.
@@ -44,7 +44,7 @@ class HasilUjianSampelSeeder extends Seeder
      * - sikap    : kecenderungan jawaban kuesioner skala persetujuan.
      * - status   : selesai | kehabisan_waktu | berhenti | belum_mulai | seragam.
      */
-    private const PROFIL = [
+    protected const PROFIL = [
         'sangat_tinggi' => ['label' => 'Sangat tinggi', 'benar' => 0.95, 'kosong' => 0.00, 'kecepatan' => 0.55, 'sikap' => 'positif', 'status' => 'selesai'],
         'tinggi' => ['label' => 'Tinggi', 'benar' => 0.80, 'kosong' => 0.02, 'kecepatan' => 0.70, 'sikap' => 'cenderung_positif', 'status' => 'selesai'],
         'sedang' => ['label' => 'Sedang', 'benar' => 0.60, 'kosong' => 0.05, 'kecepatan' => 0.80, 'sikap' => 'netral', 'status' => 'selesai'],
@@ -88,7 +88,7 @@ class HasilUjianSampelSeeder extends Seeder
         ['Kevin Hartanto', 'Laki - Laki', 'Jakarta', '2004-09-14', 'seragam'],
     ];
 
-    private bool $adaKolomWaktuMulai = false;
+    protected bool $adaKolomWaktuMulai = false;
 
     public function run(): void
     {
@@ -139,9 +139,12 @@ class HasilUjianSampelSeeder extends Seeder
      * Seeder ini membuat data palsu, jadi minta konfirmasi bila database yang
      * dituju bukan database lokal (misalnya database hosting di .env).
      */
-    private function koneksiDisetujui(): bool
+    protected function koneksiDisetujui(): bool
     {
         $koneksi = config('database.default');
+        if (config("database.connections.{$koneksi}.driver") === 'sqlite') {
+            return true; // berkas lokal
+        }
         $host = (string) config("database.connections.{$koneksi}.host");
         $database = (string) config("database.connections.{$koneksi}.database");
 
@@ -160,7 +163,7 @@ class HasilUjianSampelSeeder extends Seeder
     }
 
     /** Part ujian dalam paket beserta soal dan kunci jawabannya, urut sesuai urutan. */
-    private function muatPart(string $kodeMerge): Collection
+    protected function muatPart(string $kodeMerge): Collection
     {
         return DB::table('relasi_ujian_merge as rum')
             ->join('ujian', 'ujian.kode', '=', 'rum.kode_ujian')
@@ -259,31 +262,7 @@ class HasilUjianSampelSeeder extends Seeder
             'updated_at' => $terdaftar,
         ]);
 
-        $statistik = [
-            'part_selesai' => 0,
-            'pg' => [0, 0],
-            'visual' => [0, 0],
-            'hitungan' => [0, 0],
-            'persamaan' => [0, 0],
-            'kuesioner' => [0, 0],
-        ];
-
-        if ($profil['status'] !== 'belum_mulai') {
-            // Ujian dikerjakan pada hari yang berbeda-beda dalam 4 minggu terakhir.
-            $mulai = Carbon::today()->subDays(2 + ($nomor * 2) % 26)->setTime(8, 0)->addMinutes(mt_rand(0, 90));
-
-            foreach ($parts as $urutan => $part) {
-                $keadaan = $this->keadaanPart($profil, $urutan);
-                if ($keadaan === null) {
-                    break;
-                }
-
-                $mulai = $this->kerjakanPart($siswaId, $part, $profil, $keadaan, $mulai, $statistik);
-                if ($keadaan !== 'dikerjakan') {
-                    $statistik['part_selesai']++;
-                }
-            }
-        }
+        $statistik = $this->kerjakanUjian($siswaId, $nomor, $profil, $parts);
 
         $persen = fn (array $s) => $s[1] > 0 ? sprintf('%d/%d (%d%%)', $s[0], $s[1], round($s[0] / $s[1] * 100)) : '-';
 
@@ -299,6 +278,43 @@ class HasilUjianSampelSeeder extends Seeder
             $persen($statistik['persamaan']),
             $persen($statistik['kuesioner']),
         ];
+    }
+
+    /**
+     * Mengisi waktu & jawaban seluruh part sesuai profil. Mengembalikan
+     * statistik jawaban (benar/total per jenis soal dan jumlah part selesai).
+     */
+    protected function kerjakanUjian(int $siswaId, int $nomor, array $profil, Collection $parts): array
+    {
+        $statistik = [
+            'part_selesai' => 0,
+            'pg' => [0, 0],
+            'visual' => [0, 0],
+            'hitungan' => [0, 0],
+            'persamaan' => [0, 0],
+            'kuesioner' => [0, 0],
+        ];
+
+        if ($profil['status'] === 'belum_mulai') {
+            return $statistik;
+        }
+
+        // Ujian dikerjakan pada hari yang berbeda-beda dalam 4 minggu terakhir.
+        $mulai = Carbon::today()->subDays(2 + ($nomor * 2) % 26)->setTime(8, 0)->addMinutes(mt_rand(0, 90));
+
+        foreach ($parts as $urutan => $part) {
+            $keadaan = $this->keadaanPart($profil, $urutan);
+            if ($keadaan === null) {
+                break;
+            }
+
+            $mulai = $this->kerjakanPart($siswaId, $part, $profil, $keadaan, $mulai, $statistik);
+            if ($keadaan !== 'dikerjakan') {
+                $statistik['part_selesai']++;
+            }
+        }
+
+        return $statistik;
     }
 
     /** null = part belum dibuka, 'dikerjakan' = sedang dikerjakan, selain itu selesai. */
