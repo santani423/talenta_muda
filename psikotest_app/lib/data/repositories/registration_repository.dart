@@ -4,7 +4,6 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 import '../../core/config/api_config.dart';
-import '../dummy/dummy_data.dart';
 import '../models/registration.dart';
 import 'auth_repository.dart';
 
@@ -147,39 +146,4 @@ class ApiRegistrationRepository implements RegistrationRepository {
       '${date.year.toString().padLeft(4, '0')}-'
       '${date.month.toString().padLeft(2, '0')}-'
       '${date.day.toString().padLeft(2, '0')}';
-}
-
-/// Simulasi registrasi lokal (dipakai di test).
-class DummyRegistrationRepository implements RegistrationRepository {
-  DummyRegistrationRepository({
-    this.latency = const Duration(milliseconds: 1200),
-    this.verificationRequired = false,
-  });
-
-  final Duration latency;
-  final bool verificationRequired;
-
-  final Set<String> _registeredEmails = {DummyData.demoEmail.toLowerCase()};
-
-  @override
-  Future<List<ClassGroup>> getClasses() async {
-    await Future<void>.delayed(latency ~/ 3);
-    return DummyData.classes;
-  }
-
-  @override
-  Future<RegistrationResult> register(RegistrationRequest request) async {
-    await Future<void>.delayed(latency);
-    final email = request.email.trim().toLowerCase();
-    if (!_registeredEmails.add(email)) {
-      throw const AuthException(
-        'Email sudah terdaftar. Gunakan email lain atau masuk dengan email '
-        'tersebut.',
-      );
-    }
-    return RegistrationResult(
-      verificationRequired: verificationRequired,
-      message: 'Registrasi berhasil.',
-    );
-  }
 }

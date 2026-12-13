@@ -28,6 +28,18 @@ class RouteServiceProvider extends ServiceProvider
             return Limit::perMinute(60)->by($request->user()?->id ?: $request->ip());
         });
 
+        // Aplikasi peserta: dihitung per token (autosave jawaban cukup sering),
+        // bukan per IP, karena peserta di lokasi tes berbagi satu IP publik.
+        RateLimiter::for('peserta', function (Request $request) {
+            $token = $request->bearerToken();
+
+            return Limit::perMinute(300)->by($token ? 'token:' . hash('sha256', $token) : 'ip:' . $request->ip());
+        });
+
+        RateLimiter::for('peserta-login', function (Request $request) {
+            return Limit::perMinute(10)->by(strtolower((string) $request->input('email')) . '|' . $request->ip());
+        });
+
         $this->routes(function () {
             Route::middleware('api')
                 ->prefix('api')

@@ -1,27 +1,10 @@
-/// Pengaturan aplikasi yang disimpan di state lokal.
+/// Preferensi lokal aplikasi.
 class AppSettings {
-  const AppSettings({
-    this.examNotifications = true,
-    this.timeWarning = true,
-    this.vibration = true,
-  });
+  const AppSettings({this.vibration = true});
 
-  /// Tampilkan notifikasi jadwal & hasil ujian (badge lonceng di beranda).
-  final bool examNotifications;
-
-  /// Tampilkan peringatan saat sisa waktu ujian 5 menit.
-  final bool timeWarning;
-
-  /// Getar saat peringatan waktu muncul.
+  /// Getar saat hitung mundur waktu terakhir muncul.
   final bool vibration;
 
-  AppSettings copyWith({
-    bool? examNotifications,
-    bool? timeWarning,
-    bool? vibration,
-  }) => AppSettings(
-    examNotifications: examNotifications ?? this.examNotifications,
-    timeWarning: timeWarning ?? this.timeWarning,
-    vibration: vibration ?? this.vibration,
-  );
+  AppSettings copyWith({bool? vibration}) =>
+      AppSettings(vibration: vibration ?? this.vibration);
 }

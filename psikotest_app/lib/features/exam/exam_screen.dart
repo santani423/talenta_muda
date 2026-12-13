@@ -1,65 +1,132 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_sizes.dart';
+import '../../core/network/api_client.dart';
 import '../../core/state/app_state.dart';
 import '../../core/widgets/app_bottom_sheet.dart';
 import '../../core/widgets/app_button.dart';
 import '../../core/widgets/app_dialog.dart';
 import '../../core/widgets/empty_state.dart';
 import '../../core/widgets/responsive_center.dart';
+import '../../data/models/exam.dart';
+import '../../data/repositories/exam_repository.dart';
 import '../../navigation/app_routes.dart';
 import 'exam_controller.dart';
 import 'widgets/exam_header.dart';
-import 'widgets/exam_summary.dart';
 import 'widgets/question_navigator_sheet.dart';
 import 'widgets/question_view.dart';
 
+/// Halaman pengerjaan part aktif.
+///
+/// Membuka halaman ini memanggil `POST .../mulai`: server memulai waktu part
+/// (sekali saja) dan mengirim soal tanpa kunci jawaban. Setelah part selesai
+/// (ditekan peserta atau waktu habis) peserta dibawa ke part berikutnya.
 class ExamScreen extends StatefulWidget {
-  const ExamScreen({super.key});
+  const ExamScreen({super.key, required this.args});
+
+  final PartRouteArgs args;
+
+  /// Jeda sebelum mencoba lagi mengirim jawaban akhir saat koneksi putus.
+  static const Duration finishRetryDelay = Duration(seconds: 5);
 
   @override
   State<ExamScreen> createState() => _ExamScreenState();
 }
 
-class _ExamScreenState extends State<ExamScreen> {
-  ExamController? _controller;
+class _ExamScreenState extends State<ExamScreen> with WidgetsBindingObserver {
+  PartController? _controller;
   bool _loadStarted = false;
-  bool _loadFailed = false;
-  bool _isSubmitting = false;
-  bool _timeWarningShown = false;
+  String? _loadError;
+
+  /// Pesan overlay saat jawaban akhir sedang dikirim.
+  String? _submitTitle;
+  String? _submitMessage;
+  bool _submitting = false;
+  bool _countdownAlerted = false;
+  bool _leaving = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (!_loadStarted) {
       _loadStarted = true;
-      _loadQuestions();
+      _load();
     }
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _controller?.dispose();
     super.dispose();
   }
 
-  Future<void> _loadQuestions() async {
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    final controller = _controller;
+    if (controller == null || controller.isFinished) return;
+    switch (state) {
+      case AppLifecycleState.resumed:
+        // Jam perangkat bisa berhenti saat aplikasi di latar belakang;
+        // samakan lagi sisa waktu dengan server.
+        unawaited(controller.resync());
+      case AppLifecycleState.paused:
+      case AppLifecycleState.inactive:
+      case AppLifecycleState.hidden:
+        unawaited(controller.flush());
+      case AppLifecycleState.detached:
+        break;
+    }
+  }
+
+  Future<void> _load() async {
     final state = AppScope.read(context);
-    final exam = state.activeExam!;
-    setState(() => _loadFailed = false);
+    final args = widget.args;
+    setState(() => _loadError = null);
     try {
-      final questions = await state.examRepository.getQuestions(exam.id);
+      final sheet = await state.examRepository.startPart(
+        args.examCode,
+        args.partCode,
+      );
+      final pending = await state.storage.readPendingAnswers(
+        '${args.examCode}/${args.partCode}',
+      );
       if (!mounted) return;
-      final controller = ExamController(exam: exam, questions: questions)
+      state.updateExam(sheet.overview);
+      final controller = PartController(
+        examCode: args.examCode,
+        sheet: sheet,
+        repository: state.examRepository,
+        storage: state.storage,
+        pendingAnswers: pending,
+      );
+      controller
         ..onTimeUp = _handleTimeUp
-        ..start();
-      controller.remaining.addListener(_checkTimeWarning);
+        ..onConflict = _handleConflict
+        ..onUnauthorized = (_) => _expire();
+      controller.remaining.addListener(_onRemainingChanged);
       setState(() => _controller = controller);
-    } catch (_) {
-      if (mounted) setState(() => _loadFailed = true);
+      controller.start();
+    } on ExamConflictException catch (e) {
+      if (mounted) _backToSession(message: e.message, session: e.session);
+    } on ApiException catch (e) {
+      if (!mounted) return;
+      if (e.isUnauthorized) {
+        await _expire();
+        return;
+      }
+      setState(() => _loadError = e.message);
     }
   }
 
@@ -67,50 +134,158 @@ class _ExamScreenState extends State<ExamScreen> {
   // Waktu
   // ---------------------------------------------------------------------------
 
-  void _checkTimeWarning() {
+  void _onRemainingChanged() {
     final controller = _controller;
-    if (controller == null || _timeWarningShown) return;
+    if (controller == null || _countdownAlerted) return;
     final remaining = controller.remaining.value;
-    if (remaining > ExamHeader.warningThreshold || remaining == Duration.zero) {
+    if (remaining > controller.revealThreshold || remaining == Duration.zero) {
       return;
     }
-    _timeWarningShown = true;
-    final settings = AppScope.read(context).settings;
-    if (settings.vibration) HapticFeedback.vibrate();
-    if (settings.timeWarning) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          backgroundColor: AppColors.warningDark,
-          content: Text('Waktu tersisa 5 menit. Periksa kembali jawaban Anda.'),
-        ),
-      );
-    }
+    _countdownAlerted = true;
+    if (AppScope.read(context).settings.vibration) HapticFeedback.vibrate();
   }
 
-  Future<void> _handleTimeUp() async {
-    if (_isSubmitting || !mounted) return;
-    // Tutup dialog/bottom sheet yang mungkin sedang terbuka.
-    Navigator.of(
-      context,
-    ).popUntil((route) => route.settings.name == AppRoutes.exam);
-    await showAppConfirmDialog(
-      context,
-      title: 'Waktu Habis',
-      message:
-          'Waktu ujian telah berakhir. Jawaban Anda disimpan secara '
-          'otomatis.',
-      confirmLabel: 'Lihat Hasil',
-      cancelLabel: null,
-      icon: LucideIcons.alarmClock,
-      iconColor: AppColors.warningDark,
-      iconBackground: AppColors.warningSoft,
-      barrierDismissible: false,
-    );
-    if (mounted) await _submit();
+  void _handleTimeUp() {
+    if (!mounted || _submitting) return;
+    // Tutup dialog/bottom sheet yang mungkin terbuka.
+    Navigator.of(context).popUntil((route) => route is! PopupRoute);
+    FocusScope.of(context).unfocus();
+    unawaited(_submit(timeUp: true));
   }
 
   // ---------------------------------------------------------------------------
-  // Navigasi & penyelesaian
+  // Selesai
+  // ---------------------------------------------------------------------------
+
+  Future<void> _confirmFinish() async {
+    final controller = _controller;
+    if (controller == null || controller.isLocked || _submitting) return;
+    final unanswered = controller.unansweredCount;
+    final confirmed = await showAppConfirmDialog(
+      context,
+      title: 'Selesaikan Bagian Ini?',
+      message: unanswered > 0
+          ? 'Masih ada $unanswered soal yang belum dijawab. Setelah '
+                'diselesaikan, bagian ini tidak dapat dikerjakan ulang.'
+          : 'Semua soal sudah dijawab. Setelah diselesaikan, bagian ini '
+                'tidak dapat dikerjakan ulang.',
+      confirmLabel: 'Ya, Selesaikan',
+      cancelLabel: 'Periksa Lagi',
+      icon: LucideIcons.flag,
+      content: _FinishSummary(
+        answered: controller.answeredCount,
+        unanswered: unanswered,
+      ),
+    );
+    if (confirmed == true && mounted && !controller.isLocked) {
+      await _submit(timeUp: false);
+    }
+  }
+
+  Future<void> _submit({required bool timeUp}) async {
+    final controller = _controller;
+    if (controller == null || _submitting) return;
+    _submitting = true;
+    setState(() {
+      _submitTitle = timeUp ? 'Waktu Habis' : 'Menyelesaikan Bagian';
+      _submitMessage = timeUp
+          ? 'Waktu untuk bagian ini telah berakhir. Jawaban Anda sedang '
+                'dikirim...'
+          : 'Mengirim jawaban Anda...';
+    });
+
+    while (mounted) {
+      try {
+        final result = await controller.finish();
+        if (!mounted) return;
+        _backToSession(
+          session: result.session,
+          message: result.wasClosed
+              ? 'Waktu bagian ini sudah habis sebelumnya. Jawaban yang '
+                    'sudah tersimpan tetap tercatat.'
+              : null,
+        );
+        return;
+      } on ExamConflictException catch (e) {
+        if (mounted) _backToSession(message: e.message, session: e.session);
+        return;
+      } on ApiException catch (e) {
+        if (!mounted) return;
+        if (e.isUnauthorized) {
+          await _expire();
+          return;
+        }
+        if (!timeUp) {
+          // Waktu masih ada: peserta dapat mencoba lagi sendiri.
+          _submitting = false;
+          setState(() => _submitTitle = _submitMessage = null);
+          ScaffoldMessenger.of(context)
+            ..hideCurrentSnackBar()
+            ..showSnackBar(SnackBar(content: Text(e.message)));
+          return;
+        }
+        // Waktu habis: terus coba kirim sampai berhasil, jawaban tetap
+        // tersimpan di perangkat selama menunggu.
+        setState(
+          () => _submitMessage =
+              '${e.message}\nJawaban tersimpan di perangkat dan akan dikirim '
+              'otomatis saat koneksi kembali.',
+        );
+        await Future<void>.delayed(ExamScreen.finishRetryDelay);
+      }
+    }
+  }
+
+  void _handleConflict(ExamConflictException e) {
+    if (!mounted || _leaving) return;
+    final controller = _controller;
+    if (controller != null) {
+      // Part sudah ditutup server: jawaban yang tertunda tidak lagi diterima.
+      unawaited(
+        AppScope.read(
+          context,
+        ).storage.writePendingAnswers(controller.storageKey, const {}),
+      );
+    }
+    _backToSession(message: e.message, session: e.session);
+  }
+
+  void _backToSession({String? message, ExamSession? session}) {
+    if (_leaving) return;
+    _leaving = true;
+    final state = AppScope.read(context);
+    if (session != null) state.updateExam(session.overview);
+    final navigator = Navigator.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    navigator.popUntil((route) => route is! PopupRoute);
+    navigator.pushReplacementNamed(
+      AppRoutes.examSession,
+      arguments: widget.args.examCode,
+    );
+    if (message != null) {
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(message)));
+    }
+  }
+
+  Future<void> _expire() async {
+    if (_leaving) return;
+    _leaving = true;
+    final state = AppScope.read(context);
+    final navigator = Navigator.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    await state.expireSession();
+    messenger.showSnackBar(
+      const SnackBar(
+        content: Text('Sesi Anda telah berakhir. Silakan masuk kembali.'),
+      ),
+    );
+    navigator.pushNamedAndRemoveUntil(AppRoutes.login, (_) => false);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Navigasi
   // ---------------------------------------------------------------------------
 
   Future<void> _openNavigator() async {
@@ -121,60 +296,35 @@ class _ExamScreenState extends State<ExamScreen> {
     );
     switch (action) {
       case GoToQuestion(:final index):
-        controller.goTo(index);
-      case FinishExam():
+        controller.goToQuestion(index);
+      case FinishPart():
         await _confirmFinish();
       case null:
         break;
     }
   }
 
-  Future<void> _confirmFinish() async {
+  Future<void> _confirmExit() async {
     final controller = _controller;
-    if (controller == null || controller.isFinished || _isSubmitting) return;
-
-    final unanswered = controller.unansweredCount;
-    final confirmed = await showAppConfirmDialog(
+    if (controller == null || _submitting) return;
+    final leave = await showAppConfirmDialog(
       context,
-      title: 'Selesaikan Ujian?',
-      message: unanswered > 0
-          ? 'Masih ada $unanswered soal yang belum dijawab. Jawaban tidak '
-                'dapat diubah setelah ujian diselesaikan.'
-          : 'Semua soal sudah dijawab. Jawaban tidak dapat diubah setelah '
-                'ujian diselesaikan.',
-      confirmLabel: 'Ya, Selesaikan',
-      cancelLabel: 'Periksa Lagi',
-      icon: LucideIcons.flag,
-      content: ExamSummary(
-        answered: controller.answeredCount,
-        doubtful: controller.doubtfulCount,
-        unanswered: unanswered,
-      ),
+      title: 'Keluar dari Ujian?',
+      message:
+          'Waktu bagian ini tetap berjalan walaupun Anda keluar. Jawaban '
+          'yang sudah dipilih tetap tersimpan dan Anda dapat melanjutkan '
+          'dari Beranda selama waktu masih tersedia.',
+      confirmLabel: 'Keluar',
+      cancelLabel: 'Lanjutkan Ujian',
+      icon: LucideIcons.logOut,
+      iconColor: AppColors.warningDark,
+      iconBackground: AppColors.warningSoft,
     );
-    if (confirmed == true && mounted && !controller.isFinished) {
-      controller.finish();
-      await _submit();
-    }
-  }
-
-  Future<void> _submit() async {
-    final controller = _controller;
-    if (controller == null || _isSubmitting) return;
-    _isSubmitting = true;
-    controller.finish();
-
-    final appState = AppScope.read(context);
-    showAppLoadingDialog(context, message: 'Menyimpan jawaban...');
-    final result = await appState.submitExam(
-      answers: controller.answers,
-      duration: controller.elapsed,
-    );
-    if (!mounted) return;
-    Navigator.of(context).pushNamedAndRemoveUntil(
-      AppRoutes.examResult,
-      ModalRoute.withName(AppRoutes.home),
-      arguments: result,
-    );
+    if (leave != true || !mounted) return;
+    unawaited(controller.flush());
+    _leaving = true;
+    unawaited(AppScope.read(context).refreshExams());
+    Navigator.of(context).pop();
   }
 
   // ---------------------------------------------------------------------------
@@ -185,10 +335,10 @@ class _ExamScreenState extends State<ExamScreen> {
   Widget build(BuildContext context) {
     final controller = _controller;
     return PopScope(
-      // Selama ujian berlangsung tombol kembali memunculkan konfirmasi selesai.
+      // Saat memuat/gagal memuat peserta boleh langsung kembali.
       canPop: controller == null,
       onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) _confirmFinish();
+        if (!didPop) _confirmExit();
       },
       child: AnnotatedRegion<SystemUiOverlayStyle>(
         value: SystemUiOverlayStyle.light.copyWith(
@@ -204,7 +354,7 @@ class _ExamScreenState extends State<ExamScreen> {
       backgroundColor: AppColors.primary,
       body: SafeArea(
         child: Center(
-          child: _loadFailed
+          child: _loadError != null
               ? Container(
                   margin: const EdgeInsets.all(AppSpacing.xxl),
                   decoration: BoxDecoration(
@@ -214,11 +364,25 @@ class _ExamScreenState extends State<ExamScreen> {
                   child: EmptyState(
                     icon: LucideIcons.wifiOff,
                     title: 'Gagal memuat soal',
-                    message: 'Periksa koneksi Anda lalu coba lagi.',
-                    action: AppButton(
-                      label: 'Coba Lagi',
-                      expand: false,
-                      onPressed: _loadQuestions,
+                    message: _loadError!,
+                    action: Wrap(
+                      spacing: AppSpacing.md,
+                      runSpacing: AppSpacing.sm,
+                      alignment: WrapAlignment.center,
+                      children: [
+                        AppButton(
+                          label: 'Kembali',
+                          expand: false,
+                          variant: AppButtonVariant.outline,
+                          onPressed: () => Navigator.of(context).maybePop(),
+                        ),
+                        AppButton(
+                          label: 'Coba Lagi',
+                          expand: false,
+                          icon: LucideIcons.rotateCw,
+                          onPressed: _load,
+                        ),
+                      ],
                     ),
                   ),
                 )
@@ -234,7 +398,7 @@ class _ExamScreenState extends State<ExamScreen> {
                     ),
                     const SizedBox(height: AppSpacing.lg),
                     Text(
-                      'Menyiapkan soal ujian...',
+                      'Menyiapkan soal...',
                       style: Theme.of(
                         context,
                       ).textTheme.titleSmall?.copyWith(color: Colors.white),
@@ -246,66 +410,133 @@ class _ExamScreenState extends State<ExamScreen> {
     );
   }
 
-  Widget _buildExam(ExamController controller) {
+  Widget _buildExam(PartController controller) {
     return ListenableBuilder(
       listenable: controller,
       builder: (context, _) {
-        final question = controller.current;
-        return Scaffold(
-          backgroundColor: AppColors.primary,
-          body: Column(
-            children: [
-              ExamHeader(
-                controller: controller,
-                onOpenNavigator: _openNavigator,
-              ),
-              Expanded(
-                child: ClipRRect(
-                  borderRadius: const BorderRadius.vertical(
-                    top: Radius.circular(AppRadius.xl + 4),
+        return Stack(
+          children: [
+            Scaffold(
+              backgroundColor: AppColors.primary,
+              body: Column(
+                children: [
+                  ExamHeader(
+                    controller: controller,
+                    onOpenNavigator: _openNavigator,
+                    onExit: _confirmExit,
                   ),
-                  child: ColoredBox(
-                    color: AppColors.background,
-                    child: AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 220),
-                      switchInCurve: Curves.easeOut,
-                      switchOutCurve: Curves.easeIn,
-                      // Isi area penuh agar soal selalu mulai dari atas
-                      // (default AnimatedSwitcher memusatkan konten).
-                      layoutBuilder: (current, previous) => Stack(
-                        fit: StackFit.expand,
-                        children: [...previous, ?current],
+                  Expanded(
+                    child: ClipRRect(
+                      borderRadius: const BorderRadius.vertical(
+                        top: Radius.circular(AppRadius.xl + 4),
                       ),
-                      transitionBuilder: (child, animation) => FadeTransition(
-                        opacity: animation,
-                        child: SlideTransition(
-                          position: Tween(
-                            begin: const Offset(0.03, 0),
-                            end: Offset.zero,
-                          ).animate(animation),
-                          child: child,
+                      child: ColoredBox(
+                        color: AppColors.background,
+                        child: AnimatedSwitcher(
+                          duration: const Duration(milliseconds: 220),
+                          layoutBuilder: (current, previous) => Stack(
+                            fit: StackFit.expand,
+                            children: [...previous, ?current],
+                          ),
+                          transitionBuilder: (child, animation) =>
+                              FadeTransition(opacity: animation, child: child),
+                          child: KeyedSubtree(
+                            key: ValueKey(controller.page),
+                            child: _PageContent(controller: controller),
+                          ),
                         ),
-                      ),
-                      child: QuestionView(
-                        key: ValueKey(question.id),
-                        question: question,
-                        number: controller.currentIndex + 1,
-                        selectedIndex: controller.selectedOptionOf(question),
-                        isDoubtful: controller.isDoubtful(question),
-                        onSelect: controller.selectOption,
                       ),
                     ),
                   ),
-                ),
+                ],
               ),
-            ],
-          ),
-          bottomNavigationBar: _ExamBottomBar(
-            controller: controller,
-            onFinish: _confirmFinish,
-          ),
+              bottomNavigationBar: _ExamBottomBar(
+                controller: controller,
+                onFinish: _confirmFinish,
+              ),
+            ),
+            if (_submitTitle != null)
+              _SubmitOverlay(
+                title: _submitTitle!,
+                message: _submitMessage ?? '',
+                timeUp: controller.isTimeUp,
+              ),
+          ],
         );
       },
+    );
+  }
+}
+
+class _PageContent extends StatelessWidget {
+  const _PageContent({required this.controller});
+
+  final PartController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final locked = controller.isLocked;
+    final questions = controller.pageQuestions;
+    final start = controller.pageStart;
+    const padding = EdgeInsets.fromLTRB(
+      AppSpacing.page,
+      AppSpacing.xl,
+      AppSpacing.page,
+      AppSpacing.xxl,
+    );
+
+    if (controller.questions.isEmpty) {
+      return const Center(
+        child: EmptyState(
+          icon: LucideIcons.fileText,
+          title: 'Belum ada soal',
+          message:
+              'Soal untuk bagian ini belum tersedia. Hubungi pengawas, atau '
+              'selesaikan bagian ini untuk melanjutkan.',
+        ),
+      );
+    }
+
+    if (controller.perPage > 1) {
+      return ListView.separated(
+        padding: padding,
+        itemCount: questions.length + 1,
+        separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.md),
+        itemBuilder: (context, i) {
+          if (i == 0) {
+            return ResponsiveCenter(
+              child: ScaleLegend(options: questions.first.options),
+            );
+          }
+          final question = questions[i - 1];
+          return ResponsiveCenter(
+            child: QuestionnaireItem(
+              question: question,
+              number: start + i,
+              answer: controller.answerOf(question),
+              onSelect: locked
+                  ? null
+                  : (code) => controller.toggleChoice(question, code),
+            ),
+          );
+        },
+      );
+    }
+
+    final question = questions.first;
+    return SingleChildScrollView(
+      padding: padding,
+      child: ResponsiveCenter(
+        child: QuestionView(
+          question: question,
+          number: start + 1,
+          answer: controller.answerOf(question),
+          onToggle: locked
+              ? null
+              : (code) => controller.toggleChoice(question, code),
+          onText: locked ? null : (text) => controller.setText(question, text),
+        ),
+      ),
     );
   }
 }
@@ -313,12 +544,12 @@ class _ExamScreenState extends State<ExamScreen> {
 class _ExamBottomBar extends StatelessWidget {
   const _ExamBottomBar({required this.controller, required this.onFinish});
 
-  final ExamController controller;
+  final PartController controller;
   final VoidCallback onFinish;
 
   @override
   Widget build(BuildContext context) {
-    final doubtful = controller.isDoubtful(controller.current);
+    final locked = controller.isLocked;
     return DecoratedBox(
       decoration: const BoxDecoration(
         color: AppColors.surface,
@@ -334,63 +565,140 @@ class _ExamBottomBar extends StatelessWidget {
             AppSpacing.md,
           ),
           child: ResponsiveCenter(
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                // Sembunyikan ikon pada layar sempit agar label tetap utuh.
-                final showIcons = constraints.maxWidth >= 340;
-                return Row(
-                  children: [
-                    AppSquareIconButton(
-                      icon: LucideIcons.chevronLeft,
-                      tooltip: 'Soal Sebelumnya',
-                      onPressed: controller.isFirst
-                          ? null
-                          : controller.previous,
+            child: Row(
+              children: [
+                AppSquareIconButton(
+                  icon: LucideIcons.chevronLeft,
+                  tooltip: 'Sebelumnya',
+                  onPressed: controller.isFirstPage
+                      ? null
+                      : controller.previous,
+                ),
+                const SizedBox(width: AppSpacing.md),
+                Expanded(
+                  child: controller.isLastPage
+                      ? AppButton(
+                          label: 'Selesaikan Bagian',
+                          trailingIcon: LucideIcons.flag,
+                          onPressed: locked ? null : onFinish,
+                        )
+                      : AppButton(
+                          label: 'Selanjutnya',
+                          trailingIcon: LucideIcons.arrowRight,
+                          onPressed: controller.next,
+                        ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _FinishSummary extends StatelessWidget {
+  const _FinishSummary({required this.answered, required this.unanswered});
+
+  final int answered;
+  final int unanswered;
+
+  @override
+  Widget build(BuildContext context) {
+    Widget cell(String label, int value, Color color) => Expanded(
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
+        decoration: BoxDecoration(
+          color: color.withValues(alpha: 0.1),
+          borderRadius: BorderRadius.circular(AppRadius.sm),
+        ),
+        child: Column(
+          children: [
+            Text(
+              '$value',
+              style: Theme.of(
+                context,
+              ).textTheme.titleLarge?.copyWith(color: color),
+            ),
+            Text(label, style: Theme.of(context).textTheme.labelSmall),
+          ],
+        ),
+      ),
+    );
+    return Row(
+      children: [
+        cell('Terjawab', answered, AppColors.primary),
+        const SizedBox(width: AppSpacing.md),
+        cell('Belum dijawab', unanswered, AppColors.warningDark),
+      ],
+    );
+  }
+}
+
+/// Lapisan penutup saat jawaban akhir dikirim (termasuk saat waktu habis).
+class _SubmitOverlay extends StatelessWidget {
+  const _SubmitOverlay({
+    required this.title,
+    required this.message,
+    required this.timeUp,
+  });
+
+  final String title;
+  final String message;
+  final bool timeUp;
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    return Positioned.fill(
+      child: Material(
+        color: Colors.black54,
+        child: Center(
+          child: Container(
+            margin: const EdgeInsets.all(AppSpacing.xxl),
+            padding: const EdgeInsets.all(AppSpacing.xxl),
+            constraints: const BoxConstraints(maxWidth: 400),
+            decoration: BoxDecoration(
+              color: AppColors.surface,
+              borderRadius: BorderRadius.circular(AppRadius.xl),
+            ),
+            child: Semantics(
+              liveRegion: true,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    width: 64,
+                    height: 64,
+                    decoration: BoxDecoration(
+                      color: timeUp
+                          ? AppColors.warningSoft
+                          : AppColors.secondary,
+                      shape: BoxShape.circle,
                     ),
-                    const SizedBox(width: AppSpacing.sm + 2),
-                    Expanded(
-                      child: AppButton(
-                        label: 'Ragu-ragu',
-                        variant: AppButtonVariant.soft,
-                        horizontalPadding: AppSpacing.sm + 2,
-                        icon: showIcons
-                            ? (doubtful
-                                  ? LucideIcons.bookmarkCheck
-                                  : LucideIcons.bookmark)
-                            : null,
-                        backgroundColor: doubtful
-                            ? AppColors.warningSoft
-                            : AppColors.lavenderSoft,
-                        foregroundColor: doubtful
-                            ? AppColors.warningDark
-                            : AppColors.textPrimary,
-                        borderColor: doubtful
-                            ? AppColors.warning
-                            : AppColors.border,
-                        onPressed: controller.toggleDoubtful,
-                      ),
+                    child: Icon(
+                      timeUp ? LucideIcons.alarmClock : LucideIcons.send,
+                      size: 30,
+                      color: timeUp ? AppColors.warningDark : AppColors.primary,
                     ),
-                    const SizedBox(width: AppSpacing.sm + 2),
-                    Expanded(
-                      child: controller.isLast
-                          ? AppButton(
-                              label: 'Selesai',
-                              horizontalPadding: AppSpacing.sm + 2,
-                              trailingIcon: showIcons ? LucideIcons.flag : null,
-                              onPressed: onFinish,
-                            )
-                          : AppButton(
-                              label: 'Selanjutnya',
-                              horizontalPadding: AppSpacing.sm + 2,
-                              trailingIcon: showIcons
-                                  ? LucideIcons.arrowRight
-                                  : null,
-                              onPressed: controller.next,
-                            ),
+                  ),
+                  const SizedBox(height: AppSpacing.lg),
+                  Text(title, style: textTheme.titleLarge),
+                  const SizedBox(height: AppSpacing.sm),
+                  Text(
+                    message,
+                    textAlign: TextAlign.center,
+                    style: textTheme.bodyMedium?.copyWith(
+                      color: AppColors.textSecondary,
                     ),
-                  ],
-                );
-              },
+                  ),
+                  const SizedBox(height: AppSpacing.xl),
+                  const SizedBox.square(
+                    dimension: 32,
+                    child: CircularProgressIndicator(strokeWidth: 3),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

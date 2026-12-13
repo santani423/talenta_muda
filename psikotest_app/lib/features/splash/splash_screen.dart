@@ -1,11 +1,10 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_sizes.dart';
 import '../../core/constants/app_strings.dart';
+import '../../core/state/app_state.dart';
 import '../../core/widgets/brand.dart';
 import '../../core/widgets/illustrations.dart';
 import '../../navigation/app_routes.dart';
@@ -35,25 +34,31 @@ class _SplashScreenState extends State<SplashScreen>
     curve: const Interval(0.35, 1, curve: Curves.easeOut),
   );
 
-  Timer? _timer;
-
   @override
   void initState() {
     super.initState();
     // Hitung durasi tampil sejak frame pertama benar-benar muncul di layar.
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      _timer = Timer(SplashScreen.displayDuration, () {
-        if (mounted) {
-          Navigator.of(context).pushReplacementNamed(AppRoutes.login);
-        }
-      });
-    });
+    WidgetsBinding.instance.addPostFrameCallback((_) => _start());
+  }
+
+  /// Memulihkan sesi login tersimpan agar ujian yang sedang berjalan dapat
+  /// langsung dilanjutkan setelah aplikasi dibuka kembali.
+  Future<void> _start() async {
+    if (!mounted) return;
+    final state = AppScope.read(context);
+    final results = await Future.wait([
+      state.restoreSession(),
+      Future<void>.delayed(SplashScreen.displayDuration),
+    ]);
+    if (!mounted) return;
+    final loggedIn = results.first as bool;
+    Navigator.of(
+      context,
+    ).pushReplacementNamed(loggedIn ? AppRoutes.home : AppRoutes.login);
   }
 
   @override
   void dispose() {
-    _timer?.cancel();
     _controller.dispose();
     super.dispose();
   }

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-import '../../data/dummy/dummy_data.dart';
 import '../constants/app_colors.dart';
 import '../constants/app_sizes.dart';
 import 'app_bottom_sheet.dart';
@@ -9,7 +8,7 @@ import 'app_button.dart';
 import 'app_card.dart';
 
 /// Bottom sheet bantuan berisi kontak administrator.
-/// [extra] dapat diisi konten tambahan (mis. akun demo di halaman login).
+/// [extra] dapat diisi konten tambahan sesuai halaman pemanggil.
 Future<T?> showHelpContactSheet<T>(BuildContext context, {Widget? extra}) {
   return showAppBottomSheet<T>(
     context,
@@ -33,19 +32,14 @@ Future<T?> showHelpContactSheet<T>(BuildContext context, {Widget? extra}) {
           ),
           const SizedBox(height: AppSpacing.lg),
           const _ContactRow(
-            icon: LucideIcons.mail,
-            label: 'Email',
-            value: DummyData.adminEmail,
+            icon: LucideIcons.mapPin,
+            label: 'Saat ujian berlangsung',
+            value: 'Sampaikan kendala kepada pengawas di lokasi tes',
           ),
           const _ContactRow(
-            icon: LucideIcons.phone,
-            label: 'Telepon',
-            value: DummyData.adminPhone,
-          ),
-          const _ContactRow(
-            icon: LucideIcons.clock3,
-            label: 'Jam Layanan',
-            value: DummyData.adminHours,
+            icon: LucideIcons.globe,
+            label: 'Lupa password',
+            value: 'Gunakan menu "Lupa Password" di website Talenta Muda',
           ),
           if (extra != null) ...[const SizedBox(height: AppSpacing.sm), extra],
         ],

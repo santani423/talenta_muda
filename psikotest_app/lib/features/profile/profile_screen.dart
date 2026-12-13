@@ -39,6 +39,31 @@ class ProfileScreen extends StatelessWidget {
     navigator.pushNamedAndRemoveUntil(AppRoutes.login, (_) => false);
   }
 
+  /// Data akun dari website; baris yang kosong tidak ditampilkan.
+  static List<(IconData, String, String)> _rows(Participant p) => [
+    (LucideIcons.userRound, 'Nama Lengkap', p.name),
+    if (p.participantNumber != null)
+      (LucideIcons.idCard, 'NIS', p.participantNumber!),
+    (LucideIcons.mail, 'Email', p.email),
+    if (p.className != null) (LucideIcons.graduationCap, 'Kelas', p.className!),
+    if (p.gender != null)
+      (LucideIcons.venusAndMars, 'Jenis Kelamin', _gender(p.gender!)),
+    if (p.birthPlace != null || p.birthDate != null)
+      (
+        LucideIcons.cake,
+        'Tempat, Tanggal Lahir',
+        [
+          ?p.birthPlace,
+          if (p.birthDate != null) DateFormatter.fullDate(p.birthDate!),
+        ].join(', '),
+      ),
+  ];
+
+  /// Website menyimpan "Laki - Laki" / "Perempuan".
+  static String _gender(String value) => value
+      .replaceAll(RegExp(r'\s*-\s*'), '-')
+      .replaceFirstMapped(RegExp(r'-(\w)'), (m) => '-${m[1]!.toLowerCase()}');
+
   void _showAbout(BuildContext context) {
     showAboutDialog(
       context: context,
@@ -49,8 +74,8 @@ class ProfileScreen extends StatelessWidget {
       children: [
         const SizedBox(height: AppSpacing.lg),
         const Text(
-          'Aplikasi ujian psikotes online yang mudah, cepat dan terpercaya. '
-          'Versi ini merupakan prototipe dengan data contoh.',
+          'Aplikasi peserta psikotes Talenta Muda. Ujian, waktu, dan '
+          'jawaban tersinkron dengan website.',
         ),
       ],
     );
@@ -87,37 +112,13 @@ class ProfileScreen extends StatelessWidget {
                 ),
                 child: Column(
                   children: [
-                    InfoTileRow(
-                      icon: LucideIcons.userRound,
-                      label: 'Nama Lengkap',
-                      value: participant.name,
-                    ),
-                    InfoTileRow(
-                      icon: LucideIcons.idCard,
-                      label: 'No. Peserta',
-                      value: participant.participantNumber,
-                    ),
-                    InfoTileRow(
-                      icon: LucideIcons.mail,
-                      label: 'Email',
-                      value: participant.email,
-                    ),
-                    InfoTileRow(
-                      icon: LucideIcons.phone,
-                      label: 'No. Telepon',
-                      value: participant.phone,
-                    ),
-                    InfoTileRow(
-                      icon: LucideIcons.building2,
-                      label: 'Instansi',
-                      value: participant.institution,
-                    ),
-                    InfoTileRow(
-                      icon: LucideIcons.cake,
-                      label: 'Tanggal Lahir',
-                      value: DateFormatter.fullDate(participant.birthDate),
-                      showDivider: false,
-                    ),
+                    for (final (index, row) in _rows(participant).indexed)
+                      InfoTileRow(
+                        icon: row.$1,
+                        label: row.$2,
+                        value: row.$3,
+                        showDivider: index < _rows(participant).length - 1,
+                      ),
                   ],
                 ),
               ),
@@ -132,7 +133,7 @@ class ProfileScreen extends StatelessWidget {
                     MenuTile(
                       icon: LucideIcons.settings,
                       title: 'Pengaturan Aplikasi',
-                      subtitle: 'Notifikasi dan preferensi ujian',
+                      subtitle: 'Preferensi saat ujian',
                       onTap: () =>
                           Navigator.of(context).pushNamed(AppRoutes.settings),
                     ),
@@ -199,10 +200,11 @@ class _ProfileHeader extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 2),
-                Text(
-                  'No. Peserta: ${participant.participantNumber}',
-                  style: textTheme.bodySmall?.copyWith(color: white80),
-                ),
+                if (participant.participantNumber != null)
+                  Text(
+                    'NIS: ${participant.participantNumber}',
+                    style: textTheme.bodySmall?.copyWith(color: white80),
+                  ),
                 Text(
                   participant.email,
                   maxLines: 1,

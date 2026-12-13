@@ -1,9 +1,8 @@
 <?php
 
-use App\Http\Controllers\LaporanApiController;
 use App\Http\Controllers\MergeUjianController;
+use App\Http\Controllers\PesertaApiController;
 use App\Http\Controllers\RegistrasiApiController;
-use App\Http\Controllers\UjianSiswaController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -17,15 +16,32 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/siswa/ujian/IQCFIT', [UjianSiswaController::class, 'IQCFIT']);
 Route::post('/guru/merge_ujian/relasi_merge_ujian', [MergeUjianController::class, 'relasi_merge_ujian']);
 
-// Laporan API
-Route::get('/laporan/siswa', [LaporanApiController::class, 'siswa']);
-Route::get('/laporan/batch', [LaporanApiController::class, 'batch']);
-Route::get('/laporan/siswa/{id}/semua-nilai', [LaporanApiController::class, 'semuaNilai']);
+// Catatan: /api/siswa/ujian/IQCFIT dan /api/laporan/* (nilai & hasil ujian)
+// dipindah ke routes/web.php dengan middleware is_staf agar hanya admin/guru
+// yang login yang dapat membukanya. URL-nya tidak berubah.
 
 // Registrasi peserta dari aplikasi Android (psikotest_app)
 Route::get('/kelas', [RegistrasiApiController::class, 'kelas']);
 Route::post('/register', [RegistrasiApiController::class, 'register'])
     ->middleware('throttle:10,1');
+
+// Aplikasi peserta (psikotest_app). Alur ujian mengikuti website, lihat
+// App\Services\UjianPesertaService. Batas permintaan dihitung per akun/token
+// (bukan per IP) agar peserta di satu jaringan lokasi tes tidak saling
+// membatasi.
+Route::prefix('peserta')->withoutMiddleware('throttle:api')->group(function () {
+    Route::post('/login', [PesertaApiController::class, 'login'])
+        ->middleware('throttle:peserta-login');
+
+    Route::middleware(['throttle:peserta', 'siswa_api'])->group(function () {
+        Route::post('/logout', [PesertaApiController::class, 'logout']);
+        Route::get('/profil', [PesertaApiController::class, 'profil']);
+        Route::get('/ujian', [PesertaApiController::class, 'daftarUjian']);
+        Route::get('/ujian/{kode}', [PesertaApiController::class, 'sesi']);
+        Route::post('/ujian/{kode}/mulai', [PesertaApiController::class, 'mulai']);
+        Route::post('/ujian/{kode}/jawaban', [PesertaApiController::class, 'simpanJawaban']);
+        Route::post('/ujian/{kode}/selesai', [PesertaApiController::class, 'selesai']);
+    });
+});

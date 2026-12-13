@@ -66,6 +66,10 @@ class Kernel extends HttpKernel
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
         'is_admin' => \App\Http\Middleware\IsAdmin::class,
         'is_guru' => \App\Http\Middleware\IsGuru::class,
-        'is_siswa' => \App\Http\Middleware\IsSiswa::class
+        'is_siswa' => \App\Http\Middleware\IsSiswa::class,
+        // Endpoint nilai/hasil ujian: hanya admin & guru (sesi web).
+        'is_staf' => \App\Http\Middleware\IsStaf::class,
+        // API aplikasi peserta (Bearer token).
+        'siswa_api' => \App\Http\Middleware\SiswaApiToken::class,
     ];
 }

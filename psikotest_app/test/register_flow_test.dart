@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:psikotest/core/widgets/app_text_field.dart';
-import 'package:psikotest/data/dummy/dummy_data.dart';
-import 'package:psikotest/data/repositories/registration_repository.dart';
 import 'package:psikotest/features/auth/register_screen.dart';
 
 import 'test_helpers.dart';
@@ -37,7 +35,7 @@ void main() {
     expect(find.text('Password wajib diisi'), findsOneWidget);
 
     await tester.enterText(_field('Nama Lengkap'), 'Budi Santoso');
-    await tester.enterText(_field('Email'), DummyData.demoEmail);
+    await tester.enterText(_field('Email'), demoEmail);
     await tester.enterText(_field('Tempat Lahir'), 'Bandung');
 
     // Tanggal lahir lewat date picker.
@@ -69,7 +67,7 @@ void main() {
 
     await tapAndSettle(tester, buttonWithLabel('Ke Halaman Masuk'));
     expect(find.text('Selamat Datang'), findsOneWidget);
-    expect(_fieldText(tester, 'Email atau No. Peserta'), 'budi@example.com');
+    expect(_fieldText(tester, 'Email'), 'budi@example.com');
     expect(tester.takeException(), isNull);
   });
 
@@ -77,8 +75,7 @@ void main() {
     tester,
   ) async {
     final state = buildTestState(
-      registrationRepository: DummyRegistrationRepository(
-        latency: Duration.zero,
+      registrationRepository: FakeRegistrationRepository(
         verificationRequired: true,
       ),
     );

@@ -1,13 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../data/models/exam_result.dart';
 import '../features/auth/login_screen.dart';
 import '../features/auth/register_screen.dart';
 import '../features/exam/exam_screen.dart';
-import '../features/exam/instructions_screen.dart';
+import '../features/exam/exam_session_screen.dart';
 import '../features/profile/settings_screen.dart';
-import '../features/result/result_detail_screen.dart';
-import '../features/result/result_screen.dart';
 import '../features/splash/splash_screen.dart';
 import 'app_routes.dart';
 import 'main_shell.dart';
@@ -20,18 +17,13 @@ abstract final class AppRouter {
       // Mengembalikan email peserta (String) setelah registrasi berhasil.
       AppRoutes.register => _slide<String>(settings, const RegisterScreen()),
       AppRoutes.home => _fade(settings, const MainShell()),
-      AppRoutes.examInstructions => _slide(
+      AppRoutes.examSession => _slide(
         settings,
-        const InstructionsScreen(),
+        ExamSessionScreen(examCode: settings.arguments! as String),
       ),
-      AppRoutes.exam => _slide(settings, const ExamScreen()),
-      AppRoutes.examResult => _fade(
+      AppRoutes.examPart => _slide(
         settings,
-        ResultScreen(result: settings.arguments! as ExamResult),
-      ),
-      AppRoutes.resultDetail => _slide(
-        settings,
-        ResultDetailScreen(result: settings.arguments! as ExamResult),
+        ExamScreen(args: settings.arguments! as PartRouteArgs),
       ),
       AppRoutes.settings => _slide(settings, const SettingsScreen()),
       _ => _fade(settings, const LoginScreen()),

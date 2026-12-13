@@ -1,69 +1,94 @@
 import 'package:flutter/widgets.dart';
 
-import '../../data/models/app_notification.dart';
 import '../../data/models/app_settings.dart';
-import '../../data/models/exam_info.dart';
-import '../../data/models/exam_result.dart';
+import '../../data/models/exam.dart';
 import '../../data/models/participant.dart';
 import '../../data/models/registration.dart';
 import '../../data/repositories/auth_repository.dart';
 import '../../data/repositories/exam_repository.dart';
-import '../../data/repositories/notification_repository.dart';
 import '../../data/repositories/registration_repository.dart';
+import '../../data/storage/session_storage.dart';
+import '../network/api_client.dart';
 
-/// State global aplikasi (sesi peserta, ujian aktif, riwayat, pengaturan).
+/// State global aplikasi: sesi peserta dan daftar ujian dari server.
 ///
-/// Semua data berasal dari repository; saat ini memakai implementasi dummy.
+/// Status ujian selalu diambil ulang dari server; aplikasi tidak menyimpan
+/// salinan aturan ujian sendiri.
 class AppState extends ChangeNotifier {
   AppState({
     required this.authRepository,
     required this.examRepository,
-    required this.notificationRepository,
     required this.registrationRepository,
+    required this.storage,
   });
 
   final AuthRepository authRepository;
   final ExamRepository examRepository;
-  final NotificationRepository notificationRepository;
   final RegistrationRepository registrationRepository;
+  final SessionStorage storage;
 
   Participant? _participant;
-  ExamInfo? _activeExam;
-  ExamResult? _activeExamResult;
-  List<ExamResult> _history = const [];
-  List<AppNotification> _notifications = const [];
+  List<ExamOverview> _exams = const [];
+  bool _examsLoading = false;
+  bool _examsLoaded = false;
+  String? _examsError;
   AppSettings _settings = const AppSettings();
 
   Participant? get participant => _participant;
-  ExamInfo? get activeExam => _activeExam;
+  List<ExamOverview> get exams => _exams;
+  bool get examsLoading => _examsLoading;
 
-  /// Hasil ujian aktif bila sudah dikerjakan (ujian tidak dapat diulang).
-  ExamResult? get activeExamResult => _activeExamResult;
-  bool get isActiveExamCompleted => _activeExamResult != null;
-
-  List<ExamResult> get history => _history;
-  List<AppNotification> get notifications => _notifications;
-  int get unreadNotificationCount =>
-      _notifications.where((n) => !n.isRead).length;
+  /// True setelah daftar ujian pernah berhasil dimuat.
+  bool get examsLoaded => _examsLoaded;
+  String? get examsError => _examsError;
   AppSettings get settings => _settings;
 
-  /// Melempar [AuthException] bila kredensial salah.
-  Future<void> login(String identifier, String password) async {
-    final participant = await authRepository.login(
-      identifier: identifier,
-      password: password,
-    );
-    final exam = await examRepository.getActiveExam();
-    final results = await Future.wait([
-      examRepository.getResultForExam(exam.id),
-      examRepository.getHistory(),
-      notificationRepository.getNotifications(),
-    ]);
-    _participant = participant;
-    _activeExam = exam;
-    _activeExamResult = results[0] as ExamResult?;
-    _history = results[1] as List<ExamResult>;
-    _notifications = results[2] as List<AppNotification>;
+  /// Memulihkan sesi dari token tersimpan. Mengembalikan true bila peserta
+  /// masih login.
+  Future<bool> restoreSession() async {
+    try {
+      _participant = await authRepository.restoreSession();
+    } on ApiException {
+      _participant = null;
+    }
+    notifyListeners();
+    return _participant != null;
+  }
+
+  /// Melempar [AuthException] bila login ditolak.
+  Future<void> login(String email, String password) async {
+    _participant = await authRepository.login(email: email, password: password);
+    _exams = const [];
+    _examsLoaded = false;
+    notifyListeners();
+  }
+
+  /// Memuat ulang daftar ujian & status part dari server.
+  Future<void> refreshExams() async {
+    if (_examsLoading) return;
+    _examsLoading = true;
+    _examsError = null;
+    notifyListeners();
+    try {
+      _exams = await examRepository.getExams();
+      _examsLoaded = true;
+    } on ApiException catch (e) {
+      if (e.isUnauthorized) {
+        await expireSession();
+        return;
+      }
+      _examsError = e.message;
+    } finally {
+      _examsLoading = false;
+      notifyListeners();
+    }
+  }
+
+  /// Memperbarui satu ujian di daftar dengan status terbaru dari server.
+  void updateExam(ExamOverview overview) {
+    _exams = [
+      for (final exam in _exams) exam.code == overview.code ? overview : exam,
+    ];
     notifyListeners();
   }
 
@@ -73,28 +98,6 @@ class AppState extends ChangeNotifier {
   Future<RegistrationResult> register(RegistrationRequest request) =>
       registrationRepository.register(request);
 
-  Future<ExamResult> submitExam({
-    required Map<int, int> answers,
-    required Duration duration,
-  }) async {
-    final exam = _activeExam!;
-    final result = await examRepository.submitExam(
-      exam: exam,
-      answers: answers,
-      duration: duration,
-    );
-    _activeExamResult = result;
-    _history = await examRepository.getHistory();
-    notifyListeners();
-    return result;
-  }
-
-  void markNotificationsRead() {
-    if (unreadNotificationCount == 0) return;
-    _notifications = [for (final n in _notifications) n.copyWith(isRead: true)];
-    notifyListeners();
-  }
-
   void updateSettings(AppSettings settings) {
     _settings = settings;
     notifyListeners();
@@ -102,11 +105,20 @@ class AppState extends ChangeNotifier {
 
   Future<void> logout() async {
     await authRepository.logout();
+    _reset();
+  }
+
+  /// Dipanggil saat server menolak token (401): sesi dihapus dari perangkat.
+  Future<void> expireSession() async {
+    await storage.clear();
+    _reset();
+  }
+
+  void _reset() {
     _participant = null;
-    _activeExam = null;
-    _activeExamResult = null;
-    _history = const [];
-    _notifications = const [];
+    _exams = const [];
+    _examsLoaded = false;
+    _examsError = null;
     notifyListeners();
   }
 }

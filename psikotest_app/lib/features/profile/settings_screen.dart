@@ -33,52 +33,19 @@ class SettingsScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text('Notifikasi', style: textTheme.titleMedium),
-                const SizedBox(height: AppSpacing.md),
-                AppCard(
-                  showShadow: false,
-                  padding: EdgeInsets.zero,
-                  child: SwitchTile(
-                    icon: LucideIcons.bellRing,
-                    title: 'Notifikasi Ujian',
-                    subtitle: 'Tanda pemberitahuan jadwal dan hasil ujian',
-                    value: settings.examNotifications,
-                    onChanged: (v) => state.updateSettings(
-                      settings.copyWith(examNotifications: v),
-                    ),
-                    showDivider: false,
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.xxl),
                 Text('Saat Ujian', style: textTheme.titleMedium),
                 const SizedBox(height: AppSpacing.md),
                 AppCard(
                   showShadow: false,
                   padding: EdgeInsets.zero,
-                  child: Column(
-                    children: [
-                      SwitchTile(
-                        icon: LucideIcons.alarmClock,
-                        title: 'Peringatan Waktu',
-                        subtitle:
-                            'Tampilkan peringatan saat sisa waktu '
-                            '5 menit',
-                        value: settings.timeWarning,
-                        onChanged: (v) => state.updateSettings(
-                          settings.copyWith(timeWarning: v),
-                        ),
-                      ),
-                      SwitchTile(
-                        icon: LucideIcons.vibrate,
-                        title: 'Getar',
-                        subtitle: 'Getar saat waktu ujian hampir habis',
-                        value: settings.vibration,
-                        onChanged: (v) => state.updateSettings(
-                          settings.copyWith(vibration: v),
-                        ),
-                        showDivider: false,
-                      ),
-                    ],
+                  child: SwitchTile(
+                    icon: LucideIcons.vibrate,
+                    title: 'Getar',
+                    subtitle: 'Getar saat hitung mundur detik terakhir muncul',
+                    value: settings.vibration,
+                    onChanged: (v) =>
+                        state.updateSettings(settings.copyWith(vibration: v)),
+                    showDivider: false,
                   ),
                 ),
                 const SizedBox(height: AppSpacing.xxl),

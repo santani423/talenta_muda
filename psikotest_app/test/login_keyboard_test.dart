@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:psikotest/data/dummy/dummy_data.dart';
 
 import 'test_helpers.dart';
 
@@ -33,14 +32,8 @@ void main() {
       reason: 'area login menyusut di atas keyboard',
     );
 
-    await tester.enterText(
-      find.byType(TextFormField).at(0),
-      DummyData.demoEmail,
-    );
-    await tester.enterText(
-      find.byType(TextFormField).at(1),
-      DummyData.demoPassword,
-    );
+    await tester.enterText(find.byType(TextFormField).at(0), demoEmail);
+    await tester.enterText(find.byType(TextFormField).at(1), demoPassword);
 
     // Tombol berada di bawah keyboard; harus bisa dijangkau dengan menggulir.
     await tapAndSettle(tester, buttonWithLabel('Masuk'));

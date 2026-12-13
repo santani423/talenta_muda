@@ -2,7 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-import '../../../core/constants/app_colors.dart';
+import '../constants/app_colors.dart';
 
 /// Piala dengan konfeti dan animasi muncul.
 class TrophyIllustration extends StatelessWidget {

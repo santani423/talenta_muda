@@ -10,7 +10,7 @@ class TipsCard extends StatelessWidget {
   static const List<String> tips = [
     'Pastikan koneksi internet stabil',
     'Kerjakan soal dengan jujur',
-    'Manfaatkan waktu dengan baik',
+    'Waktu setiap bagian tetap berjalan walaupun aplikasi ditutup',
   ];
 
   @override

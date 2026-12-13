@@ -5,11 +5,14 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Carbon\Carbon; // Tambahkan ini
+use Laravel\Sanctum\HasApiTokens;
 
 class Siswa extends Model
 {
     public $table = 'siswa';
     use HasFactory;
+    // Token login aplikasi peserta (psikotest_app), lihat middleware SiswaApiToken.
+    use HasApiTokens;
 
     protected $guarded = ['id'];
 

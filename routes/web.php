@@ -7,6 +7,7 @@ use App\Http\Controllers\GuruController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\BanksoalController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\LaporanApiController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\SiswaController;
 use App\Http\Controllers\TugasGuruController;
@@ -253,11 +254,21 @@ Route::post('/upload-soal-visual', [UjianSiswaController::class, 'uploadSoalVisu
 
 // Penilaian
 
-Route::get('/siswa/pg/{siswa_id}/{kode}', [PenilaianSiswaController::class, 'ujan_pg']);
-Route::get('/siswa/visual/{siswa_id}/{kode}', [PenilaianSiswaController::class, 'ujan_visual']);
-Route::get('/siswa/essay/{siswa_id}/{kode}', [PenilaianSiswaController::class, 'ujan_essay']);
-Route::get('/siswa/kuisoner/{siswa_id}/{kode}', [PenilaianSiswaController::class, 'ujan_kuisoner']);
-Route::get('/siswa/kuisoner/sekala/{siswa_id}/{kode}', [PenilaianSiswaController::class, 'ujan_kuisoner_sekala']);
+// Nilai & jawaban peserta (dipakai halaman guru merge-ujian/show). Hanya
+// admin/guru; peserta tidak boleh melihat hasil ujian.
+Route::middleware('is_staf')->group(function () {
+    Route::get('/siswa/pg/{siswa_id}/{kode}', [PenilaianSiswaController::class, 'ujan_pg']);
+    Route::get('/siswa/visual/{siswa_id}/{kode}', [PenilaianSiswaController::class, 'ujan_visual']);
+    Route::get('/siswa/essay/{siswa_id}/{kode}', [PenilaianSiswaController::class, 'ujan_essay']);
+    Route::get('/siswa/kuisoner/{siswa_id}/{kode}', [PenilaianSiswaController::class, 'ujan_kuisoner']);
+    Route::get('/siswa/kuisoner/sekala/{siswa_id}/{kode}', [PenilaianSiswaController::class, 'ujan_kuisoner_sekala']);
+
+    // Dahulu di routes/api.php tanpa autentikasi; URL tetap sama.
+    Route::get('/api/siswa/ujian/IQCFIT', [UjianSiswaController::class, 'IQCFIT']);
+    Route::get('/api/laporan/siswa', [LaporanApiController::class, 'siswa']);
+    Route::get('/api/laporan/batch', [LaporanApiController::class, 'batch']);
+    Route::get('/api/laporan/siswa/{id}/semua-nilai', [LaporanApiController::class, 'semuaNilai']);
+});
 
 
 

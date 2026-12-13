@@ -18,19 +18,21 @@ class GoToQuestion extends NavigatorAction {
   final int index;
 }
 
-class FinishExam extends NavigatorAction {
-  const FinishExam();
+class FinishPart extends NavigatorAction {
+  const FinishPart();
 }
 
-/// Bottom sheet berisi grid nomor soal dengan warna status.
+/// Bottom sheet berisi grid nomor soal: terjawab atau belum.
 class QuestionNavigatorSheet extends StatelessWidget {
   const QuestionNavigatorSheet({super.key, required this.controller});
 
-  final ExamController controller;
+  final PartController controller;
 
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final start = controller.pageStart;
+    final end = start + controller.pageQuestions.length;
     return SafeArea(
       top: false,
       child: Column(
@@ -63,10 +65,6 @@ class QuestionNavigatorSheet extends StatelessWidget {
                       label: 'Terjawab (${controller.answeredCount})',
                     ),
                     _Legend(
-                      color: AppColors.warning,
-                      label: 'Ragu-ragu (${controller.doubtfulCount})',
-                    ),
-                    _Legend(
                       color: AppColors.surface,
                       borderColor: AppColors.border,
                       label: 'Belum (${controller.unansweredCount})',
@@ -91,11 +89,11 @@ class QuestionNavigatorSheet extends StatelessWidget {
                 mainAxisSpacing: AppSpacing.sm + 2,
                 crossAxisSpacing: AppSpacing.sm + 2,
               ),
-              itemCount: controller.total,
+              itemCount: controller.questions.length,
               itemBuilder: (context, index) => _NumberCell(
                 number: index + 1,
-                status: controller.statusAt(index),
-                isCurrent: index == controller.currentIndex,
+                answered: controller.isAnswered(controller.questions[index]),
+                isCurrent: index >= start && index < end,
                 onTap: () => Navigator.of(context).pop(GoToQuestion(index)),
               ),
             ),
@@ -108,9 +106,11 @@ class QuestionNavigatorSheet extends StatelessWidget {
               AppSpacing.lg,
             ),
             child: AppButton(
-              label: 'Selesaikan Ujian',
+              label: 'Selesaikan Bagian Ini',
               icon: LucideIcons.flag,
-              onPressed: () => Navigator.of(context).pop(const FinishExam()),
+              onPressed: controller.isLocked
+                  ? null
+                  : () => Navigator.of(context).pop(const FinishPart()),
             ),
           ),
         ],
@@ -152,45 +152,26 @@ class _Legend extends StatelessWidget {
 class _NumberCell extends StatelessWidget {
   const _NumberCell({
     required this.number,
-    required this.status,
+    required this.answered,
     required this.isCurrent,
     required this.onTap,
   });
 
   final int number;
-  final QuestionStatus status;
+  final bool answered;
   final bool isCurrent;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final (Color bg, Color fg, Color border) = switch (status) {
-      QuestionStatus.answered => (
-        AppColors.primary,
-        Colors.white,
-        AppColors.primary,
-      ),
-      QuestionStatus.doubtful => (
-        AppColors.warning,
-        Colors.white,
-        AppColors.warning,
-      ),
-      QuestionStatus.unanswered => (
-        AppColors.surface,
-        AppColors.textPrimary,
-        AppColors.border,
-      ),
-    };
-    final statusLabel = switch (status) {
-      QuestionStatus.answered => 'sudah dijawab',
-      QuestionStatus.doubtful => 'ragu-ragu',
-      QuestionStatus.unanswered => 'belum dijawab',
-    };
+    final bg = answered ? AppColors.primary : AppColors.surface;
+    final fg = answered ? Colors.white : AppColors.textPrimary;
+    final border = answered ? AppColors.primary : AppColors.border;
 
     return Semantics(
       button: true,
       selected: isCurrent,
-      label: 'Soal $number, $statusLabel',
+      label: 'Soal $number, ${answered ? 'sudah dijawab' : 'belum dijawab'}',
       excludeSemantics: true,
       child: Material(
         color: bg,

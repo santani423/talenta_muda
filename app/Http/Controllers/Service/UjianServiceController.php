@@ -400,10 +400,17 @@ class UjianServiceController extends Controller
 
     // }
 
-public static function startUjian($kodeUjian, $waktuMulaiCarbon)
+/**
+ * Memulai waktu pengerjaan satu part. Waktu hanya diisi sekali (saat
+ * waktu_berakhir belum berisi tanggal yang valid), sehingga membuka ulang
+ * halaman/aplikasi tidak mengulang waktu.
+ *
+ * $siswaId diisi oleh API aplikasi (tanpa sesi web); web memakai sesi.
+ */
+public static function startUjian($kodeUjian, $waktuMulaiCarbon, $siswaId = null)
 {
     // --- Langkah 1: Inisialisasi & Validasi Awal ---
-    $siswaId = session()->get('id');
+    $siswaId = $siswaId ?? session()->get('id');
 
     $waktuUjian = WaktuUjian::where('kode', $kodeUjian)
         ->where('siswa_id', $siswaId)
@@ -444,7 +451,9 @@ public static function startUjian($kodeUjian, $waktuMulaiCarbon)
     ]);
 
     // --- Langkah 3: Update Waktu Ujian Jika Belum Di-set ---
-    if (!$waktuUjian->waktu_berakhir) {
+    // Nilai lama yang bukan tanggal (mis. "00-000-000" dari setEndTimeForExam)
+    // diperlakukan sebagai belum dimulai agar tidak langsung dianggap habis.
+    if (!self::parseWaktu($waktuUjian->waktu_berakhir)) {
         $waktuUjian->update([
             'waktu_mulai'    => $waktuMulai,
             'waktu_berakhir' => $waktuBerakhir,
@@ -483,12 +492,33 @@ public static function startUjian($kodeUjian, $waktuMulaiCarbon)
 
     return $waktuUjian->waktu_berakhir;
 }
-    public static function createOrRetrievePgSiswa($kode_ujian)
+
+    /**
+     * Mengubah string waktu dari kolom waktu_ujian menjadi Carbon, atau null
+     * bila kosong/tidak valid.
+     */
+    public static function parseWaktu($nilai): ?Carbon
     {
+        if (!is_string($nilai) || trim($nilai) === '') {
+            return null;
+        }
+        if (!preg_match('/^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}/', trim($nilai))) {
+            return null;
+        }
+        try {
+            return Carbon::parse($nilai);
+        } catch (\Throwable $e) {
+            return null;
+        }
+    }
+
+    public static function createOrRetrievePgSiswa($kode_ujian, $siswaId = null)
+    {
+        $siswaId = $siswaId ?? session()->get('id');
         // Retrieve existing records of PgSiswa for the specific exam and student
         $ujian = Ujian::where('kode', $kode_ujian)->first();
         $pg_siswa = PgSiswa::where('kode', $ujian->kode)
-            ->where('siswa_id', session()->get('id'))
+            ->where('siswa_id', $siswaId)
             ->get();
 
         // If no records found, prepare data for insertion
@@ -500,7 +530,7 @@ public static function startUjian($kodeUjian, $waktuMulaiCarbon)
                 array_push($data_pg_siswa, [
                     'detail_ujian_id' => $soal->id,
                     'kode' => $soal->kode,
-                    'siswa_id' => session()->get('id')
+                    'siswa_id' => $siswaId
                 ]);
             }
 
@@ -519,14 +549,15 @@ public static function startUjian($kodeUjian, $waktuMulaiCarbon)
         return $ujian;
     }
 
-    public static function createOrRetrieveVisualSiswa($kode_ujian)
+    public static function createOrRetrieveVisualSiswa($kode_ujian, $siswaId = null)
     {
+        $siswaId = $siswaId ?? session()->get('id');
         // Retrieve existing records of PgSiswa for the specific exam and student
         $ujian = Ujian::where('kode', $kode_ujian)->first();
         $detailUjian = DetailVisual::where('kode', $kode_ujian)->get();
         // dd($detailUjian);
         $visual_siswa = VisualSiswa::where('kode', $ujian->kode)
-            ->where('siswa_id', session()->get('id'))
+            ->where('siswa_id', $siswaId)
             ->get();
 
         // If no records found, prepare data for insertion
@@ -538,7 +569,7 @@ public static function startUjian($kodeUjian, $waktuMulaiCarbon)
                 array_push($data_visual_siswa, [
                     'detail_visual_id' => $soal->id,
                     'kode' => $soal->kode,
-                    'siswa_id' => session()->get('id')
+                    'siswa_id' => $siswaId
                 ]);
             }
 
@@ -554,20 +585,21 @@ public static function startUjian($kodeUjian, $waktuMulaiCarbon)
             VisualSiswa::insert($soal_visual_siswa);
 
             $visual_siswa = VisualSiswa::where('kode', $ujian->kode)
-                ->where('siswa_id', session()->get('id'))
+                ->where('siswa_id', $siswaId)
                 ->get();
         }
 
         return $visual_siswa;
     }
-    public static function createOrRetrieveKuesionerSiswa($kode_ujian)
+    public static function createOrRetrieveKuesionerSiswa($kode_ujian, $siswaId = null)
     {
+        $siswaId = $siswaId ?? session()->get('id');
         // Retrieve existing records of PgSiswa for the specific exam and student
         $ujian = Ujian::where('kode', $kode_ujian)->first();
         // dd($kode_ujian);
         $detailKuisoner = DetailKuisoner::where('kode', $kode_ujian)->get();
         $kuesioner_siswa = KuesionerSiswa::where('kode', $ujian->kode)
-            ->where('siswa_id', session()->get('id'))
+            ->where('siswa_id', $siswaId)
             ->get();
         // dd($detailKuisoner);
 
@@ -578,7 +610,7 @@ public static function startUjian($kodeUjian, $waktuMulaiCarbon)
             // Populate data_kuesioner_siswa with details from each exam question
             foreach ($detailKuisoner as $kuixoner) {
                 array_push($data_kuesioner_siswa, [
-                    'siswa_id' => session()->get('id'),
+                    'siswa_id' => $siswaId,
                     'kode' => $kuixoner->kode,
                     'jenis_jawaban_kuesioner_id' => $kuixoner->jenis_jawaban_kuesioner_id,
                     'detail_kuisoner' => $kuixoner->id,

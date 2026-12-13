@@ -15,7 +15,6 @@ import '../../core/widgets/responsive_center.dart';
 import '../../data/repositories/auth_repository.dart';
 import '../../navigation/app_routes.dart';
 import 'widgets/auth_error_banner.dart';
-import 'widgets/demo_account_card.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -69,22 +68,7 @@ class _LoginScreenState extends State<LoginScreen> {
     }
   }
 
-  Future<void> _openHelp() async {
-    final useDemo = await showHelpContactSheet<bool>(
-      context,
-      extra: Builder(
-        builder: (sheetContext) =>
-            DemoAccountCard(onUse: () => Navigator.of(sheetContext).pop(true)),
-      ),
-    );
-    if (useDemo == true && mounted) {
-      setState(() {
-        _identifierController.text = DemoAccountCard.email;
-        _passwordController.text = DemoAccountCard.password;
-        _errorMessage = null;
-      });
-    }
-  }
+  Future<void> _openHelp() => showHelpContactSheet<void>(context);
 
   /// Setelah registrasi berhasil, halaman daftar mengembalikan email peserta
   /// agar langsung terisi di form login.
@@ -149,7 +133,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               ),
                               const SizedBox(height: AppSpacing.xxs),
                               Text(
-                                'Masuk untuk melanjutkan ujian',
+                                'Masuk dengan akun yang sama dengan website',
                                 textAlign: TextAlign.center,
                                 style: textTheme.bodyMedium?.copyWith(
                                   color: AppColors.textSecondary,
@@ -158,7 +142,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               const SizedBox(height: AppSpacing.xxl),
                               AppTextField(
                                 controller: _identifierController,
-                                label: 'Email atau No. Peserta',
+                                label: 'Email',
                                 hint: 'contoh: nama@email.com',
                                 prefixIcon: LucideIcons.mail,
                                 keyboardType: TextInputType.emailAddress,
@@ -167,7 +151,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                   AutofillHints.email,
                                   AutofillHints.username,
                                 ],
-                                validator: Validators.identifier,
+                                validator: Validators.email,
                                 enabled: !_isSubmitting,
                                 onChanged: (_) => _clearError(),
                                 onFieldSubmitted: (_) =>
@@ -183,7 +167,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                 isPassword: true,
                                 textInputAction: TextInputAction.done,
                                 autofillHints: const [AutofillHints.password],
-                                validator: Validators.password,
+                                validator: Validators.loginPassword,
                                 enabled: !_isSubmitting,
                                 onChanged: (_) => _clearError(),
                                 onFieldSubmitted: (_) => _submit(),
